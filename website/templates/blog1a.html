@@ -1,0 +1,264 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+{% if user.is_authenticated %}
+
+<style>
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+ <!--col-sm-10 col-md-10 col-lg-10-->
+
+<br>
+<div class="container"> <br>
+  <div class="row">
+    <center><h4 class="ml-4">HOW TO SET UP A VIRTUAL ENVIRONMENT</h4></center>
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'django' %}">Prev</a></button>
+    </div>
+    <div class="col ml-0" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog1b' %}">Next</a></button>
+  </div>
+</div>
+<div class="row">
+  <div id="virtual" class="col-sm-10 col-md-10 col-lg-10">
+      
+        <P>Before setting up a virtual environment, go to the right hand side of
+            your terminal click on the arrow down icon after the plus, then click on
+             <strong>commmand prompt (default)</strong> to
+              use it as the default terminal 
+              <a href="{% static 'images/term.png' %}">image example</a>
+              Create a virtual environment and give it a name, for this turtor
+              ial I'll call it <strong>virtual.</strong> On your terminal type
+             <strong>python -m venv virtual </strong>to
+              create one and it will appear at the top right hand corner of your screen
+                <a href="{% static 'images/venv1.png' %}">image example</a>. 
+                 To activate the virtual environment, hold <strong>ctrl + shift + P</strong>
+               then select<strong>python: interpreter</strong> 
+               <a href="{% static 'images/venv2.png' %}">image example</a>
+               then click on the path that has the virtual environment you created
+              <a href="{% static 'images/venv3.png' %}">image example.</a> The virtual 
+                 environment will appear at the left hand side of the terminal.
+                <a href="{% static 'images/term1.png' %}">image example</a>
+  
+        </p>
+            <h4 id="project" class="ml-4">CREATE YOUR PROJECT</h4>
+            <h5 id="install">1. Install Django</h5>
+            <p>First, install Django using pip. Open a terminal or command prompt and type:</p>
+
+            <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+              <br><pre style="margin-left: 20px;" class="ml-3">terminal</pre>
+              <pre style="margin-left: 20px;" class="ml-3">pip install django==5.0.0</pre>
+              <pre style="margin-left: 20px;">pip freeze # To confirm Installation</pre>
+            </div>
+            <p>This command will install Django along with any required dependencies.</p>
+
+            <h5 id="Project">2. Create a Django Project</h5>
+            <p>
+              After Django is installed, you can create a new Django project. Navigate to
+               the directory where you want to create your project, then run:
+            </p>
+
+            <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+              <br><pre style="margin-left: 20px;" class="ml-3">terminal</pre>
+              <pre style="margin-left: 20px;" class="ml-3">django-admin startproject ryankleen</pre>
+            </div>
+
+            <p>Replace ryankleen with the name of your project. This command will create a 
+              directory called myproject with the following structure:
+            </p>
+
+            <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+              <br>
+              <pre style="margin-left: 20px;"> ryankleen/</pre>
+              <pre style="margin-left: 60px;"> manage.py</pre>
+              <pre style="margin-left: 60px;"> ryankleen/</pre>
+              <pre style="margin-left: 100px;">__init__.py</pre>
+              <pre style="margin-left: 100px;">settings.py</pre>
+              <pre style="margin-left: 100px;">urls.py</pre>
+              <pre style="margin-left: 100px;">asgi.py</pre>
+              <pre style="margin-left: 100px;">wsgi.py</pre>
+              
+           </div>
+
+           <div>
+            <ul>
+              <li style="list-style: disc; margin-left: 0px;">manage.py: A command-line utility to interact with the Django project.</li>
+              <li style="list-style: disc; margin-left: 0px;">settings.py: Contains configuration for the Django project</li>
+              <li style="list-style: disc; margin-left: 0px;">urls.py: Contains URL declarations for the project.</li>
+              <li style="list-style: disc; margin-left: 0px;">asgi.py and wsgi.py: Entry points for ASGI and WSGI web servers.</li>
+             </ul style="list-style: disc; margin-left: 0px;">
+           </div>
+
+         <h5>3. Run the Development Server</h5>
+         <p>To test that everything is set up correctly, navigate into your project directory and run the development server:</p>
+        <p>
+          <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+            <br><pre style="margin-left: 20px;" class="ml-3 text-warning">cd <strong class="text-dark">ryankleen</strong></pre>
+            <pre style="margin-left: 20px;" class="ml-3">python manage.py runserver</pre>
+         </div>
+          <p>You should see output indicating that the server is running, like this:</p>
+
+          <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+            <br><pre style="margin-left: 20px;">Starting development server at http://127.0.0.1:8000/</pre>
+            
+         </div>
+         <p>Open a browser and go to <strong>http://127.0.0.1:8000/</strong>. If you see a "Congratulations!" page, 
+          your Django project is set up correctly. <a href="{% static 'images/project.png' %}">image example.</a>
+        </p>
+
+        <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+          
+          <pre  style="margin-left: 20px;">quit the server with <strong>CONTROL-C</strong></pre>
+       </div> <br>
+
+       <h5 id="app">4. Create a Django App</h5>
+       <p>
+        In Django, projects are divided into smaller applications, known as apps.
+         Each app represents a part of your project with its
+         own functionality. To create an app, use the following command:
+       </p>
+
+       <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+          <br>
+        <pre  style="margin-left: 20px;">python manage.py startapp website</pre>
+        <pre style="margin-left: 20px;">You can name it whatever you want</pre>
+     </div> <br>
+
+     <p>This will create a directory named website with the following structure:</p>
+
+     <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+      <br>
+      <pre style="margin-left: 20px;"> website/</pre>
+      <pre style="margin-left: 60px;"> __init__.py</pre>
+      <pre style="margin-left: 60px;"> admin.py</pre>
+      <pre style="margin-left: 60px;"> apps.py</pre>
+      <pre style="margin-left: 60px;"> migrations/</pre>
+      <pre style="margin-left: 60px;"> __init__.py</pre>
+      <pre style="margin-left: 60px;"> models.py</pre>
+      <pre style="margin-left: 60px;"> tests.py</pre>
+      <pre style="margin-left: 60px;"> views.py</pre>
+      
+   </div>
+
+   <div>
+    <ul>
+      <li style="list-style: disc; margin-left: 0px;">models.py: Contains database models.</li>
+      <li style="list-style: disc; margin-left: 0px;">views.py: Contains functions that handle requests and return responses.</li>
+      <li style="list-style: disc; margin-left: 0px;">admin.py: Configuration for the Django admin interface.</li>
+     </ul style="list-style: disc; margin-left: 0px;">
+   </div>
+
+   <h5>5. Register the App in Settings</h5>
+
+   <p>
+    Once you’ve created an app, you need to tell Django to include it in the project. Open myproject/settings.py 
+    and add myapp to the INSTALLED_APPS list:
+   </p>
+
+   <div class="col-sm-12 ml-0 text-secondary" style="background-color: #f2f2f2; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+    <pre class="text-secondary">python</pre> 
+    
+   <pre style="margin-left: 20px;" class="ml-0 text-primary">INSTALLED_APPS <strong class="text-secondary">=</strong> <strong 
+    class="text-warning">&lbrack;</strong></pre>
+
+   <pre style="margin-left: 55px;" class="text-danger ml-5">'django.contrib.admin'<strong class="text-secondary">,</strong> </pre>
+
+   <pre style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.contenttypes'<strong class="text-secondary">,</strong></pre>
+   <pre style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.sessions'<strong class="text-secondary">,</strong></pre>
+   <pre style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.messages'<strong class="text-secondary">,</strong></pre>
+    <pre style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.staticfiles'<strong class="text-secondary">,</strong> </pre>
+     
+   <pre style="margin-left: 55px;"  class="text-danger ml-5">'website'<strong 
+    class="text-secondary">,</strong> <strong class="text-secondary"># add your app here</strong></pre>
+
+   <pre style="margin-left: 55px;"  class="text-danger ml-5">'members'<strong 
+    class="text-secondary">,</strong> <strong class="text-secondary"># app for user authentication</strong></pre>
+   <pre style="margin-left: 20px;" class="text-danger"><strong class="ml-0 text-warning">&rbrack;</strong></pre>
+
+</div>
+    <style>.cuely{color: blueviolet;}</style>
+ </div>
+
+</div>
+   <div class="container">
+    <div class="row">
+      <div class="col">
+          <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'django' %}">Prev</a></button>
+      </div>
+      <div class="col" style="text-align: end;">
+          <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog1b' %}">Next</a></button>
+      </div>
+    </div>
+
+    {% else %}
+        <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+    {% endif %}
+
+{% endblock %}
+  

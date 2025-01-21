@@ -1,0 +1,713 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #ddff99;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+
+    .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+   .btn-success {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+     @media screen and (min-width: 400px) {
+     .btn-success {
+     margin-left: 10px;
+     margin-right: 10px;
+     }
+     .col-sm-10 {
+       margin-left: 10px;
+       margin-right: 10px;
+     }
+   }
+   
+   @media screen and (min-width: 576px) {
+     .btn-success {
+     margin-left: 40px;
+     margin-right: 40px;
+     }
+     .col-sm-10 {
+       margin-left: 50px;
+       margin-right: 10px;
+     }
+   } 
+  
+   @media screen and (min-width: 911px) {
+     .btn-success {
+     margin-left: 60px;
+     margin-right: 50px;
+     }
+     .col-sm-10 {
+       margin-left: 70px;
+       margin-right: 50px;
+     }
+   } 
+  
+   @media screen and (min-width: 991px) {
+     .btn-success {
+     margin-left: 120px;
+     margin-right: 50px;
+     }
+     .col-sm-10 {
+       margin-left: 120px;
+       margin-right: 10px;
+     }
+   } 
+  
+   @media screen and (min-width: 999px) {
+     .btn-success {
+     margin-left: 120px;
+     margin-right: 90px;
+     }
+     .col-sm-10 {
+       margin-left: 120px;
+       margin-right: 90px;
+     }
+   } 
+   </style>
+
+{% if user.is_authenticated %}
+
+<div class="container"> <br>
+    <div class="row">
+      <div class="col">
+          <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog7' %}">Prev</a></button>
+      </div>
+      <div class="col" style="text-align: end;">
+          <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog8' %}">next</a></button>
+    </div>
+  </div><br>
+
+<div class="row">
+    <div class="col-sm-10 col-md-10 col-lg-10">
+       
+
+        <h4 class="ml-0">CREATING CATEGORIES IN CLASS BASED VIEW(FBV)</h4>
+        <p class="ml-0">
+          To create categories in a <strong>Class-Based View (CBV)</strong> in Django, 
+          you can use <strong style="background-color: whitesmoke;">FormView</strong> for handling forms
+           or <strong style="background-color: whitesmoke;">ListView</strong> combined
+            with <strong style="background-color: whitesmoke;">CreateView</strong> if you also want to display a list of categories. <br>
+
+       Here's a step-by-step guide to implementing this:
+        </p>
+
+        <hr>
+
+        <!-- POST MODEL -->
+
+        <h5>Example Code:</h5>
+         
+        <p>1. Model (<strong style="background-color: whitesmoke; margin: 4px;">models.py</strong>)</p>
+
+        <div class="col-sm-12 ml-0 text-primary"style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+          
+          
+          <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">python</strong><br><br 
+            
+            class="ml-0"><strong style="margin-left: 20px; color: rgb(156, 151, 160);">modelspy</strong><br><br 
+            
+            class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+            class="text-secondary">.</strong>db</strong> import <strong class="cuely1">models</strong></strong><br><br 
+            
+            class="ml-0"> <strong style="margin-left: 15px;" class="cuely8">class <strong class="cuely2">Category</strong><strong 
+            class="text-warning">(<strong 
+              class="cuely2">models<strong class="text-secondary">.</strong>Model</strong>)<strong 
+              class="text-secondary">:</strong></strong></strong><br 
+            
+              class="ml-0"> <strong style="margin-left: 50px;" class="cuely7">title <strong class="text-secondary">=</strong> <strong 
+                class="cuely1">models<strong class="text-secondary">.</strong>CharField</strong><strong 
+                class="text-warning">(<strong class="cuely7">max_length</strong><strong class="cuely2"><strong 
+                  class="text-secondary">=</strong>100</strong><strong class="text-secondary">,</strong> <strong class="cuely7">unique</strong><strong class="cuely2"><strong 
+                    class="text-secondary">=</strong>True</strong>)</strong><br 
+            
+                  class="ml-0"><strong style="margin-left: 60px;" class="cuely7">created_at  <strong class="text-secondary">=</strong> <strong 
+                    class="cuely1">models<strong class="text-secondary">.</strong>DateTimeField</strong><strong 
+                    class="text-warning">(<strong class="cuely7">auto_now_add</strong><strong class="cuely2"><strong 
+                      class="text-secondary">=</strong>True</strong>)</strong></strong><br><br 
+            
+                      class="ml-0"><strong style="margin-left: 60px;" class class="cuely8">def <strong class="cuely2">__str__</strong><strong 
+                        class="text-warning">(<strong class="cuely7">self</strong>)</strong><strong 
+                        class="text-secondary">:</strong></strong></strong><br 
+            
+                        class="ml-0"><strong style="margin-left: 90px;" class="cuely">return <strong class="cuely7">self<strong 
+              class="text-secondary">.</strong>title</strong></strong> </pre>
+        </div><br>
+
+        <!--MODEL FORMS -->
+
+        <p>2. Form  (<strong style="background-color: whitesmoke; margin: 4px;">forms.py</strong>)</p>
+
+        <div class="col-sm-12 ml-0 text-secondary" style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+                     
+          <pre><strong style="margin-left: 10px;" class="text-secondary">python</strong><br><br 
+            
+            class="ml-0"><strong style="margin-left: 10px;" class="text-secondary"># forms.py</strong><br><br 
+            
+            class="ml-0"><strong style="margin-left: 10px;" class="cuely">from <strong 
+              class="cuely1">django</strong> import <strong 
+           class="cuely1">forms</strong></strong><br 
+            
+           class="ml-0"><strong style="margin-left: 10px;" class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+           class="cuely1">Category</strong></strong><br><br 
+            
+           class="ml-0"><strong style="margin-left: 10px;" class="cuely6">class <strong class="cuely5">CategoryForm<strong 
+         class="text-warning">(<strong class="cuely5">forms<strong
+          class="text-white">.</strong>ModelForm</strong>)</strong><strong
+          class="text-white">:</strong></strong></strong><br 
+            
+          class="ml-0"><strong style="margin-left: 40px;" class="cuely6 ml-3">class <strong class="cuely5">Meta<strong
+             class="text-secondary">:</strong></strong></strong><br 
+            
+             class="ml-0"><strong style="margin-left: 70px;" class="cuely5 ml-5">model <strong 
+              class="text-secondary">=</strong> Category</strong><br 
+            
+              class="ml-0"><strong style="margin-left: 70px;" class="cuely5 ml-5">fields  <strong 
+                class="text-secondary">= </strong><strong 
+                class="text-warning">[<strong class="text-danger">'title'</strong>]</strong> </strong><br></pre>
+              </div> <br>
+
+   <!-- Views -->
+
+   <p>3. View   (<strong style="background-color: whitesmoke; margin: 4px;">views.py</strong>)</p>
+
+   <div class="col-sm-12 ml-0 text-secondary" 
+   style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+ 
+   <pre><strong style="margin-left: 20px;">python</strong><br><br 
+    
+    class="ml-0"><strong style="margin-left: 10px;"> #views.py</strong><br><br 
+    
+    class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+     class="text-secondary">.</strong>views<strong 
+     class="text-secondary">.</strong>generic </strong>import <strong 
+     class="cuely1">ListView<strong 
+     class="text-secondary">,</strong> CreateView</strong></strong><br 
+    
+     class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+      class="text-secondary">.</strong>urls </strong>import <strong 
+      class="cuely1">reverse_lazy</strong></strong><br 
+    
+      class="ml-0"> <strong style="margin-left: 12px;" class="cuely">from <strong class="cuely1"><strong 
+       class="text-secondary">.</strong>models </strong>import <strong 
+       class="cuely1">Category</strong></strong><br 
+    
+       class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+        class="text-secondary">.</strong>forms </strong>import <strong 
+        class="cuely1">CategoryForm</strong></strong><br><br 
+    
+        class="ml-0"><strong style="margin-left: 20px;" class="cuely8">class <strong class="cuely1">CategoryListView</strong><strong 
+   class="text-warning">(<strong class="cuely7">ListView</strong>)</strong>:</strong><br 
+    
+   class="ml-0"><strong style="margin-left: 50px;" class="cuely7b">model <strong class="text-secondary">=</strong> <strong 
+       class="cuely7">Category</strong></strong><br 
+    
+       class="ml-0"> <strong style="margin-left: 40px;" class="cuely7b">template_name <strong class="text-secondary">=</strong> <strong 
+         class="text-danger">"category_list.html"</strong></strong><br 
+    
+         class="ml-0"><strong style="margin-left: 50px;" class="cuely7b">context_object_name  <strong class="text-secondary">=</strong> <strong 
+         class="text-danger">"categories"</strong></strong><br 
+    
+         class="ml-0"><strong style="margin-left: 20px;" class="cuely8">class <strong class="cuely1">CategoryCreateView</strong><strong 
+          class="text-warning">(<strong class="cuely7">CreateView</strong>)</strong>:</strong><br 
+    
+          class="ml-0"> <strong style="margin-left: 45px;" class="cuely7b">model <strong class="text-secondary">=</strong> <strong 
+              class="cuely7">Category</strong></strong><br 
+    
+              class="ml-0"><strong style="margin-left: 50px;" class="cuely7b">form_class <strong class="text-secondary">=</strong> <strong 
+                class="cuely7">CategoryForm</strong></strong><br 
+    
+                class="ml-0"><strong style="margin-left: 50px;" class="cuely7b">template_name  <strong class="text-secondary">=</strong> <strong 
+                class="text-danger">"category_form.html"</strong></strong><br 
+    
+                class="ml-0"><strong><strong style="margin-left: 50px;" class="cuely7b">success_url  <strong 
+                class="text-secondary">=</strong> reverse_lazy</strong><strong class="text-warning">(<strong 
+                  class="text-danger">'category_list'</strong>)</strong> <strong 
+                  class="text-secondary"># Replace with your URL name</strong></strong></pre>
+
+   </div>
+
+   <p>Alternatively, combine the two views into one by using <strong style="background-color: whitesmoke;">TemplateView</strong> and
+     handling the form submission in <strong style="background-color: whitesmoke;">post().</strong></p> <br>
+
+     <hr><br>
+             
+   <p>4. URLs   (<strong style="background-color: whitesmoke; margin: 4px;">urls.py</strong>)</p>
+
+   <div class="col-sm-12 ml-0 text-secondary" 
+            style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+        
+            <pre><strong id="ul-detail" style="margin-left: 20px;">python</strong><br><br 
+    
+              class="ml-0"><strong style="margin-left: 20px;">#urls.py</strong><br><br 
+    
+              class="ml-0"> <strong style="margin-left: 12px;" class="cuely">from <strong class="cuely1">django<strong 
+                class="text-secondary">.</strong>urls </strong>import <strong 
+                class="cuely2">path</strong></strong><br 
+    
+                class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                  class="text-secondary">.</strong>views </strong>import <strong class="cuely2">CategoryListView<strong 
+                    class="text-secondary">,</strong> CategoryCreateView</strong></strong><br><br 
+    
+                    class="ml-0"><strong style="margin-left: 20px;" class="cuely7">urlpatterns <strong class="text-secondary">=</strong> <strong 
+                  class="text-warning">[</strong></strong><br 
+    
+                  class="ml-0"> <strong style="margin-left: 55px;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                    class="text-danger">'categories/'</strong><strong class="text-secondary">,<strong 
+                      class="cuely1">CategoryListView</strong></strong><strong class="cuely2">.as_view</strong><strong 
+                      class="cuely7b">()</strong>, <strong 
+                    class="cuely1">name</strong>=<strong class="text-danger">'category_list'</strong><strong 
+                    class="cuely">)</strong><strong class="text-secondary">,</strong></strong></strong><br 
+    
+                    class="ml-0"> <strong style="margin-left: 55px;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                      class="text-danger">'categories/add/'</strong><strong class="text-secondary">,<strong 
+                        class="cuely1">CategoryCreateView</strong></strong><strong class="cuely2">.as_view</strong><strong 
+                        class="cuely7b">()</strong>, <strong 
+                      class="cuely1">name</strong>=<strong class="text-danger">'category_add'</strong><strong 
+                      class="cuely">)</strong><strong class="text-secondary">,</strong></strong></strong><br 
+    
+                      class="ml-0"><strong style="margin-left: 20px;" class="text-warning">] </strong></pre>
+            </div> <br>
+
+      <h5>Templates</h5>
+            <p><strong>Category List Template</strong>  (<strong style="background-color: whitesmoke; margin: 4px;">category_list.html</strong>)</p>
+
+   <div class="col-sm-12 ml-0 text-primary"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+    
+    <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">html</strong><br><br 
+      
+      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+     class="text-primary">!DOCTYPE </strong></strong><strong 
+     style="color: rgb(116, 136, 150);">html</strong>&gt;</strong><br 
+      
+     class="ml-0"> <strong class="text-secondary" style="margin-left: 15px;">&lt;<strong class="text-danger"><strong 
+       class="text-primary">html <strong style="color:  rgb(156, 151, 160);">lang</strong>=</strong></strong><strong 
+       class="text-danger">"en"</strong>&gt;</strong><br 
+      
+       class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+        class="text-primary">head</strong></strong>&gt;</strong><br 
+      
+        class="ml-0"><strong class="text-secondary" style="margin-left: 55px;">&lt;<strong class="text-danger"><strong 
+          class="text-primary">meta <strong style="color:  rgb(156, 151, 160);">charset</strong>=</strong></strong><strong 
+          class="text-danger">"UTF-8"</strong>&gt;</strong><br 
+      
+          class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+            class="text-primary">meta <strong style="color:  rgb(156, 151, 160);">name</strong>=</strong></strong><strong 
+            class="text-danger">"viewport"</strong> content= <strong 
+            class="text-danger">"width=device-width, initial-scale=1.0"</strong>&gt;</strong><br 
+      
+            class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+      class="text-primary">title</strong></strong>&gt;<strong class="text-secondary">Categories</strong>&lt;/<strong 
+      class="text-danger"><strong class="text-primary">title</strong></strong>&gt;</strong><br 
+      
+      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+        class="text-primary">head</strong></strong>&gt;</strong><br 
+      
+        class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+          class="text-primary">body</strong></strong>&gt;</strong><br 
+      
+          class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+            class="text-primary">h4</strong></strong>&gt;<strong class="text-secondary">Categories</strong>&lt;/<strong 
+            class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+                class="ml-0"><strong class="text-secondary" style="margin-left: 80px;"><strong 
+                  class="text-secondary">&#123;% for category in categories %&#125;</strong></strong><br 
+      
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 120px;">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">h4</strong></strong>&gt;<strong 
+                    class="text-secondary">&#123;{ category.title }&#125;</strong>&lt;/<strong 
+                    class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+                    class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;"><strong 
+                      class="text-secondary">&#123;% empty %&#125;</strong></strong><br 
+      
+                      class="ml-0"><strong class="text-secondary" style="margin-left: 120px;">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">h4</strong></strong>&gt;<strong 
+                        class="text-secondary">No categories available.</strong>&lt;/<strong 
+                        class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+                        class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;"><strong 
+                          class="text-secondary">&#123;% endfor %&#125;</strong></strong><br 
+      
+                          class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;/<strong class="text-danger"><strong 
+                  class="text-primary">ul</strong></strong>&gt;</strong><br 
+
+                  
+                  class="ml-0"> <strong class="text-secondary" style="margin-left: 30px;">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">a <strong style="color:  rgb(156, 151, 160);">href</strong>=</strong></strong><strong 
+                    class="text-danger">"&#123;% url 'category_add' %&#125;"</strong>&gt;<strong 
+                    class="text-secondary">Add a New Category</strong></strong><strong 
+                    class="text-secondary">&lt;/<strong class="text-danger"><strong 
+                      class="text-primary">a</strong></strong>&gt;</strong><br 
+      
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                class="text-primary">body</strong></strong>&gt;</strong><br 
+      
+                class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                class="text-primary">html</strong></strong>&gt;</strong></pre>
+  
+  </div> 
+
+
+  <p><strong>Category Form  Template</strong>  (<strong style="background-color: whitesmoke; margin: 4px;">category_form.html</strong>)</p>
+
+   <div class="col-sm-12 ml-0 text-primary"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+    
+    <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">html</strong><br><br 
+      
+      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+     class="text-primary">!DOCTYPE </strong></strong><strong 
+     style="color: rgb(116, 136, 150);">html</strong>&gt;</strong><br 
+      
+     class="ml-0"> <strong class="text-secondary" style="margin-left: 15px;">&lt;<strong class="text-danger"><strong 
+       class="text-primary">html <strong style="color:  rgb(156, 151, 160);">lang</strong>=</strong></strong><strong 
+       class="text-danger">"en"</strong>&gt;</strong><br 
+      
+       class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+        class="text-primary">head</strong></strong>&gt;</strong><br 
+      
+        class="ml-0"><strong class="text-secondary" style="margin-left: 55px;">&lt;<strong class="text-danger"><strong 
+          class="text-primary">meta <strong style="color:  rgb(156, 151, 160);">charset</strong>=</strong></strong><strong 
+          class="text-danger">"UTF-8"</strong>&gt;</strong><br 
+      
+          class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+            class="text-primary">meta <strong style="color:  rgb(156, 151, 160);">name</strong>=</strong></strong><strong 
+            class="text-danger">"viewport"</strong> content= <strong 
+            class="text-danger">"width=device-width, initial-scale=1.0"</strong>&gt;</strong><br 
+      
+            class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+      class="text-primary">title</strong></strong>&gt;<strong class="text-secondary">Add Category</strong>&lt;/<strong 
+      class="text-danger"><strong class="text-primary">title</strong></strong>&gt;</strong><br 
+      
+      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+        class="text-primary">head</strong></strong>&gt;</strong><br 
+      
+        class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+          class="text-primary">body</strong></strong>&gt;</strong><br 
+      
+          class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+            class="text-primary">h4</strong></strong>&gt;<strong class="text-secondary">Add a New Category</strong>&lt;/<strong 
+            class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+            class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;!-- Form for adding a category --&gt;</strong><br 
+      
+            class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+                  class="text-primary">form <strong style="color:  rgb(156, 151, 160);">method</strong>=</strong></strong><strong 
+                  class="text-danger">"post"</strong>&gt;</strong><br 
+      
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 80px;"><strong 
+                  class="text-secondary">&#123;% csrf_token %&#125;</strong></strong><br 
+      
+                  class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;"><strong 
+                    class="text-secondary">&#123;{ form.as_p }&#125;</strong></strong><br 
+      
+                    class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;">&lt;<strong class="text-danger"><strong 
+                      class="text-primary">button <strong style="color:  rgb(156, 151, 160);">type</strong>=</strong></strong><strong 
+                      class="text-danger">"submit"</strong>&gt;<strong class="text-secondary">Add Category</strong><strong 
+                      class="text-secondary">&lt;/<strong class="text-danger"><strong 
+                        class="text-primary">button</strong></strong>&gt;</strong><br 
+      
+                        class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;/<strong class="text-danger"><strong 
+                      class="text-primary">form</strong></strong>&gt;</strong><br 
+      
+                      
+                      class="ml-0"> <strong class="text-secondary" style="margin-left: 30px;">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">a <strong style="color:  rgb(156, 151, 160);">href</strong>=</strong></strong><strong 
+                        class="text-danger">"&#123;% url 'category_list' %&#125;"</strong>&gt;<strong 
+                        class="text-secondary">Back to Categories</strong></strong><strong 
+                        class="text-secondary">&lt;/<strong class="text-danger"><strong 
+                          class="text-primary">a</strong></strong>&gt;</strong><br 
+      
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                class="text-primary">body</strong></strong></strong>&gt;</strong><br 
+      
+                class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                class="text-primary">html</strong></strong>&gt;</strong></pre>
+  
+  </div> <br>
+
+  <hr>
+
+  <h5>Alternative: Combining List and Create in One View</h5>
+
+  <hr>
+    
+  <p>If you want both listing and creation in a single page, you can 
+    use <strong style="background-color: whitesmoke;">TemplateView</strong>:</p>
+
+     <!-- Views -->
+
+
+   <div class="col-sm-12 ml-0 text-secondary" 
+   style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+ 
+   <pre><strong style="margin-left: 20px;">python</strong><br><br 
+    
+    class="ml-0"><strong style="margin-left: 10px;"> #views.py</strong><br><br 
+    
+    class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+     class="text-secondary">.</strong>views<strong 
+     class="text-secondary">.</strong>generic </strong>import <strong 
+     class="cuely1">TemplateView</strong></strong><br 
+    
+     class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+      class="text-secondary">.</strong>shortcuts  </strong>import <strong 
+      class="cuely2">redirect</strong></strong><br 
+    
+      class="ml-0"> <strong style="margin-left: 12px;" class="cuely">from <strong class="cuely1"><strong 
+       class="text-secondary">.</strong>models </strong>import <strong 
+       class="cuely1">Category</strong></strong><br 
+    
+       class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+        class="text-secondary">.</strong>forms </strong>import <strong 
+        class="cuely1">CategoryForm</strong></strong><br><br 
+    
+        class="ml-0"><strong style="margin-left: 20px;" class="cuely8">class <strong class="cuely2">CategoryView</strong><strong 
+   class="text-warning">(<strong class="cuely7">TemplateView</strong>)</strong>:</strong><br 
+  
+       class="ml-0"> <strong style="margin-left: 40px;" class="cuely7b">template_name <strong class="text-secondary">=</strong> <strong 
+         class="text-danger">"category.html"</strong></strong><br><br 
+    
+    
+         class="ml-0"><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">get_context_data</strong><strong 
+          class="text-warning">(<strong class="cuely7">self<strong class="text-secondary">, **</strong>kwargs</strong>)</strong>:</strong><br 
+
+          class="ml-0"><strong style="margin-left: 45px;" class="cuely7">context <strong 
+            class="text-secondary">=</strong> <strong class="cuely1">super</strong><strong 
+            class="text-warning">()</strong>.<strong class="cuely2">get_context_data</strong><strong 
+            class="text-warning">(<strong class="text-secondary">**</strong><strong 
+            class="cuely">kwargs</strong>)</strong></strong><br
+
+            class="ml-0"><strong style="margin-left: 45px;" class="cuely7">context <strong 
+              class="text-warning">[<strong class="text-danger">'form'</strong>]</strong><strong 
+              class="text-secondary"> = CategoryForm</strong><strong 
+              class="text-warning">()</strong></strong><br
+
+              class="ml-0"><strong style="margin-left: 45px;" class="cuely7">context <strong 
+                class="text-warning">[<strong class="text-danger">'categories'</strong>]</strong><strong 
+                class="text-secondary"> = Category.<strong class="cuely7">objects</strong>.<strong class="cuely2">all</strong></strong><strong 
+                class="text-warning">()</strong></strong><br
+          
+          class="ml-0"> <strong style="margin-left: 40px;" class="cuely">return </strong><strong 
+          class="cuely7">context</strong><br><br
+        
+          class="ml-0"><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">post</strong><strong 
+          class="text-warning">(<strong class="cuely7">self<strong class="text-secondary">,</strong> request<strong 
+          class="text-secondary">, *</strong>args<strong class="text-secondary">, **</strong>kwargs</strong>)</strong>:</strong><br 
+
+          class="ml-0"><strong style="margin-left: 50px;" class="cuely7">form</strong><strong 
+            class="text-secondary"> = <strong class="cuely2">CategoryForm</strong></strong><strong 
+            class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">.</strong></strong><strong class="cuely2">POST</strong>)</strong></strong><br
+
+      class="ml-0"><strong style="margin-left: 50px;" class="cuely">if <strong class="cuely7">form</strong><strong 
+        class="cuely2"><strong class="text-secondary">.</strong>is_valid<strong class="text-warning">()</strong>:</strong></strong><br
+        
+        class="ml-0"><strong style="margin-left: 80px;" class="cuely7">form<strong 
+        class="cuely2"><strong class="text-secondary">.</strong>save<strong class="text-warning">()</strong></strong></strong><br 
+
+        
+                  class="ml-0"><strong style="margin-left: 80px;" class="cuely">return <strong 
+                    class="cuely2">redirect</strong><strong 
+                    class="text-warning">(<strong class="text-danger">'category_view'</strong>)</strong> <strong 
+                    class="text-secondary"> # Replace 'home' with your app's home URL name</strong></strong><br 
+
+        class="ml-0"><strong style="margin-left: 50px;" class="cuely">return <strong class="cuely2"><strong 
+          class="cuely7">self</strong><strong class="text-secondary">.</strong>render_to_response</strong><strong 
+            class="text-warning">(<strong class="cuely2"><strong 
+              class="cuely7">self</strong><strong class="text-secondary">.</strong>get_context_data</strong><strong 
+              class="cuely">(<strong class="cuely7">form<strong class="text-secondary">=</strong>form</strong>)</strong>)</strong></strong></pre>
+
+</div> <br>
+
+
+<p>4. Template    (<strong style="background-color: whitesmoke; margin: 4px;">category.html</strong>)</p>
+
+   <div class="col-sm-12 ml-0 text-primary"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+    
+    <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">html</strong><br><br 
+      
+      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+     class="text-primary">!DOCTYPE </strong></strong><strong 
+     style="color: rgb(116, 136, 150);">html</strong>&gt;</strong><br 
+      
+     class="ml-0"> <strong class="text-secondary" style="margin-left: 15px;">&lt;<strong class="text-danger"><strong 
+       class="text-primary">html <strong style="color:  rgb(156, 151, 160);">lang</strong>=</strong></strong><strong 
+       class="text-danger">"en"</strong>&gt;</strong><br 
+      
+       class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+        class="text-primary">head</strong></strong>&gt;</strong><br 
+      
+        class="ml-0"><strong class="text-secondary" style="margin-left: 55px;">&lt;<strong class="text-danger"><strong 
+          class="text-primary">meta <strong style="color:  rgb(156, 151, 160);">charset</strong>=</strong></strong><strong 
+          class="text-danger">"UTF-8"</strong>&gt;</strong><br 
+      
+          class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+            class="text-primary">meta <strong style="color:  rgb(156, 151, 160);">name</strong>=</strong></strong><strong 
+            class="text-danger">"viewport"</strong> content= <strong 
+            class="text-danger">"width=device-width, initial-scale=1.0"</strong>&gt;</strong><br 
+      
+            class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+      class="text-primary">title</strong></strong>&gt;<strong class="text-secondary">Categories</strong>&lt;/<strong 
+      class="text-danger"><strong class="text-primary">title</strong></strong>&gt;</strong><br 
+      
+      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+        class="text-primary">head</strong></strong>&gt;</strong><br 
+      
+        class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+          class="text-primary">body</strong></strong>&gt;</strong><br 
+      
+          class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+            class="text-primary">h4</strong></strong>&gt;<strong class="text-secondary">Categories</strong>&lt;/<strong 
+            class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+            class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;!-- Form for adding a category --&gt;</strong><br 
+      
+            class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+                  class="text-primary">form <strong style="color:  rgb(156, 151, 160);">method</strong>=</strong></strong><strong 
+                  class="text-danger">"post"</strong>&gt;</strong><br 
+      
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 80px;"><strong 
+                  class="text-secondary">&#123;% csrf_token %&#125;</strong></strong><br 
+      
+                  class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;"><strong 
+                    class="text-secondary">&#123;{ form.as_p }&#125;</strong></strong><br 
+      
+                    class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;">&lt;<strong class="text-danger"><strong 
+                      class="text-primary">button <strong style="color:  rgb(156, 151, 160);">type</strong>=</strong></strong><strong 
+                      class="text-danger">"submit"</strong>&gt;<strong class="text-secondary">Add Category</strong><strong 
+                      class="text-secondary">&lt;/<strong class="text-danger"><strong 
+                        class="text-primary">button</strong></strong>&gt;</strong><br 
+      
+                        class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;/<strong class="text-danger"><strong 
+                      class="text-primary">form</strong></strong>&gt;</strong><br 
+      
+                      class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">hr</strong></strong>&gt;</strong><br 
+      
+                        class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;!-- Display all categories --&gt;</strong><br 
+      
+                        class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+              class="text-primary">h4</strong></strong>&gt;<strong class="text-secondary">Category List</strong>&lt;/<strong 
+              class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+              class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+                class="text-primary">ul</strong></strong>&gt;</strong><br 
+      
+                class="ml-0"><strong class="text-secondary" style="margin-left: 80px;"><strong 
+                  class="text-secondary">&#123;% for category in categories %&#125;</strong></strong><br 
+      
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 120px;">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">h4</strong></strong>&gt;<strong 
+                    class="text-secondary">&#123;{ category.title }&#125;</strong>&lt;/<strong 
+                    class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+                    class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;"><strong 
+                      class="text-secondary">&#123;% empty %&#125;</strong></strong><br 
+      
+                      class="ml-0"><strong class="text-secondary" style="margin-left: 120px;">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">h4</strong></strong>&gt;<strong 
+                        class="text-secondary">No categories available.</strong>&lt;/<strong 
+                        class="text-danger"><strong class="text-primary">h4</strong></strong>&gt;</strong><br 
+      
+                        class="ml-0"> <strong class="text-secondary" style="margin-left: 80px;"><strong 
+                          class="text-secondary">&#123;% endfor %&#125;</strong></strong><br 
+      
+                          class="ml-0"><strong class="text-secondary" style="margin-left: 50px;">&lt;/<strong class="text-danger"><strong 
+                  class="text-primary">ul</strong></strong>&gt;</strong><br 
+      
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                class="text-primary">body</strong></strong>&gt;</strong><br 
+      
+                class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                class="text-primary">html</strong></strong>&gt;</strong></strong></pre>
+  
+  </div> <br>
+
+  <hr> <br>
+<div>
+  
+  <h5>Key Points:</h5>
+
+  <ol>
+    <li style="list-style: decimal;">Use  <strong style="background-color: whitesmoke;">ListView</strong> and <strong 
+      class="" style="background-color: whitesmoke;">CreateView</strong> for a more modular approach.</li>
+
+      <li style="list-style: decimal;">Use  <strong style="background-color: whitesmoke;">TemplateView </strong> and <strong 
+        class="" style="background-color: whitesmoke;">get_context_data() </strong> for combining listing and creation on the same page.</li>
+    
+        <li style="list-style: decimal;">Handle redirects in <strong style="background-color: whitesmoke;">post() </strong> to avoid form resubmission issues.</li>
+      
+        <li style="list-style: decimal;">Customize templates to fit your application's design.</li>
+  </ol>
+  <p>This approach aligns with Django's class-based view patterns while maintaining flexibility.</p>
+</div>
+   </div>
+    
+</div>
+
+
+
+
+
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <button type="button" class="btn btn-success">
+                        <a class="text-white" href="{% url 'blog7' %}">Prev</a></button>
+                </div>
+                <div class="col" style="text-align: end;">
+                    <button type="button" class="btn btn-success">
+                        <a class="text-white text-align-right" href="{% url 'blog8' %}">next</a></button>
+              </div>
+            </div><br>
+
+            {% else %}
+                <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+            {% endif %}
+
+    {% endblock %}
+
+
+

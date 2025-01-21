@@ -1,0 +1,152 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+   .col-sm-10 {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+  .btn-success {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+    @media screen and (min-width: 400px) {
+    .btn-success {
+    margin-left: 10px;
+    margin-right: 10px;
+    }
+    .col-sm-10 {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+  }
+  
+  @media screen and (min-width: 576px) {
+    .btn-success {
+    margin-left: 40px;
+    margin-right: 40px;
+    }
+    .col-sm-10 {
+      margin-left: 50px;
+      margin-right: 10px;
+    }
+  } 
+
+  @media screen and (min-width: 911px) {
+    .btn-success {
+    margin-left: 60px;
+    margin-right: 50px;
+    }
+    .col-sm-10 {
+      margin-left: 70px;
+      margin-right: 50px;
+    }
+  } 
+
+  @media screen and (min-width: 991px) {
+    .btn-success {
+    margin-left: 120px;
+    margin-right: 50px;
+    }
+    .col-sm-10 {
+      margin-left: 120px;
+      margin-right: 10px;
+    }
+  } 
+
+  @media screen and (min-width: 999px) {
+    .btn-success {
+    margin-left: 120px;
+    margin-right: 90px;
+    }
+    .col-sm-10 {
+      margin-left: 120px;
+      margin-right: 90px;
+    }
+  } 
+  </style>
+  <!--col-sm-10 col-md-10 col-lg-10-->
+  
+
+{% if user.is_authenticated %}
+
+
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'home' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'django' %}">Next</a></button>
+  </div>
+</div>
+
+
+{% endif %}
+<div class="row">
+  <div class="col-sm-10 col-md-10 col-lg-10">
+    <h4 id="d-home" class="text-danger ml-0">DJANGO TUTORIAL COMPLETE GUIDE</h4>
+    
+    
+    <h6>New to Django? No worries, Let's get started:........</h6>
+    <h4 class="text-primary">Subscribe to learn how to create your own django
+         Website in few minutes </h4>
+     <h4 id="courses" class="text-danger">OUR COURSES</h4>
+     <p class="ml-0" mr-5> Our courses come with well detailed line by line guide on creating 
+      a world class website to suite your own need
+   </p>
+   <ol class="ml-3">
+     <li>python download and installation guide</li>
+     <li>Django installation</li>
+     <li>How to configure a code editor</li>
+   </ol>
+   
+   <h4>MORE FROM THE TUTORIALS</h4>
+  
+   <ol class="ml-3">
+    <li>
+        You'll get to learn to work with the easy to use code editor
+    </li>
+    <li>
+        You'll learn how to create an app and lounch your first django project
+    </li>
+    <li>
+        You'll learn the three steps on <strong>urls</strong> routing
+    </li>
+    <li>
+        You'll learn how to use rich text editor and lots more
+    </li>
+  
+  </ol>
+  {% if user.is_authenticated %}
+    <p>Thank you for choosing us!!! go to 
+      <a class="text-primary" href="{% url 'django' %}">next</a> page to learn more
+    </p>
+  {% else %}
+    <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+  {% endif %}
+</div>
+</div>
+{% if user.is_authenticated %}
+
+<div class="container">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+          <a class="text-white" href="{% url 'home' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'django' %}">Next</a>
+        </button>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

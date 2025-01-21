@@ -1,0 +1,445 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+
+{% if user.is_authenticated %}
+
+
+<div class="container"> <br> <br>
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'blog2b' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog4' %}">Next</a></button>
+  </div>
+  </div>
+
+<style>
+  .cuely{
+     color: rgb(147, 87, 204);
+  } 
+        
+   .cuely1 {
+       color: #00CC66;
+   }
+   .cuely2 {
+       color: rgb(185, 185, 114);
+   }
+   .cuely3 {
+       color: rgb(146, 92, 92);
+   }
+
+   .cuely4 {
+      color: #ddff99;
+   }
+
+   .cuely5 {
+    color: #6880ee;
+   }
+
+   .cuely6 {
+    color: #000080;
+   }
+
+  
+
+   .cue {
+      color: #e6fff7;
+   }
+ </style>
+  
+
+<div class="row">
+  <div class="col-sm-10 col-md-10 col-lg-10">
+      <h4 id="crud_model" class="ml-0 mt-3">Create, Read, Update and Delete and Forms Handling CBV</h4>
+      <p class="ml-0">
+        In Django, CreateView, UpdateView, and DeleteView class-based views (CBVs) provide a quick and
+         clean way to handle form-based operations for creating, updating, and deleting 
+        model instances. Here’s a guide on how to use each of them.
+      </p>
+
+<h5>1. Setting Up the Model</h5>
+<p class="ml-0">Let’s start with a simple model. For this example, we’ll create a Post model that represents blog posts with
+   a title, content, and timestamp.</p>
+      <div class="col-sm-12 ml-0 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+        <pre style="margin-left: 10px;" class="text-secondary">python</pre>
+        <pre style="margin-left: 10px;" class="text-secondary">models.py</pre>
+
+        <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">django<strong 
+         class="cuely2">.</strong>db </strong>import <strong 
+         class="cuely1">models</strong></pre>
+
+
+         <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">django<strong 
+          class="cuely2">.</strong>urls </strong>import <strong 
+          class="cuely1">reverse</strong></pre>
+    
+     <pre style="margin-left: 10px;" class="cuely6">class <strong class="cuely5">Post<strong 
+       class="text-warning">(<strong class="cuely5">models<strong class="text-white">.</strong>Model</strong>)</strong><strong class="text-white">:</strong></strong></pre>
+     
+       <pre style="margin-left: 40px;" class="cuely5 ml-4">title <strong class="text-white">=<strong class="cuely5"> models<strong 
+        class="text-white">.</strong>CharField</strong></strong><strong 
+        class="text-warning">(<strong class="cuely5">max_length<strong class="text-white">=</strong><strong class="cuely2">200</strong></strong>)</strong></pre>
+
+        <pre style="margin-left: 40px;" class="cuely5 ml-4">body <strong class="text-white">=<strong class="cuely5"> models<strong 
+          class="text-white">.</strong>TextField</strong></strong><strong 
+          class="text-warning">(<strong class="cuely5">max_length<strong class="text-white">=</strong><strong 
+          class="cuely2">20000</strong></strong>)</strong></pre>
+
+        <pre style="margin-left: 40px;" class="cuely5 ml-4">post_date <strong class="text-white">=<strong class="cuely5"> models<strong 
+          class="text-white">.</strong>DateTimeField</strong></strong><strong 
+          class="text-warning">(<strong class="cuely5">auto_now_add<strong 
+            class="text-white">=</strong><strong class="cuely">True</strong></strong>)</strong></pre>
+
+               <pre style="margin-left: 40px;" class="cuely6 ml-4">def <strong class="cuely2">__str__<strong 
+                 class="text-warning">(<strong class="cuely5">self</strong>)</strong><strong class="text-white">:</strong></strong></pre>
+               
+                 <pre style="margin-left: 70px;" class="cuely6 ml-5">return <strong class="cuely5">self<strong 
+                  class="text-white">.</strong>title</strong></pre>
+
+                  <pre style="margin-left: 40px;" class="cuely6 ml-4">def <strong class="cuely2">get_absolute_url<strong 
+                    class="text-warning">(<strong class="cuely5">self</strong>)</strong><strong class="text-white">:</strong></strong></pre>
+                  
+                 <pre style="margin-left: 70px;" class="cuely6 ml-5">return <strong class="cuely5">reverse<strong 
+                   class="text-warning">(<strong class="cuely5">'post'<strong class="text-white">,</strong> args<strong 
+                   class="text-white">=</strong><strong class="text-warning">[</strong>str<strong 
+                   class="cuely2">(<strong class="cuely5">self</strong><strong 
+                   class="text-white">.</strong>id)</strong><strong 
+                   class="text-warning">]</strong></strong>)</strong></strong></pre>
+      </div>   <br>
+
+      <h5 id="crud_create">2. Create a Form with CreateView</h5>
+      <p class="ml-0">The CreateView is used to handle the creation of new instances. It automatically 
+        uses a form based on the model and saves it upon validation.</p>
+      
+       
+            <div class="col-sm-12 ml-0 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+             <pre style="margin-left: 10px;" class="text-secondary">python</pre>
+             <pre style="margin-left: 10px;" class="text-secondary">views.py</pre>
+
+             <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">django<strong 
+              class="cuely2">.</strong>views<strong class="cuely2">.</strong>generic</strong> import <strong 
+              class="cuely1">CreateView</strong></pre>
+
+          
+          <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+              class="cuely1">Post</strong></pre>
+          
+              <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">.forms</strong> import <strong 
+          class="cuely1">CommentForm</strong></pre>
+         
+          <pre style="margin-left: 10px;" class="cuely6">class <strong class="cuely5">PostView<strong 
+            class="text-warning">(<strong class="cuely5">CreateView</strong>)</strong><strong class="text-white">:</strong></strong></pre>
+          
+            <pre style="margin-left: 40px;" class="cuely5 ml-4">model <strong class="text-secondary">=</strong> Post</pre>
+
+            <!-- <pre class="cuely5 ml-4">form_class <strong class="text-white">=</strong> PostForm</pre> -->
+        
+            <pre style="margin-left: 40px;" class="cuely5 ml-4">template_name <strong class="text-secondary">=</strong> <strong 
+              class="text-danger">'post.html'</strong></pre>
+            
+            <pre style="margin-left: 40px;" class="cuely5 ml-4">#fields <strong class="text-secondary">=</strong> <strong 
+              class="text-danger">'__all__'</strong> <strong class="text-secondary">#how to add all fields from models.py</strong></pre>
+
+              <pre style="margin-left: 40px;" class="cuely5 ml-4">fields <strong class="text-secondary">=</strong> <strong 
+                class="text-warning">(<strong class="text-danger">'title'<strong 
+                  class="text-secondary">,</strong> 'body'</strong>)</strong> <strong 
+                  class="text-secondary">#how to add all fields from models.py</strong> <strong 
+                  class="text-secondary">how to add specific fields from models.py</strong></pre>
+
+                  <pre style="margin-left: 40px;" class="cuely5 ml-4">success_url <strong class="text-secondary">=</strong><strong 
+                    class="text-danger"> '/'</strong> <strong 
+                      class="text-secondary">#how to add all fields from models.py</strong> <strong 
+                      class="text-secondary"># URL to redirect after a successful form submission (optional)
+                    </strong></pre>
+
+                    <pre style="margin-left: 40px;" class="text-secondary ml-4"># If you want to dynamically determine the success URL, override `get_success_url`
+                    </pre>
+
+                    <pre style="margin-left: 40px;" class="cuely6 ml-4"># def  <strong class="cuely5">get_success_url<strong 
+                      class="text-warning">(<strong class="cuely5">self</strong>)</strong><strong class="text-white">:</strong></strong></pre>
+                    
+                      <pre style="margin-left: 90px;" class="cuely6 ml-5">return <strong class="cuely5">reverse<strong 
+                        class="text-warning">(<strong class="cuely5">'post_detail'<strong class="text-white">,</strong> kwargs<strong 
+                        class="text-white">=</strong><strong class="text-warning">&#123;</strong>'pk'<strong 
+                        class="text-white">:</strong> self<strong class="text-white">.</strong>object<strong class="text-white">.</strong>pk<strong 
+                        class="text-warning">&#125;</strong></strong>)</strong></strong></pre>      
+              </div><br>
+
+              <h5>3. Using UpdateView to Edit an Existing Post</h5>
+              <p>
+                The UpdateView allows you to edit an existing Post object. It will fetch the object by primary key
+                 (or another field if specified) and populate the form with its data.
+              </p>
+
+              <div class="col-sm-12 ml-0 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+                <pre style="margin-left: 10px;" class="text-secondary">python</pre>
+               
+                <pre style="margin-left: 10px;" class="text-secondary">views.py</pre>
+   
+                <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">django<strong 
+                 class="cuely2">.</strong>views<strong class="cuely2">.</strong>generic</strong> import <strong 
+                 class="cuely1">UpdateView</strong></pre>
+   
+             <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+                 class="cuely1">Post</strong></pre>
+             
+             <pre style="margin-left: 10px;" class="cuely6">class <strong class="cuely5">UpdatePostView<strong 
+               class="text-warning">(<strong class="cuely5">UpdateView</strong>)</strong><strong class="text-white">:</strong></strong></pre>
+             
+               <pre style="margin-left: 40px;" class="cuely5 ml-4">model <strong class="text-white">=</strong> Post</pre>
+   
+               <!-- <pre class="cuely5 ml-4">form_class <strong class="text-white">=</strong> PostForm</pre> -->
+           
+               <pre style="margin-left: 40px;" class="cuely5 ml-4">template_name <strong class="text-white">=</strong> <strong 
+                class="text-danger">'update_post.html'</strong> <strong class="text-secondary"># Can use the same template as CreateView</strong></pre>
+               
+                <pre style="margin-left: 40px;" class="cuely5 ml-4">form_class  <strong class="text-white">=</strong> EditForm</pre>
+                 
+                     <pre style="margin-left: 40px;" class="cuely5 ml-4">success_url <strong class="text-white">=</strong> reverse_lazy<strong class="text-warning">(<strong 
+                      class="text-danger">'home'</strong>)</strong> <strong 
+                         class="text-secondary"># Redirect after update</strong> </pre>
+                 </div> <br>
+
+                 <!-- second column -->
+
+                 <h5>4. Using DeleteView to Delete a Post</h5>
+
+                 <p>The DeleteView confirms deletion and then deletes the object upon user confirmation.</p>
+
+                 <div class="col-sm-12 ml-0 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+                  <pre style="margin-left: 10px;" class="text-secondary">python</pre>
+                  <pre style="margin-left: 10px;" class="text-secondary">views.py</pre>
+     
+                  <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">django<strong 
+                   class="cuely2">.</strong>views<strong class="cuely2">.</strong>generic</strong> import <strong 
+                   class="cuely1">DeleteView</strong></pre>
+     
+               <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+                   class="cuely1">Post</strong></pre>
+               
+               <pre style="margin-left: 10px;" class="cuely6">class <strong class="cuely5">DeletePostView<strong 
+                 class="text-warning">(<strong class="cuely5">DeleteView</strong>)</strong><strong class="text-white">:</strong></strong></pre>
+               
+                 <pre style="margin-left: 40px;" class="cuely5 ml-4">model <strong class="text-white">=</strong> Post</pre>
+     
+                 <!-- <pre class="cuely5 ml-4">form_class <strong class="text-white">=</strong> PostForm</pre> -->
+             
+                 <pre style="margin-left: 40px;" class="cuely5 ml-4">template_name <strong class="text-white">=</strong> <strong 
+                  class="text-danger">'delete_post.html'</strong></pre>
+                 
+     
+                       <pre style="margin-left: 40px;" class="cuely5 ml-4">success_url <strong class="text-white">=</strong> reverse_lazy<strong class="text-warning">(<strong 
+                        class="text-danger">'home'</strong>)</strong> <strong 
+                           class="text-secondary"># Redirect after deletion</strong> </pre>
+                   </div> <br>
+
+                    <h5 id="model_form">5. Creating a Form for the Model</h5>
+
+                    <p>
+                      1. For <strong>CreateView</strong> and <strong>UpdateView</strong>, you can use Django’s built-in model form,
+                       which will automatically generate a form for the Book model fields. 
+                      You can specify a form if you need custom validation or extra fields.
+                    </p>
+                    <p>2. You can add widget to create a standard text input field, class, placeholder and form-control class</p>
+
+                    <!--MODEL FORMS -->
+
+                    <div class="col-sm-12 ml-0 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+                     
+                      <pre><strong style="margin-left: 10px;" class="text-secondary">python</strong><br><br 
+                        
+                        class="ml-0"><strong style="margin-left: 10px;" class="text-secondary"># forms.py</strong><br><br 
+                        
+                        class="ml-0"><strong style="margin-left: 10px;" class="cuely">from <strong 
+                          class="cuely1">django</strong> import <strong 
+                       class="cuely1">forms</strong></strong><br 
+                        
+                       class="ml-0"><strong style="margin-left: 10px;" class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+                       class="cuely1">Post</strong></strong><br><br 
+                        
+                       class="ml-0"><strong style="margin-left: 10px;" class="cuely6">class <strong class="cuely5">PostForm<strong 
+                     class="text-warning">(<strong class="cuely5">forms<strong
+                      class="text-white">.</strong>ModelForm</strong>)</strong><strong
+                      class="text-white">:</strong></strong></strong><br 
+                        
+                      class="ml-0"><strong style="margin-left: 40px;" class="cuely6 ml-3">class <strong class="cuely5">Meta<strong
+                         class="text-secondary">:</strong></strong></strong><br 
+                        
+                         class="ml-0"><strong style="margin-left: 70px;" class="cuely5 ml-5">model <strong 
+                          class="text-secondary">=</strong> Post</strong><br 
+                        
+                          class="ml-0"><strong style="margin-left: 70px;" class="cuely5 ml-5">fields  <strong 
+                            class="text-secondary">= </strong><strong 
+                            class="text-warning">[<strong class="text-danger">'title'<strong class="text-secondary">,</strong> 'body'<strong 
+                            class="text-secondary">,</strong> 'post_date'</strong>]</strong> </strong><br><br 
+                        
+                            class="ml-0"><strong style="margin-left: 70px;" class="text-secondary"># widget customization </strong><br 
+                        
+                            class="ml-0"><strong style="margin-left: 70px;" class="cuely5 ml-5">widgets <strong 
+                              class="text-secondary">= </strong><strong 
+                              class="text-warning">&#123;<strong><br 
+                        
+                                class="ml-0"><strong style="margin-left: 90px;" class="text-danger ml-5">'title' <strong 
+                                class="text-secondary">: </strong> <strong 
+                                class="cuely5">forms<strong class="text-secondary">.</strong>TextInput<strong 
+                                class="cuely">(</strong>attrs<strong class="text-secondary">=</strong>&#123;</strong>'class'<strong 
+                                class="text-white">:</strong> 'form-control'<strong class="text-secondary">,</strong> 'placeholder'<strong 
+                                class="text-white">:</strong> 'Enter the Title here<strong class="text-white">:</strong>' <strong 
+                                class="cuely5">&#125;</strong><strong class="cuely">)</strong><strong class="text-white">,</strong></strong><br 
+                        
+                                class="ml-0"><strong style="margin-left: 90px;" class="text-danger ml-5">'body' <strong 
+                                      class="text-white">: </strong> <strong 
+                                    class="cuely5">forms<strong class="text-white">.</strong>Textarea<strong 
+                                    class="cuely">(</strong>attrs<strong class="text-white">=</strong>&#123;</strong>'class'<strong 
+                                    class="text-white">:</strong> 'form-control'<strong class="text-white">,</strong> 'placeholder'<strong 
+                                    class="text-white">:</strong> 'Enter your post here<strong class="text-white">:</strong>' <strong 
+                                    class="cuely5">&#125;</strong><strong class="cuely">)</strong><strong class="text-white">,</strong></strong><br 
+                        
+                                    class="ml-0"><strong style="margin-left: 90px;" class="text-danger ml-5">'post_date' <strong 
+                                      class="text-white">: </strong> <strong 
+                                      class="cuely5">forms<strong class="text-white">.</strong>DateInput<strong 
+                                      class="cuely">(</strong>attrs<strong class="text-white">=</strong>&#123;</strong>'class'<strong 
+                                      class="text-white">:</strong> 'form-control'<strong class="text-white">,</strong> 'type'<strong 
+                                      class="text-white">:</strong> 'date<strong class="text-white">:</strong>' <strong 
+                                      class="cuely5">&#125;</strong><strong class="cuely">)</strong><strong 
+                                      class="text-white">,</strong></strong><br 
+                        
+                                      class="ml-0"><strong style="margin-left: 40px;" class="text-warning">&#125;</strong></pre>
+                          </div> <br>
+                       
+                       <h5 class="text-dark">6. Setting Up URLs</h5>
+
+                <p class="text-dark">
+                  In your <strong>urls.py</strong>, create URL patterns for each view:
+              </p>
+                <div class="col-sm-12 ml-0 text-secondary" 
+                style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+
+                <pre style="margin-left: 10px;">python</pre>
+                <pre style="margin-left: 10px;">#urls.py</pre>
+
+                <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>urls </strong>import <strong class="cuely1">path</strong></pre>
+
+                  <pre style="margin-left: 10px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>views  </strong>import <strong 
+                    class="cuely1">CreateView<strong class="text-secondary">,</strong> UpdateView, DeleteView</strong></pre>
+
+                    <pre style="margin-left: 10px;" class="cuely1">urlpatterns <strong class="text-secondary">=</strong> <strong 
+                      class="text-warning">[</strong></pre>
+
+                      <pre style="margin-left: 40px;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                        class="text-danger">add_post</strong><strong class="text-secondary">,</strong> <strong class="cuely1">AddPostView</strong>.as_view()<strong 
+                        class="text-secondary">,</strong> <strong class="cuely1">name</strong>="<strong class="text-danger">'add_post'</strong>"<strong class="cuely">)</strong><strong class="text-secondary">,</strong></strong></pre>
+
+                        <pre style="margin-left: 40px;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                          class="text-danger">'article/edit/&lt;int:pk&gt;/'</strong><strong 
+                          class="text-secondary">,</strong> <strong class="cuely1">UpdatePostView</strong>.as_view<strong class="cuely1">()</strong><strong 
+                          class="text-secondary">,</strong> <strong class="cuely1">name</strong>="<strong 
+                          class="text-danger">update</strong>"<strong class="cuely">)</strong><strong class="text-secondary">,</strong></strong></pre>
+  
+                          <pre style="margin-left: 40px;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                            class="text-danger">'article/remove/&lt;int:pk&gt;/'</strong><strong 
+                            class="text-secondary">,</strong> <strong class="cuely1">DeletePostView</strong>.as_view<strong class="cuely1">()</strong><strong 
+                            class="text-secondary">,</strong> <strong class="cuely1">name</strong>="<strong 
+                            class="text-danger">delete</strong>"<strong class="cuely">)</strong><strong class="text-secondary">,</strong></strong></pre>
+                        
+                    <pre style="margin-left: 10px;" class="text-warning">]</pre>
+
+                </div> <br>
+                </div>
+</div>
+
+    
+<div class="container">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+          <a class="text-white" href="{% url 'blog2b' %}">Prev</a>
+                    
+        </button>
+    </div>
+      <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+          <a class="text-white text-align-right" href="{% url 'blog4' %}">Next</a>
+        </button>
+      </div>
+  </div>
+</div> <br>
+
+          {% else %}
+            <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+          {% endif %}
+
+    {% endblock %}
+     

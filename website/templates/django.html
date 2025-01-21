@@ -1,0 +1,147 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+ <!--col-sm-10 col-md-10 col-lg-10-->
+
+{% if user.is_authenticated %}
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'django-home' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog1a' %}">Next</a></button>
+    </div>
+  </div>
+
+<div class="row">
+  <div class="col-sm-10 col-md-10 col-lg-10">
+
+      <h3 id="guide" class="text-danger">DJANGO TUTORIAL COMPLETE GUIDE</h3>
+      <h5 class="ml-3">New to Django? Let's get started:........</h5>
+      <h4 class="ml-3">Quick installation Guide, strickly for windows</h4>
+
+       <h4 id="python" class="ml-3 text-danger">DOWNLOAD PYTHON</h4>
+      <p class="ml-3">To get the latest version of python visit:-
+          <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a>
+           to download one,  after the download, go to download file in the browser and
+            click open folder to link you to the root folder. Make sure you check the box;
+            <strong>[] add python 3.11.6 to PATH</strong>
+            
+             
+             <a href="{% static 'images/path.png' %}">image example</a> and the click install. 
+           Go to command  prompt and type <strong>python --version 
+
+           </strong>to confirm the version of python installed.
+        </p>
+
+        <!--SECOND COLUMN-->
+  
+
+      <h3 id="editor" class="ml-3 text-danger">DOWNLOAD A CODE EDITOR</h3>
+      <p class="ml-3">
+          You can use any code editor of your choice. I prefer <strong>Vitual studio code</strong>
+           because it's easy to use as a beginner
+              
+          Visit <a href="https://code.visualstudio.com/Download">
+              https://code.visualstudio.com/Download</a> to download one After installing <strong>VS CODE</strong>
+          click <strong>ctrl + shift + X</strong> to install extensions like <strong>pretier</strong> and <strong>life saver</strong> etc
+          Go to your window screen, <strong>rightclick</strong> and go to <strong>new</strong>
+           then <strong>folder</strong> to create a new folder, give it any name of
+                your choice then go back to
+               <strong>vs code</strong> on the top left corner, click <strong>file</strong>
+               then click <strong>open folder</strong> or <strong>ctrl
+                   + k ctrl + O</strong> on the folder, click <strong>desktop</strong>, you'll find
+                   the folder you created, click it and it will take you back to 
+                   <strong>vscode</strong>Click <strong>ctrl shift + ` </strong> to open a new terminal.
+          </p>
+  </div>
+</div><br>
+<div class="container">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'django-home' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog1a' %}">Next</a></button>
+    </div>
+  </div>
+</div>
+<br>
+{% else %}
+<p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+{% endif %}
+
+
+{% endblock %}

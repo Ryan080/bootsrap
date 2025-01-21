@@ -1,0 +1,29 @@
+
+
+{% extends 'base.html' %}
+<title>{% block title %} {{ post.title_tag }}{% endblock %}</title>
+{% load static %}
+{% block content %}
+{% if user.is_authenticated %}
+   <h4>UPDATE POST</h4>
+      <div class="container">
+       <div class="row">
+           <div class="col-sm-11 bg-secondary text-white">
+               <div class="form-group " enctype="multipart/form-data">
+                   <form method="POST">
+                       {% csrf_token %} <!--Means Cross Site Request Forgery, use to-->
+                       {{ form.as_p }} <!--stop unauthorised access to your forms-->
+                       {{ form.media }}
+                       <button class="btn btn-secondary">Update</button>
+                   </form>
+                </div>
+           </div>
+        </div>
+      </div>
+{% else %}
+<strong class="text-danger">You are not allowed here</strong>
+{% endif %}
+
+
+
+      {% endblock %}

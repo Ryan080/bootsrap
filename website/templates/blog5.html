@@ -1,0 +1,237 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+{% block content %}
+
+
+<style>
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+
+{% if user.is_authenticated %}
+
+<div class="container"> <br>
+    <div class="row">
+      <div class="col">
+          <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog4' %}">Prev</a></button>
+      </div>
+      <div class="col" style="text-align: end;">
+          <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog6' %}">Next</a></button>
+    </div>
+  </div> <br>
+
+<div class="row">
+  <pre style="margin-left: 130px; color: rgb(12, 12, 26);">Remove this part</pre>
+    <div class=" col-sm-10 col-md-10 col-lg-10">
+
+         <div class="col-sm-12 ml-0 text-secondary"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+         
+          <pre style="margin-left: 10px;">html</pre>
+         
+          <pre style="margin-left: 10px;" class="ml-3">&lt;<strong class="text-danger"><strong 
+            class="text-primary">title</strong></strong>&gt;&#123;% block title %&#125; &#123;{ post.title }&#125; &#123;% endblock %&#125; &lt;<strong class="text-danger">/<strong class="text-primary">title</strong></strong>&gt;</pre>
+         
+            <pre style="margin-left: 10px;">&#123;% load static %&#125;</pre>
+
+         <pre style="margin-left: 10px;">&#123;% block content %&#125;</pre>
+
+         <pre style="margin-left: 10px;" class="ml-3">&lt;<strong class="text-danger"><strong class="text-primary">h4</strong></strong>&gt; Delete Post&lt;<strong 
+          class="text-danger"></strong>/<strong class="text-primary">h4</strong>&gt;</pre>
+              
+         <pre style="margin-left: 10px;" class="ml-3">&lt;<strong class="text-danger"><strong 
+          class="text-primary">h4</strong></strong>&gt; Delete: &#123;{post.title}&#125;&lt;<strong class="text-danger"></strong>/<strong 
+          class="text-primary">h4</strong>&gt;</pre>
+              
+         <pre style="margin-left: 10px;" class="ml-0">&lt;<strong class="text-primary">div class</strong>=</strong><strong 
+          class="text-danger">"container"</strong>&gt; </pre>
+          
+         <pre style="margin-left: 30px;" class="ml-1">&lt;<strong class="text-primary">div class</strong>=</strong><strong 
+          class="text-danger">"row"</strong>&gt; </pre>
+          
+         <pre style="margin-left: 65px;" class="ml-2">&lt;<strong class="text-primary">div class</strong>=</strong><strong 
+          class="text-danger">"col-sm-8 bg-white text-dark"</strong>&gt; </pre>
+          
+         <pre style="margin-left: 100px;" class="ml-3">&lt;<strong class="text-primary">div class</strong>=</strong><strong 
+          class="text-danger">"form-group"</strong>&gt; </pre>
+         
+         <pre style="margin-left: 135px;" class="ml-4">&lt;<strong class="text-primary">form method</strong>=</strong><strong 
+          class="text-danger">"POST"</strong>&gt; </pre>
+         
+         <pre style="margin-left: 170px;" class="ml-5">&#123;% csrf_token %&#125;</pre>
+
+         <pre style="margin-left: 170px;" class="ml-5">&lt;<strong class="text-primary">button class</strong>=</strong><strong 
+          class="text-danger">"btn-btn-secondary"</strong>&gt;Delete&lt;<strong class="text-danger"></strong>/<strong 
+          class="text-primary">button</strong>&gt;</pre>
+
+         <pre style="margin-left: 135px;" class="ml-4">&lt;<strong class="text-danger"></strong>/<strong class="text-primary">form</strong>&gt;</pre>
+
+         <pre style="margin-left: 100px;" class="ml-3">&lt;<strong class="text-danger"></strong>/<strong class="text-primary">div</strong>&gt;</pre>
+
+         <pre style="margin-left: 65px;" class="ml-2">&lt;<strong class="text-danger"></strong>/<strong class="text-primary">div</strong>&gt;</pre>
+
+         <pre style="margin-left: 30px;" class="ml-1">&lt;<strong class="text-danger"></strong>/<strong class="text-primary">div</strong>&gt;</pre>
+
+         <pre style="margin-left: 10px;">&lt;<strong class="text-danger"></strong>/<strong class="text-primary">div</strong>&gt;</pre>
+           
+
+         <pre style="margin-left: 10px;">&#123;% endblock %&#125;</pre> 
+  
+    </div> <br>
+
+         <p class="ml-3">Also add <strong>block title </strong> to the beginning of every template</p>
+
+               <p class="ml-0 mt-3">
+                Go to <strong>urls.py file </strong> to create a path. First, import <strong>DeletePostView</strong>
+                , then add it to the urls path
+               </p>
+      
+ <!--SECOND COLUMN-->
+
+    <div class="col-sm-12 ml-3 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+        
+      <strong>from .views import </strong>
+      <strong
+       class="ml-0">DeletePostView <br> <br>
+       path('article/&lt;int:pk&gt;/remove', DeletePostView.as_view(), name="delete"),
+      </strong>
+      
+  </div>
+
+    <p class="ml-3">
+      Go to <strong>home.html </strong> and <strong>article.html</strong> page and add a delete link.
+      If you click on <strong>Delete</strong>, it woun't work, you will get an error because it doesn't know
+      where to  <strong>redirect</strong> to. 
+      When you go to <strong>models.py file</strong> you'll notice that
+      in the past we used <strong class="text-success">get_absolute_url</strong>
+      which <strong class="text-danger">return</strong> <strong class="text-warning">reverse</strong> 
+      <strong>('home')</strong> 
+    </p>
+    
+     <p>but this won't work for this, if you read the error messgage, it's asking you 
+        to provide a <strong class="text-success">success_url</strong>.
+        
+        To resolve this, go to <strong>views.py file</strong>, in the <strong>DeletePostView</strong>
+        and create a <strong class="text-success">success_url</strong> 
+        = <strong class="text-secondary">reverse_lazy</strong>('home'), and lastly, import,
+         <strong>reverse_lazy</strong>, it will redirect it to the <strong>Home page</strong>.
+      </p>
+
+    <div class="col-sm-12 ml-3 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+        
+        <strong class="text-dark">from django.urls import reverse_lazy</strong> <br> <br>
+        <strong>class DeletePostView(DeleteView):</strong> <br>
+        <strong class="ml-4">model = Post</strong> <br>
+        <strong class="ml-4">template_name = 'delete_post.html'</strong> <br>
+        <strong class="ml-4 text-dark">success_url = reverse_lazy('home')</strong>
+    </div>
+      <h4 class="ml-3 mt-3">ADD DATE TIME FIELDS TO PROJECT</h4>
+       <p class="ml-3">
+          To add time fields to <strong>models.py, post</strong>, function, first import
+          <strong> datetime, date</strong> and add a date field to <strong>Post</strong>
+       </p>
+    <div class="col-sm-12 ml-3 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+        
+        <strong class="text-dark">from datetime import datetime, date</strong> <br><br>
+        <strong>class Post(models.Model):</strong> <br>
+        <strong class="ml-4"> title =models.CharField(max_length=250)</strong><br>
+        <strong class="ml-4">title_tag =models.CharField(max_length=250, default="RyanKing")</strong><br>
+        <strong class="ml-4">author = models.ForeignKey(User, on_delete=models.CASCADE)</strong><br>
+        <strong class="ml-4">body = models.TextField()</strong><br>
+        <strong class="ml-4 text-dark">post_date = models.DateField(auto_now_add=True)</strong> <br>
+     </div> <br>
+     <h4 class="ml-3">Default field error in migrations</h4> Work on this text on red??????????????
+         <p class="ml-3 mt-3 text-danger">
+             Go to your <strong>terminal</strong> and enter <strong>ctrl C</strong> to break out, run the command 
+             <strong>python manage.py makemigrations</strong>. You're going to get an error, saying: "you're
+              trying to <br> add fields without a default; You will be given two options to select from:<br>1) Provide a one off default <br>
+            2) quit, and add a default in <strong>models.py</strong> " <br>
+             enter <strong>1</strong> and hit
+           <strong>enter</strong> again, then run the command <strong>python manage.py migrate</strong>
+            to migrate to database and run another command <strong>python manage.py runserver</strong>.
+            Head to <strong>article.html</strong> page and add a refrence to the <strong>post_date</strong> 
+            field. <strong> post.post_date</strong> inside a double <strong>cuely braces</strong>.
+         </p> 
+    </div>
+</div><br>
+
+         <div class="container">
+            <div class="row">
+              <div class="col">
+                  <button type="button" class="btn btn-success">
+                      <a class="text-white" href="{% url 'blog4' %}">Prev</a></button>
+              </div>
+              <div class="col" style="text-align: end;">
+                  <button type="button" class="btn btn-success">
+                      <a class="text-white text-align-right" href="{% url 'blog6' %}">Next</a></button>
+            </div>
+          </div>
+
+          {% else %}
+             <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+          {% endif %}
+
+{% endblock %}
+ 
