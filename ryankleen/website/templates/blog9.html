@@ -1,0 +1,477 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+   .cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #ddff99;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+       
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+
+{% if user.is_authenticated %} 
+
+<div class="container"><br><br><br>
+    <div class="row">
+        <div class="col">
+            <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog8' %}">Prev</a>
+            </button>
+        </div>
+        <div class="col" style="text-align: end;">
+            <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog9b' %}">Next</a>
+            </button>
+        </div>
+    </div>
+
+<div class="row">
+    <div class="col-sm-10 col-md-10 col-lg-10">
+         <h3 class="ml-0">ADD STATIC FILES TO THE PROJECT</h3> <br>
+        <H5>Add a CSS File to the Entire Project</H5> <br>
+
+       
+            <p>Well, start by creating a folder on the project's root level, 
+                this folder can be called whatever you like,
+                in this tutorial I will call it <strong>static</strong>: then create another folder inside the 
+               <strong>static</strong> and call it <strong>css</strong> and lastly a file inside the 
+              <strong>css</strong> folder call <strong>style.css</strong>
+            </p>
+
+
+             <!-- section122 -->
+
+<div id="section122" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section122')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+ 
+  <pre style="margin-top: 5px;">EXPLORER</strong><br 
+                
+                class="ml-0"><strong style="transform: rotate(90deg); display: inline-block; margin-left: 20px;">&gt;</strong><strong 
+                class="ml-0"> <strong class="text-success">ryankleen</strong></strong><br
+
+                class="ml-0"><strong style="transform: rotate(90deg); display: inline-block; margin-left: 20px;">&gt;</strong><strong 
+                class="ml-0"> <strong class="text-success">static</strong></strong><br
+
+                class="ml-0"><strong style="transform: rotate(90deg); display: inline-block; margin-left: 30px;">&gt;</strong><strong 
+                class="ml-0"> <strong class="text-success">css</strong></strong><br
+                
+                class="ml-0"><strong style="margin-left: 40px;"><strong class="text-primary">#</strong> <strong class="text-success">style.css</strong></strong><br
+
+                class="ml-0"><strong style="transform: rotate(90deg); display: inline-block; margin-left: 30px;">&gt;</strong><strong 
+                class="ml-0"> <strong class="text-success">images</strong></strong><br
+
+                class="ml-0"><strong style="margin-left: 40px;"><img 
+                  class="text-success" style="width: 15px; height: 15px;" src="{% static "images/image-1.png" %}" 
+                  alt="image"> <strong class="text-success">example.png</strong></strong><br
+
+                class="ml-0"><strong style="transform: rotate(90deg); display: inline-block; margin-left: 30px;">&gt;</strong><strong 
+                class="ml-0"> <strong class="text-success">javascript</strong></strong><br
+                
+                class="ml-0"><strong style="margin-left: 40px;"><strong 
+                  class="text-warning">JS</strong> <strong class="text-success">script.js</strong></strong><br
+                
+                class="ml-0"><strong style="margin-left: 20px;">&gt; <strong class="text-success">website</strong></strong></pre>
+              
+           </div><br><hr>
+
+
+        <p class="ml-0">Open the <strong class="text-secondary">ryankleen/static/css/style.css:</strong> file and add style:</p>
+
+         <!-- section123 -->
+
+<div id="section123" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section123')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <pre style="margin-top: 5px;"><strong>css</strong><br 
+            
+              class="ml-0"><strong class="text-success ml-0">.container <strong class="text-secondary ml-4">{</strong></strong><br 
+
+              class="ml-0"><div style="margin-left: 20px;" class="text-secondary ttt">background-color: <div class="rectangle"></div> <strong 
+              class="text-success"></strong> <strong class="text-danger"><strong 
+                class="text-secondary"> black</strong>;</strong></div><br 
+           
+            class="ml-0"><strong style="margin-left: 20px;" class="text-secondary ml-4">color: <strong class="text-success">success</strong><strong 
+            class="text-danger">;</strong></strong><br 
+            
+            class="ml-0"> <strong class="text-danger">}</strong></pre>
+
+        </div>
+
+        <style>
+          .ttt {
+            display: flex;
+           
+          }
+          .rectangle {
+            width: 15px; /* The width of the rectangle */
+            margin-top: 4px;
+            height: 15px; /* The height of the rectangle */
+            background-color: black; /* The background color */
+            border: 2px solid yellowgreen; /* Optional: Border color and thickness */
+          }
+        </style> <br><hr>
+
+        <h5>settings.py File</h5>
+
+         <!-- section124 -->
+
+<div id="section124" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section124')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;"><strong class="text-danger">STATIC_URL = </strong><strong 
+          class="text-success">'static/'</strong><br><br 
+        
+          class=""><strong>#Add this in your settings.py file</strong><br 
+          
+          class=""><strong class="text-danger">STATICFILES_DIRS = [</strong><br 
+          
+          class=""><strong class="text-danger ml-4">BASE_DIR / </strong><strong class="text-success">'static'</strong><br 
+         
+          
+          class=""><strong class="text-danger">]</strong></pre> 
+        
+        </div> <br><hr>
+
+        <h5>Modifying the Template</h5>
+
+      <strong class="text-secondary">ryankleen/website/templates/base.html:</strong> <br> <br>
+
+
+        <!-- section125 -->
+       
+<div id="section125" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section125')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small class="text-success" style="margin-left: 20px; margin-top: 5px;">&lt;!-- html --&gt;</small> <br><br>
+
+  <pre><strong class="text-secondary" style="margin-left: 20px;"><strong 
+                class="text-secondary">&#123;% load static %&#125;</strong></strong><br 
+            
+           class="ml-0"> <strong class="text-secondary" style="margin-left: 15px;">&lt;<strong class="text-danger"><strong 
+             class="text-primary">html <strong style="color:  rgb(156, 151, 160);">lang</strong>=</strong></strong><strong 
+             class="text-danger">"en"</strong>&gt;</strong><br 
+            
+             class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+              class="text-primary">head</strong></strong>&gt;</strong><br 
+            
+              class="ml-0"><strong class="text-secondary" style="margin-left: 55px;">&lt;<strong class="text-danger"><strong 
+                class="text-primary">meta <strong class="cuely7">charset</strong>=</strong></strong><strong 
+                class="text-danger">"UTF-8"</strong>&gt;</strong><br 
+            
+                class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+                  class="text-primary">meta <strong class="cuely7">name</strong>=</strong></strong><strong 
+                  class="text-danger">"viewport"</strong> <strong class="cuely7">content</strong>= <strong 
+                  class="text-danger">"width=device-width, initial-scale=1.0"</strong>&gt;</strong><br 
+
+                  class="ml-0"><strong class="text-success" style="margin-left: 50px;">&lt;!-- bootstrap optional --&gt;</strong><br
+
+                  class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">link <strong class="cuely7">rel</strong>=</strong></strong><strong 
+                    class="text-danger">"stylesheet"</strong> <strong class="cuely7">href</strong>= <strong 
+                    class="text-danger">"https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" <strong 
+                    class="cuely7">integrity</strong><strong 
+                    class="text-secondary">=</strong>"sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" <strong 
+                    class="text-primary">crossorigin</strong><strong class="text-secondary">=</strong>"anonymous"</strong>&gt;</strong><br 
+
+                  class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">link <strong class="cuely7">rel</strong>=</strong></strong><strong 
+                    class="text-danger">"stylesheet"</strong> <strong class="cuely7">href</strong>= <strong 
+                    class="text-danger">&#123;% static 'css/style.css' %&#125;</strong>&gt;</strong><strong> <strong 
+                      class="text-success">&lt;!-- Add css after bootstrap --&gt;</strong></strong><br 
+            
+                  class="ml-0"> <strong class="text-secondary" style="margin-left: 50px;">&lt;<strong class="text-danger"><strong 
+            class="text-primary">title</strong></strong>&gt;<strong class="text-secondary">Static files</strong>&lt;/<strong 
+            class="text-danger"><strong class="text-primary">title</strong></strong>&gt;</strong><br 
+            
+            class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+              class="text-primary">head</strong></strong>&gt;</strong><br 
+            
+              class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;<strong class="text-danger"><strong 
+                class="text-primary">body</strong></strong>&gt;</strong><br><br 
+
+
+                  class="ml-0"><strong style="margin-left: 50px;" 
+                  class="text-success">&lt;!-- Write all your navbar codes on top of the block content --&gt;</strong><br><br
+
+            
+                class="ml-0"><strong class="text-secondary" style="margin-left: 60px;"><strong 
+                  class="text-secondary">&#123;% block content %&#125;</strong></strong><br><br><br 
+
+                  class="ml-0"><strong class="text-secondary" style="margin-left: 60px;"><strong 
+                    class="text-secondary">&#123;% endblock %&#125;</strong></strong><br><br 
+
+                    class="ml-0"><strong style="margin-left: 50px;" 
+                    class="text-success">&lt;!-- Write all your footer codes under the block content --&gt;</strong><br><br
+  
+                        class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                      class="text-primary">body</strong></strong>&gt;</strong><br 
+            
+                      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                      class="text-primary">html</strong></strong>&gt;</strong></pre>
+        
+        </div>  
+          
+    
+        <div class="text-danger">
+    <h5>How to add special characters to html page</h5>
+
+
+    <pre>This is an angle bracket: &lt;example&gt;</pre>
+  <pre>This is a curly brace: &#123; example &#125;</pre>
+
+  <pre>this is a bracket &lbrack;1, 2, 3&rbrack;</pre>
+
+  <a href="https://www.w3schools.com/colors/colors_picker.asp">Html color picker</a>
+  </div>
+
+
+  <H4 class="text-danger">HOW TO UPLOAD VIRSUAL STUDIO CODE ON GITHUB</H4>
+  <div class="row">
+      <div class="col">
+          <ul>
+              <li>git init</li>
+              <li>git add .</li>
+              <li>git commit -m "first commit" </li>
+              <li>git remote add origin <strong class="text-danger">coppy and 
+                  paste urls from github here inside curly braces
+              </strong> </li> 
+              <li>git push origin</li>
+              <li>git push origin master</li>
+          </ul>
+      </div>
+  </div>
+    </div>
+</div> 
+
+<style>
+  .col-sm-12 {
+    position: relative;
+    background-color: whitesmoke;
+    
+    border-radius: 7px;
+    border-style: solid;
+    border-color: hwb(0 85 10%);
+    padding: 15px;
+  }
+
+  
+  
+  /* Copy button */
+  .copy-btn {
+    position: sticky; /* Sticks to top-right of parent */
+    top: 60px;
+    right: 10px;
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 10;
+   
+    transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+    float: right;
+  }
+  
+  
+  
+  /* Tooltip */
+  .copy-btn::after {
+    content: "Copy";
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: black;
+    color: white;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  
+  .copy-btn:hover::after {
+    opacity: 1;
+  }
+  
+  /* Change button text to "Copied!" */
+  .copied {
+    background-color: white;
+    opacity: 1 !important;
+  }
+  
+  /* Hide tooltip after clicking */
+  .copied::after {
+    content: "";
+    opacity: 0 !important;
+  }
+  </style>
+
+<script>
+  function copyText(sectionId) {
+let section = document.getElementById(sectionId);
+let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+
+let tempTextArea = document.createElement("textarea");
+tempTextArea.value = textToCopy;
+document.body.appendChild(tempTextArea);
+
+tempTextArea.select();
+document.execCommand("copy");
+document.body.removeChild(tempTextArea);
+
+// Select the copy button
+let button = section.querySelector(".copy-btn");
+
+// Save the original button content (including the image)
+let originalContent = button.innerHTML;
+
+// Change button text to "✔ Copied"
+button.innerHTML = "✔ Copied";
+button.classList.add("copied");
+
+// Reset to original content after 2 seconds
+setTimeout(() => {
+  button.innerHTML = originalContent; // Restore original button with image
+  button.classList.remove("copied");
+  button.classList.remove("no-hover");
+}, 2000);
+}
+
+</script>
+
+<div class="container"><br>
+    <div class="row">
+        <div class="col">
+            <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog8' %}">Prev</a>
+            </button>
+        </div>
+        <div class="col" style="text-align: end;">
+            <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog9b' %}">Next</a>
+            </button>
+        </div>
+    </div>
+</div>
+           {% else %}
+              <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+           {% endif %}
+
+    {% endblock %}
+
+
+

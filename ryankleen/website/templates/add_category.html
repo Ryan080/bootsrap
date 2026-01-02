@@ -1,0 +1,31 @@
+
+
+{% extends 'base.html' %}
+<title>{% block title %} {{ post.title_tag }}{% endblock %}</title>
+{% load static %}
+{% block content %}
+{% if user.is_authenticated %}
+       <h4>ADD CATEGORY</h4>
+      <div class="container">
+       <div class="row">
+           <div class="col-sm-8 bg-secondary text-white">
+               <div class="form-group ">
+                   <form method="POST">
+                       {% csrf_token %} <!--Means Cross Site Request Forgery, use to-->
+                       {{ form.as_p }} <!--stop unauthorised access to your forms-->
+                       {{ form.media }}
+                       <button class="btn btn-secondary">CATEGORY</button>
+                   </form>
+                </div>
+            </div>
+        </div>
+      </div>
+ {% else %}
+      <strong class="text-danger">You are not allowed here</strong>
+ {% endif %}
+ 
+      {% endblock %}
+
+
+
+      

@@ -1,0 +1,333 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+   .cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #ddff99;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+       
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+
+{% if user.is_authenticated %} 
+
+<div class="container"><br><br><br>
+    <div class="row">
+        <div class="col">
+            <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog9' %}">Prev</a>
+            </button>
+        </div>
+        <div class="col" style="text-align: end;">
+            <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog9c' %}">Next</a>
+            </button>
+        </div>
+    </div>
+
+<div class="row">
+    <div class="col-sm-10 col-md-10 col-lg-10">
+         <h3 class="ml-0"> Prepare Your Django Project for Production</h3> <br>
+        <p>
+          Before deploying, you need to make your Django project production-ready by updating settings and ensuring security best practices.
+        </p>
+
+        <h5>Update Django Settings for Production</h5>
+
+        <p>✅<strong> Settings Configuration (<strong style="background-color: whitesmoke;">settings.py</strong>)</strong></p>
+        
+        <ul>
+          <li style="list-style: disc; margin-left: 0px;"><strong>Set Debug to False</strong></li>
+        </ul>
+      
+         <!-- section126 -->
+
+<div id="section126" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section126')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small><br><br>
+
+  <pre style="margin-top: 5px;"><strong>DEBUG = </strong><strong 
+          class="text-primary">False</strong><br></pre> 
+        
+        </div> <br><hr>
+
+
+        <ul>
+          <li style="list-style: disc; margin-left: 0px;"><strong>Set Allowed Hosts </strong>(Replace with your domain/IP):</li>
+        </ul>
+
+
+         <!-- section127 -->
+
+<div id="section127" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section127')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small><br><br>
+
+  <pre style="margin-top: 5px;"><strong>ALLOWED_HOSTS = </strong><strong 
+          class="text-success">['yourdomain.com', 'www.yourdomain.com']</strong><br></pre> 
+        
+        </div> <br><hr>
+
+        <ul>
+          <li style="list-style: disc; margin-left: 0px;"><strong>Use a Strong Secret Key </strong></li>
+        </ul>
+
+        <h5>Store it in an environment variable instead of hardcoding.</h5>
+
+        <!-- section125 -->
+       
+<div id="section125" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section125')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small class="text-success" style="margin-left: 20px; margin-top: 5px;">&lt;!-- html --&gt;</small> <br><br>
+
+  <pre><strong class="text-secondary" style="margin-left: 20px;"><strong 
+                class="text-secondary">&#123;% load static %&#125;</strong></strong><br 
+            
+           
+            
+                      class="ml-0"><strong class="text-secondary" style="margin-left: 20px;">&lt;/<strong class="text-danger"><strong 
+                      class="text-primary">html</strong></strong>&gt;</strong></pre>
+        
+        </div>  
+          
+    
+
+
+
+  <a href="https://www.w3schools.com/colors/colors_picker.asp">Html color picker</a>
+  </div>
+
+
+
+    </div>
+</div> 
+
+<style>
+  .col-sm-12 {
+    position: relative;
+    background-color: whitesmoke;
+    
+    border-radius: 7px;
+    border-style: solid;
+    border-color: hwb(0 85 10%);
+    padding: 15px;
+  }
+
+  
+  
+  /* Copy button */
+  .copy-btn {
+    position: sticky; /* Sticks to top-right of parent */
+    top: 60px;
+    right: 10px;
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 10;
+   
+    transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+    float: right;
+  }
+  
+  
+  
+  /* Tooltip */
+  .copy-btn::after {
+    content: "Copy";
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: black;
+    color: white;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  
+  .copy-btn:hover::after {
+    opacity: 1;
+  }
+  
+  /* Change button text to "Copied!" */
+  .copied {
+    background-color: white;
+    opacity: 1 !important;
+  }
+  
+  /* Hide tooltip after clicking */
+  .copied::after {
+    content: "";
+    opacity: 0 !important;
+  }
+  </style>
+
+<script>
+  function copyText(sectionId) {
+let section = document.getElementById(sectionId);
+let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+
+let tempTextArea = document.createElement("textarea");
+tempTextArea.value = textToCopy;
+document.body.appendChild(tempTextArea);
+
+tempTextArea.select();
+document.execCommand("copy");
+document.body.removeChild(tempTextArea);
+
+// Select the copy button
+let button = section.querySelector(".copy-btn");
+
+// Save the original button content (including the image)
+let originalContent = button.innerHTML;
+
+// Change button text to "✔ Copied"
+button.innerHTML = "✔ Copied";
+button.classList.add("copied");
+
+// Reset to original content after 2 seconds
+setTimeout(() => {
+  button.innerHTML = originalContent; // Restore original button with image
+  button.classList.remove("copied");
+  button.classList.remove("no-hover");
+}, 2000);
+}
+
+</script>
+
+<div class="container"><br>
+    <div class="row">
+        <div class="col">
+            <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog9' %}">Prev</a>
+            </button>
+        </div>
+        <div class="col" style="text-align: end;">
+            <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog9c' %}">Next</a>
+            </button>
+        </div>
+    </div>
+</div>
+           {% else %}
+              <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+           {% endif %}
+
+    {% endblock %}
+
+
+

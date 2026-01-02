@@ -1,0 +1,246 @@
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Sidebar styling */
+
+        /* Show dropdown on hover */
+       .nav-item.dropdown:hover .dropdown-menu {
+         display: block;
+        }
+
+      /* Ensure smooth transition */
+       .dropdown-menu {
+       display: none;
+       transition: all 0.3s ease-in-out;
+      }
+
+     /* Fix Bootstrap issue where dropdown closes immediately */
+     .navbar-nav .dropdown-menu {
+      position: absolute;
+     }
+
+    
+
+  #sidebar {
+      position: fixed;
+      top: 0;
+      left: 10;
+      width: 250px;
+      height: 100vh;
+      background-color: #f8f9fa;
+      padding-top: 20px;
+      overflow-y: auto;
+    }
+
+  
+  /* #sidebar {
+    min-height: 100vh;
+  
+  } */
+  .sidebar .nav-link {
+    color: #333;
+  }
+  .sidebar .nav-link.active {
+    font-weight: bold;
+    color: #007bff;
+  }
+  .sidebar .nav-link:hover {
+    background-color: #928f89;
+
+  }
+
+  .d-flex li {
+    margin: 5px;
+    list-style: none;
+  }
+  @media screen and (max-width:760px) {
+    .flex-nowrap {
+    font-size: small;
+    margin-right: 0px;
+    margin: 0.1px;
+  }
+.nav-link {
+    padding: 1px;
+}
+}
+</style>
+
+<!-- Sidebar Toggle Button for Small Screens -->
+
+
+<div class="container-fluid">
+    <div class="row d-flex bg-dark text-white ml-0 col-sm-12 flex-nowrap position-fixed" style="z-index: 1000; width: 100%;">
+        <div class="col">
+            <button class="btn btn-dark d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle Sidebar">
+                ☰
+            </button>
+    <ul class="navbar-nav ml-auto">
+        </div>
+        <div class="col"><li><a class="nav-link" href="#">RYAN~KING </a></li></div>
+        
+        <div class="col">
+            <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+           <div class="dropdown-menu">
+            {% for post in posts %}
+              <a class="dropdown-item" href="{% url 'article' post.pk %}">{{ post.title_one }}</a>
+            {% endfor %}
+          </div>
+        </li>
+        </div>
+        <div class="col">
+        <li class="nav-item dropdown">
+            {% if user.is_authenticated %}
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Django
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li>
+                <a class="dropdown-item" href="{% url 'django-home' %}">GET STARTED</a>
+                     <a class="dropdown-item" href="{% url 'django' %}"> DJANGO</a>
+                     <a class="dropdown-item" href="{% url 'blog1a' %}"> BLOG 1A</a>
+                     <a class="dropdown-item" href="{% url 'blog1b' %}">BLOG 1B</a>
+                         <a class="dropdown-item" href="{% url 'blog1c' %}"> BLOG 1C</a>
+                         <a class="dropdown-item" href="{% url 'blog1d' %}">BLOG 1D</a>
+                         <a class="dropdown-item" href="{% url 'blog1e' %}">BLOG 1E</a>
+                         <a class="dropdown-item" href="{% url 'blog1f' %}">BLOG 1F</a>
+                         <a class="dropdown-item" href="{% url 'blog2' %}">BLOG 2</a>
+                         <a class="dropdown-item" href="{% url 'blog2b' %}">BLOG 2B</a>
+                         <a class="dropdown-item" href="{% url 'blog3' %}">BLOG 3</a>
+                         <a class="dropdown-item" href="{% url 'blog4' %}">BLOG 4</a>
+                         <a class="dropdown-item" href="{% url 'blog5' %}">BLOG 5</a>
+                         <a class="dropdown-item" href="{% url 'blog6' %}">BLOG 6</a>
+                         <a class="dropdown-item" href="{% url 'blog6b' %}">BLOG 6B</a>
+                         <a class="dropdown-item" href="{% url 'blog7' %}">BLOG 7</a>
+                         <a class="dropdown-item" href="{% url 'blog7b' %}">BLOG 7B</a>
+                         <a class="dropdown-item" href="{% url 'blog8' %}">BLOG 8</a>
+                            <a class="dropdown-item" href="{% url 'add_post' %}">ADD POST</a>
+                            <a class="dropdown-item" href="{% url 'add_category' %}">ADD CATEGORY</a>
+                            <a class="dropdown-item" href="{% url 'logout' %}">LOGOUT</a>
+                         {% else %}
+                              <a class="dropdown-item text-white width" href="{% url 'register' %}">REGISTER</a>
+                            <a class="dropdown-item text-white" href="{% url 'login' %}">LOGIN</a>
+                         {% endif %}       
+              
+              </li>
+            </ul>
+          </li>
+        </div>
+    </ul>
+</div>
+
+
+<div class="row">
+  <!-- Sidebar -->
+  <nav id="sidebar" class="col-md-3 center col-lg-2 d-md-block mt-5 sidebar collapse position">
+    <div class="position-sticky">
+      <!-- Search bar -->
+      <form class="d-flex mb-3 px-3">
+        <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+      </form>
+      <!-- Navigation links -->
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Django Intro</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'django' %}#python">Installation</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'django' %}#editor">Code editor</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Virtual Environment</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1a' %}#virtual">Virtual Environment</a>
+        </li>
+
+        <!-- django first project -->
+        <li class="nav-item">
+          <a class="nav-link active" href="#">First Django Project</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1a' %}#install">Installation</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1a' %}#project">Project</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1a' %}#app">App</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1b' %}#urls">URLs</a>
+          </li>
+        
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1b' %}#views">Views</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1b' %}#template">Template in Views</a>
+      </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Templates</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1b' %}#templates">Templates</a>
+      </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1b' %}#context">Context Dic.</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1c' %}#inheritance">Inheritance</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Bootsrap</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1c' %}#bootsrap">css/js</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1c' %}#navbar">Navbar</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'blog1d' %}#admin">Django Admin</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1d' %}#model">models.py</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'blog1d' %}#superuser">superuser</a>
+    </li>  no hair  09042851633   hair 
+      <br> <br>
+    
+        <!-- <li class="nav-item">
+          <a class="nav-link" href="#">Components</a>
+          <ul class="nav flex-column ms-3">
+            <li class="nav-item"><a class="nav-link" href="#">Alerts</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Badge</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Breadcrumb</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Buttons</a></li>
+            <!-- Add more sub-items as needed -->
+          </ul>
+        </li> -->
+      
+      </ul>
+    </div>
+  </nav> <br>
+
+  <!-- Main Content -->
+  <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+       
+        {% block content %}
+        {% endblock %}
+  </main>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- WORK HERE -->
+

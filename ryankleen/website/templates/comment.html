@@ -1,0 +1,22 @@
+
+
+{% extends 'base.html' %}
+<title>{% block title %} {{ post.title_tag }}{% endblock %}</title>
+{% load static %}
+{% block content %}
+       <h4>ADD COMMENT</h4>
+      <div class="container">
+       <div class="row">
+           <div class="col-sm-8 bg-secondary text-white">
+               <div class="form-group ">
+                   <form method="POST">
+                       {% csrf_token %} <!--Means Cross Site Request Forgery, use to-->
+                       {{ form.as_p }} <!--stop unauthorised access to your forms-->
+                       {{ form.media }}
+                       <button class="btn btn-secondary">ADD COMMENT</button>
+                   </form>
+                </div>
+            </div>
+        </div>
+      </div>
+      {% endblock %}

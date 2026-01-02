@@ -1,0 +1,369 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+<title>{% block title %} {{ post.title_tag }}{% endblock %}</title>
+{% block content %}
+
+<style>
+
+.cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #678b1d;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+ <!--col-sm-10 col-md-10 col-lg-10-->
+
+
+{% if user.is_authenticated %}
+
+<div class="container">
+  <div class="row">
+    <center><h4 class="mt-5" id="admin">Django Admin Interface</h4></center>
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'blog1c' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog1e' %}">Next</a></button>
+  </div>
+</div> <br>
+
+<div class="row">
+  <div class="col-sm-10 col-md-10 col-lg-10">
+
+       <div class="col">
+
+        <p>
+          The Django Admin Interface is a powerful, built-in feature of Django that provides a user-friendly web-based 
+          interface to manage your application’s data. With minimal setup, you can create an admin panel for your
+           models, allowing you to perform administrative tasks like adding, updating, and deleting records directly from the browser.
+        </p>
+
+        <h5>Automatic Model Registration:</h5>
+
+
+        <h6 id="model">Create a Post model</h6>
+
+        <!-- POST MODEL -->
+
+         <!-- SECTION 25 -->
+       
+ <div id="section25" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section25')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 5px; margin-top: 5px;">#python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+            class="text-secondary">.</strong>db</strong> import <strong class="cuely1">models</strong></strong><br
+
+            class=""><strong style="margin-left: 20px;" class="cuely8">class <strong class="cuely2">Post</strong><strong 
+              class="text-warning">(<strong class="cuely2">models<strong 
+                class="text-secondary">.</strong>Model</strong>)<strong 
+              class="text-secondary">:</strong></strong></strong><br
+
+              class=""><strong style="margin-left: 50px;" class="cuely7">title <strong class="text-secondary">=</strong> <strong 
+                class="cuely1">models<strong class="text-secondary">.</strong>CharField</strong><strong 
+                class="text-warning">(<strong class="cuely7">max_length</strong><strong class="cuely2"><strong 
+                  class="text-secondary">=</strong>200</strong>)</strong></strong><br
+
+                  class=""><strong style="margin-left: 50px;" class="cuely7">author <strong class="text-secondary">=</strong> <strong 
+                    class="cuely1">models<strong class="text-secondary">.</strong>CharField</strong><strong 
+                    class="text-warning">(<strong class="cuely7">max_length</strong><strong class="cuely2"><strong 
+                      class="text-secondary">=</strong>100</strong>)</strong></strong><br
+
+                      class=""><strong style="margin-left: 50px;" class class="cuely8">def <strong class="cuely2">__str__</strong><strong 
+                        class="text-warning">(<strong class="cuely7">self</strong>)</strong><strong 
+                        class="text-secondary">:</strong></strong><br
+
+                        class=""> <strong style="margin-left: 80px;" class="cuely">return <strong class="cuely7">self<strong 
+              class="text-secondary">.</strong>title</strong></strong></pre>
+        </div><br>
+      
+        <p>
+          Register the model in admin.py to manage it through the admin 
+          interface. Django automatically creates basic forms for data input, making it easy to interact with your
+           models without writing 
+          additional views or templates.
+        </p>
+
+         <!-- SECTION 26 -->
+       
+ <div id="section26" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section26')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 5px; margin-top: 5px;">#python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">from <strong 
+            class="cuely1">django<strong class="text-secondary">.</strong>contrib</strong> import <strong 
+            class="cuely1">admin</strong></strong><br
+
+            class=""><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+              class="text-secondary">.</strong>models</strong> import <strong 
+              class="cuely1">Post</strong></strong><br><br
+
+              class=""><strong style="margin-left: 20px;" class="cuely1">admin<strong class="text-secondary">.</strong><strong 
+                class="cuely7">site</strong><strong class="text-secondary">.</strong><strong 
+                class="cuely4">register</strong><strong class="text-warning">(<strong 
+                  class="cuely1">Post</strong>)</strong> <strong 
+                  class="text-secondary"># Registers the model with the admin interface</strong></strong></pre>
+                  
+
+        </div> <br>
+
+        <h5 id="superuser">How to Access Django Admin:</h5>
+        <p>
+          1. <strong>Create a Superuser:</strong> You must create a superuser account to log in and access the Django Admin interface. Run the following command 
+          to create a superuser:
+        </p>
+
+         <!-- SECTION 27 -->
+       
+ <div id="section27" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section27')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 5px; margin-top: 5px;">#cmd</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">python manage.py createsuperuser</strong></pre>
+
+        </div> <br>
+        Enter your
+        <ul class="text-success" style="list-style: none;">
+         <li>Name:</li>
+         <li>Email address:</li>
+         <li>password:</li>
+         <li>comfirm password</li>
+        </ul>
+
+        <p>2. <strong>Start the Development Server:</strong> If the server is running, navigate to <strong>http://127.0.0.1:8000/admin/</strong> in your browser. Log in with your superuser credentials.</p>
+
+        <p>3. <strong>Admin Interface:</strong> After logging in, you’ll be able to see all registered models in the admin dashboard, allowing you to manage your data through a user-friendly interface.</p>
+        
+        
+    </div> 
+       
+      </div>
+  </div>
+
+  <style>
+    .col-sm-12 {
+      position: relative;
+      background-color: whitesmoke;
+      
+      border-radius: 7px;
+      border-style: solid;
+      border-color: hwb(0 85 10%);
+      padding: 15px;
+    }
+  
+    
+    
+    /* Copy button */
+    .copy-btn {
+      position: sticky; /* Sticks to top-right of parent */
+      top: 60px;
+      right: 10px;
+      background-color: white;
+      color: black;
+      border: 1px solid #ccc;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      z-index: 10;
+     
+      transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+      float: right;
+    }
+    
+    
+    
+    /* Tooltip */
+    .copy-btn::after {
+      content: "Copy";
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: black;
+      color: white;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    
+    .copy-btn:hover::after {
+      opacity: 1;
+    }
+    
+    /* Change button text to "Copied!" */
+    .copied {
+      background-color: white;
+      opacity: 1 !important;
+    }
+    
+    /* Hide tooltip after clicking */
+    .copied::after {
+      content: "";
+      opacity: 0 !important;
+    }
+    </style>
+  
+  <script>
+    function copyText(sectionId) {
+  let section = document.getElementById(sectionId);
+  let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+  
+  let tempTextArea = document.createElement("textarea");
+  tempTextArea.value = textToCopy;
+  document.body.appendChild(tempTextArea);
+  
+  tempTextArea.select();
+  document.execCommand("copy");
+  document.body.removeChild(tempTextArea);
+  
+  // Select the copy button
+  let button = section.querySelector(".copy-btn");
+  
+  // Save the original button content (including the image)
+  let originalContent = button.innerHTML;
+  
+  // Change button text to "✔ Copied"
+  button.innerHTML = "✔ Copied";
+  button.classList.add("copied");
+  
+  // Reset to original content after 2 seconds
+  setTimeout(() => {
+    button.innerHTML = originalContent; // Restore original button with image
+    button.classList.remove("copied");
+    button.classList.remove("no-hover");
+  }, 2000);
+  }
+  
+  </script>
+
+      <div class="container">
+        <div class="row">
+          <div class="col">
+              <button type="button" class="btn btn-success">
+                  <a class="text-white" href="{% url 'blog1c' %}">Prev</a></button>
+          </div>
+          <div class="col" style="text-align: end;">
+              <button type="button" class="btn btn-success">
+                  <a class="text-white text-align-right" href="{% url 'blog1e' %}">Next</a></button>
+        </div>
+      </div> <br>
+
+
+      {% else %}
+        <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+      {% endif %}
+
+{% endblock %}
+      

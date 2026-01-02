@@ -1,0 +1,602 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+{% if user.is_authenticated %}
+
+<style>
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+
+ .terminal {
+  margin-right: 2px;
+  width: 200px;
+  font-weight: 10px;
+  padding: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+ <!--col-sm-10 col-md-10 col-lg-10-->
+
+<br>
+<div class="container"> <br>
+  <div class="row">
+    
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'django' %}">Prev</a></button>
+    </div>
+    <div class="col ml-0" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog1b' %}">Next</a></button>
+  </div>
+</div>
+<div class="row">
+  <div id="virtual" class="col-sm-10 col-md-10 col-lg-10">
+
+    <h5>Step 4: Set Up a Python Virtual Environment</h5>
+
+    <style>
+      .one {
+  position: relative; /* Ensure the container is positioned */
+ 
+}
+
+.two {
+  position: absolute;
+  bottom: 0; /* Align to the bottom */
+  left: 0;  /* Align to the right */
+}
+
+.three {
+  position: absolute;
+  bottom: 0; /* Align to the bottom */
+  right: 0;  /* Align to the right */
+}
+
+
+    </style>
+    
+
+    <p>Open your terminal <strong style="background-color: whitesmoke; padding: 5px;">ctrl</strong>
+      + <strong style="background-color: whitesmoke; padding: 5px;">shift</strong>
+      + <strong style="background-color: whitesmoke; padding: 5px;">`</strong>(backtick).</p>
+      
+        <P>Before setting up a virtual environment, go to the right hand side of
+            your terminal click on the arrow down icon after the plus, then click on
+             <strong>commmand prompt (default)</strong> to
+              use it as the default terminal 
+             
+        <!-- cmd SECTION 3 -->
+
+       <div id="section3" class="col-sm-12 ml-3 text-secondary">
+          
+        <button class="copy-btn" onclick="copyText('section3')">
+         <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+         style="width: 15px;" width="10px"> Copy
+       </button>
+               
+                <pre style="margin-top: 5px;"><strong style="margin-left: 0px;">#terminal</strong><br><br><br 
+          
+                  class=""><div class="one" style="display: flex; margin-right: 10px;">
+                    <strong class="two">DEBUG CONSOLE&nbsp; TERMINAL&nbsp; PORTS</strong> <strong 
+                      
+                      class="three">&nbsp;&nbsp;&nbsp;&nbsp;<strong
+                      class="">+ <strong style="transform: rotate(90deg); display: inline-block; border-style: solid; border-color: yellowgreen;" 
+                        class="">&gt;</strong> ... <strong style="transform: rotate(90deg); display: inline-block;">&lt;</strong> X</strong></strong></pre>
+                
+             </div><br>
+
+              <p>Create a virtual environment and give it a name, for this turtorial I'll call it <strong>virtual.</strong></p>
+              
+             <!-- cmd SECTION 4 -->
+
+       <div id="section4" class="col-sm-12 ml-3 text-secondary">
+          <button class="copy-btn" onclick="copyText('section4')">
+           <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+            style="width: 15px;" width="10px"> Copy
+          </button>
+
+          <small style="margin-left: 20px;">#cmd</small>
+      
+          <pre style="margin-top: 5px;"><strong style="margin-left: 14px;"> <strong 
+             class="text-warning">python </strong>-m venv virtual</strong></pre>
+        </div><br>
+
+             <p>It will appear at the top right hand corner of your screen</p>
+
+              <!-- SECTION 5 -->
+
+             <div id="section5" class="col-sm-12 ml-3 text-secondary">
+              <button class="copy-btn" onclick="copyText('section5')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+    
+              <small style="margin-left: 20px;">#EXPLORER</small>
+             
+              <pre style="margin-top: 5px;"><strong style="transform: rotate(90deg); display: inline-block; margin-left: 20px;">&gt;</strong><strong 
+                class="ml-0"> <strong class="text-secondary">ryankleen</strong></strong><br
+
+                class="ml-0"><strong style="margin-left: 30px;">&gt; <strong 
+                  class="text-success">idea</strong></strong><br
+              
+
+                class="ml-0"><strong style="margin-left: 30px;">&gt; <strong 
+                  class="text-secondary" style="border-style: solid; border-color: yellowgreen;">virtual</strong></strong></pre>
+              
+           </div><br><hr>
+
+              <!-- SECTION 6 -->
+
+              <p>Windows</p>
+
+              <div id="section6" class="col-sm-12 ml-3 text-secondary">
+                <button class="copy-btn" onclick="copyText('section6')">
+                 <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                  style="width: 15px;" width="10px"> Copy
+                </button>
+      
+                <small style="margin-left: 20px;">#cmd</small>
+    
+              <pre style="margin-top: 5px; margin-left: 20px;">virtual\Scripts\activate</pre>
+              
+           </div><br>
+
+
+              <!-- SECTION 7 -->
+
+              <p>MacOS/Linux</p>
+
+              <div id="section7" class="col-sm-12 ml-3 text-secondary">
+                <button class="copy-btn" onclick="copyText('section7')">
+                 <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                  style="width: 15px;" width="10px"> Copy
+                </button>
+      
+                <small style="margin-left: 20px;">#cmd</small>
+    
+              <pre style="margin-top: 5px;"><strong style="margin-left: 14px;"> <strong
+                  class="text-warning">source  </strong>virtual/bin/activate</strong></pre>
+              
+           </div><br>
+           
+              
+             The virtual environment will appear at the left hand side of the terminal.
+
+             <div class="col-sm-12 ml-3 text-secondary"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+              <br>
+             
+              <pre><strong style="margin-left: 0px;">#terminal</strong><br><br><br 
+        
+                class=""><div class="one" style="display: flex; margin-right: 10px;">
+                  <strong class="two">DEBUG CONSOLE&nbsp; TERMINAL&nbsp; PORTS</strong> <strong 
+                    
+                    class="three">&nbsp;&nbsp;&nbsp;&nbsp;<strong
+                    class="">+ <strong style="transform: rotate(90deg); display: inline-block;" 
+                      class="">&gt;</strong> ... <strong style="transform: rotate(90deg); display: inline-block;">&lt;</strong> X</strong></strong></pre>
+              
+
+                      <pre><strong>Microsoft Windows [Version 10.0.19045.5371]</strong> <br 
+                        
+                        class=""><strong>(c) Microsoft Corporation. All rights reserved.</strong><br
+                        class=""><strong><strong style="border-style: solid; border-color: yellowgreen;">(virtual)</strong> C:\Users\User\Ryanking\Bootstrap></strong></pre>
+           </div><br><hr><br>
+               
+
+      
+            <h5 id="project">Step 5. Create a Django project</h5>
+            <h5 id="install">1. Install Django</h5>
+            <p>First, install Django using pip. Open a terminal or command prompt and type:</p>
+
+            <!-- SECTION 8 -->
+
+            <p>Terminal</p>
+
+            <div id="section8" class="col-sm-12 ml-3 text-secondary">
+              <button class="copy-btn" onclick="copyText('section8')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+    
+              <small style="margin-left: 20px;">#cmd</small>
+  
+            <pre style="margin-top: 5px;"><strong style="margin-left: 20px;" class="ml-3">pip install django==5.0.0</strong></pre>
+            </div>
+
+            <p>This command will install Django along with any required dependencies.</p>
+
+
+             <!-- SECTION 9 -->
+            <p>Terminal</p>
+
+            <div id="section9" class="col-sm-12 ml-3 text-secondary">
+              <button class="copy-btn" onclick="copyText('section9')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+    
+              <small style="margin-left: 20px;">#cmd</small>
+  
+            <pre style="margin-top: 5px;"><strong style="margin-left: 20px;">pip freeze # To confirm Installation</strong></pre>
+            </div><br><hr>
+
+            <h5 id="Project">2. Create a Django Project</h5>
+            <p>
+              After Django is installed, you can create a new Django project. Navigate to
+               the directory where you want to create your project, then run:
+            </p>
+
+            <!-- SECTION 10 -->
+            <p>Terminal</p>
+
+            <div id="section10" class="col-sm-12 ml-3 text-dark">
+              <button class="copy-btn" onclick="copyText('section10')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+    
+              <small style="margin-left: 20px;">#cmd</small>
+  
+            <pre style="margin-top: 5px; margin-left: 20px;" class="ml-3">django-admin startproject ryankleen </pre>
+            </div><br>
+
+            <p>Replace ryankleen with the name of your project. This command will create a 
+              directory called myproject with the following structure:
+            </p>
+
+            <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+            
+              <pre><strong style="margin-left: 20px;"># Explorer</strong><br 
+                
+                class=""><strong style="margin-left: 20px;"> ryankleen/</strong> <br 
+                
+                class=""><strong style="margin-left: 60px;"> manage.py</strong><br 
+                
+                class=""><strong style="margin-left: 60px;"> ryankleen/</strong><br 
+                
+                class=""><strong style="margin-left: 100px;">__init__.py</strong><br 
+                
+                class=""><strong style="margin-left: 100px;">settings.py</strong><br 
+                
+                class=""><strong style="margin-left: 100px;">urls.py</strong><br 
+                
+                class=""><strong style="margin-left: 100px;">asgi.py</strong><br 
+                
+                class=""><strong style="margin-left: 100px;">wsgi.py </strong></pre>
+              
+           </div>
+
+           <div>
+            <ul>
+              <li style="list-style: disc; margin-left: 0px;">manage.py: A command-line utility to interact with the Django project.</li>
+              <li style="list-style: disc; margin-left: 0px;">settings.py: Contains configuration for the Django project</li>
+              <li style="list-style: disc; margin-left: 0px;">urls.py: Contains URL declarations for the project.</li>
+              <li style="list-style: disc; margin-left: 0px;">asgi.py and wsgi.py: Entry points for ASGI and WSGI web servers.</li>
+             </ul style="list-style: disc; margin-left: 0px;">
+           </div>
+
+         <h5>3. Run the Development Server</h5>
+         <p>To test that everything is set up correctly, navigate into your project directory and run the development server:</p>
+        
+          <!-- SECTION 11 -->
+          <p>Terminal</p>
+
+          <div id="section11" class="col-sm-12 ml-3 text-dark">
+            <button class="copy-btn" onclick="copyText('section11')">
+             <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+              style="width: 15px;" width="10px"> Copy
+            </button>
+  
+            <small style="margin-left: 20px;">#cmd</small>
+
+          <pre style="margin-top: 5px; margin-left: 20px;" class="ml-3 text-warning">cd <strong 
+            class="text-dark">ryankleen</strong></pre>
+            
+         </div><br>
+
+           <!-- SECTION 12 -->
+           <p>Run the server</p>
+
+           <div id="section12" class="col-sm-12 ml-3 text-dark">
+             <button class="copy-btn" onclick="copyText('section12')">
+              <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+               style="width: 15px;" width="10px"> Copy
+             </button>
+   
+             <small style="margin-left: 20px;">#cmd</small>
+ 
+             <pre style="margin-top: 5px; margin-left: 20px;" class="ml-3">python manage.py runserver</pre>
+          </div>
+
+
+          <p>You should see output indicating that the server is running, like this:</p>
+
+          <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+            <br><pre style="margin-left: 20px;">Starting development server at http://127.0.0.1:8000/</pre>
+            
+         </div><br>
+         <p>Click or open a browser and go to <strong>http://127.0.0.1:8000/</strong>. If you see a rocket and a "Congratulations!" page, 
+          your Django project is set up correctly. <a href="{% static 'images/project.png' %}">image example.</a>
+        </p>
+
+        <div class="text-secondary"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+          
+          <pre><strong style="margin-left: 20px;">#cmd</strong><br><br 
+            class=""><strong style="margin-left: 20px;">CONTROL-C</strong>  #To quit the server</pre>
+       </div> <br><hr>
+
+       <h5 id="app">4. Create a Django App</h5>
+       <p>
+        In Django, projects are divided into smaller applications, known as apps.
+         Each app represents a part of your project with its
+         own functionality. To create an app, use the following command:
+       </p>
+
+      <!-- SECTION 13 -->
+       
+
+      <div id="section13" class="col-sm-12 ml-3 text-dark">
+        <button class="copy-btn" onclick="copyText('section13')">
+         <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+          style="width: 15px;" width="10px"> Copy
+        </button>
+
+        <small style="margin-left: 20px;">#cmd</small>
+
+        <pre style="margin-top: 5px; margin-left: 20px;">python manage.py startapp website</strong></pre>
+     </div> 
+     <p>You can give it a name of your choice</p><br>
+
+     <p>This will create a directory named website with the following structure:</p>
+
+     <div class="col-sm-12 ml-3"style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);">
+      
+      <pre style="margin-top: 5px;"><strong style="margin-left: 20px;"># Explorer</strong><br
+
+        class=""><strong style="margin-left: 20px;"> website/</strong><br
+
+        class=""><strong style="margin-left: 60px;"> __init__.py</strong><br
+
+        class=""><strong style="margin-left: 60px;"> admin.py</strong><br
+
+        class=""><strong style="margin-left: 60px;"> apps.py</strong><br
+
+        class=""><strong style="margin-left: 60px;"> migrations/</strong><br
+
+        class=""><strong style="margin-left: 60px;"> __init__.py</strong><br
+
+        class=""><strong style="margin-left: 60px;"> models.py</strong><br
+
+        class=""><strong style="margin-left: 60px;"> tests.py</strong><br
+
+        class=""><strong style="margin-left: 60px;"> views.py</strong></pre>
+      
+   </div>
+
+   <div>
+    <ul>
+      <li style="list-style: disc; margin-left: 0px;">models.py: Contains database models.</li>
+      <li style="list-style: disc; margin-left: 0px;">views.py: Contains functions that handle requests and return responses.</li>
+      <li style="list-style: disc; margin-left: 0px;">admin.py: Configuration for the Django admin interface.</li>
+     </ul style="list-style: disc; margin-left: 0px;">
+   </div>
+
+   <h5>5. Register the App in Settings</h5>
+
+   <p>
+    Once you’ve created an app, you need to tell Django to include it in the project. Open myproject/settings.py 
+    and add myapp to the INSTALLED_APPS list:
+   </p>
+
+   <div class="col-sm-12 ml-0 text-secondary" style="background-color: #f2f2f2; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+    
+    <pre><strong style="margin-left: 20px;">python</strong><br><br
+    
+      class=""><strong style="margin-left: 20px;" class="text-primary">INSTALLED_APPS <strong class="text-secondary">=</strong> <strong 
+    class="text-warning">&lbrack;</strong></strong><br
+    
+    class=""><strong style="margin-left: 55px;" class="text-danger ml-5">'django.contrib.admin'<strong 
+    class="text-secondary">,</strong> </strong><br
+    
+    class=""><strong style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.contenttypes'<strong 
+    class="text-secondary">,</strong></strong><br
+    
+    class=""><strong style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.sessions'<strong 
+    class="text-secondary">,</strong></strong><br
+    
+    class=""><strong style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.messages'<strong 
+    class="text-secondary">,</strong></strong><br
+    
+    class=""><strong style="margin-left: 55px;"  class="text-danger ml-5">'django.contrib.staticfiles'<strong 
+      class="text-secondary">,</strong> </strong><br
+    
+      class=""><strong style="margin-left: 55px;"  class="text-danger ml-5">'website'<strong 
+    class="text-secondary">,</strong> <strong class="text-secondary"># add your app here</strong></strong></strong><br
+    
+    class=""><strong style="margin-left: 55px;"  class="text-danger ml-5">'members'<strong 
+    class="text-secondary">,</strong> <strong class="text-secondary"># app for user authentication</strong></strong><br
+    
+    class=""><strong style="margin-left: 20px;" class="text-danger"><strong class="ml-0 text-warning">&rbrack;</strong></pre>
+
+</div>
+    <style>.cuely{color: blueviolet;}</style>
+ </div><br>
+
+</div>
+   <div class="container">
+    <div class="row">
+      <div class="col">
+          <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'django' %}">Prev</a></button>
+      </div>
+      <div class="col" style="text-align: end;">
+          <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog1b' %}">Next</a></button>
+      </div>
+    </div>
+
+    {% else %}
+        <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+    {% endif %}
+
+    <style>
+
+      .col-sm-12 {
+        background-color: whitesmoke;
+        position: relative;
+        border-radius: 7px;
+        border-style: solid;
+        border-color: hwb(0 85 10%);
+      }
+    
+    
+      /* Copy button */
+      .copy-btn {
+                position: sticky;
+                top: 60px;
+                right: 5px;
+                background-color: none;
+                color: black;
+                border: none;
+                padding: 5px 10px;
+                cursor: pointer;
+                border-radius: 5px;
+                float: right;
+                z-index: 10;
+                opacity: 1;
+                transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+                
+            }
+    
+    /* Tooltip style for "Copy" text */
+    .copy-btn::after {
+        content: "Copy";
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: black;
+        color: white;
+        padding: 3px 7px;
+        border-radius: 5px;
+        font-size: 12px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+    
+    /* Show "Copy" text when hovering */
+    .copy-btn:hover::after {
+        opacity: 1;
+    }
+    
+    /* Change the button to "Copied!" after clicking */
+    .copied {
+        background-color: none;
+        opacity: 1 !important;
+    }
+    
+    /* Hide tooltip after clicking */
+    .copied::after {
+        content: "";
+        opacity: 0 !important;
+    }
+    </style>
+    
+    <script>
+      function copyText(sectionId) {
+    let section = document.getElementById(sectionId);
+    let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+    
+    let tempTextArea = document.createElement("textarea");
+    tempTextArea.value = textToCopy;
+    document.body.appendChild(tempTextArea);
+    
+    tempTextArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempTextArea);
+    
+    // Select the copy button
+    let button = section.querySelector(".copy-btn");
+    
+    // Save the original button content (including the image)
+    let originalContent = button.innerHTML;
+    
+    // Change button text to "✔ Copied"
+    button.innerHTML = "✔ Copied";
+    button.classList.add("copied");
+    
+    // Reset to original content after 2 seconds
+    setTimeout(() => {
+      button.innerHTML = originalContent; // Restore original button with image
+      button.classList.remove("copied");
+      button.classList.remove("no-hover");
+    }, 2000);
+    }
+    
+    </script>
+    
+    
+
+{% endblock %}
+  

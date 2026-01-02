@@ -1,0 +1,622 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+<title>{% block title %} {{ post.title_tag }}{% endblock %}</title>
+{% block content %}
+
+
+<style>
+
+.cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #ddff99;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+ <!--col-sm-10 col-md-10 col-lg-10-->
+
+{% if user.is_authenticated %}
+
+<div class="container">
+  <div class="row">
+    <center><h4 class="mt-5" id="cbv">Create, Read, Update and Delete (CRUD) in (FBVs)</h4></center>
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'blog1e' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog2' %}">Next</a></button>
+  </div>
+</div> <br>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-10 col-md-10 col-lg-10">
+            
+            <p>
+                In Django, <strong>function-based views (FBVs)</strong> are a straightforward way 
+                to handle <strong>requests</strong>. They are Python functions that take a request object and return 
+                a <strong>HttpResponse</strong> object. Here’s an overview of how to create and use function-based views, along with 
+                some common examples: 
+            </p><br><hr>
+
+            <h5>Basic Function-Based View</h5>
+
+            <p>A simple function-based view to render a template:</p>
+
+             <!-- SECTION 37 -->
+       
+ <div id="section37" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section37')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">#python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                class="cuely1">render</strong></strong><br
+
+                class=""><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">home</strong><strong 
+            class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</strong><br
+
+            class=""><strong style="margin-left: 50px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+              class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+              class="text-danger">'home.html'</strong></strong>)</strong></strong></pre>
+            
+            </div> 
+
+            <p>
+                In this example, the <strong>home</strong> function takes an HTTP <strong>request</strong> and uses <strong>render</strong> to return 
+                an HTML template called <strong>home.html</strong>.
+            </p><br><hr>
+
+
+            <h5 id="crud_url">URL Configuration</h5>
+
+            <p>To access this view, you need to add it to your <strong>urls.py</strong> file:</p>
+            
+            <!-- SECTION 38 -->
+       
+ <div id="section38" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section38')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">#python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                class="text-secondary">.</strong>urls </strong>import <strong 
+                class="cuely1">path<strong class="text-secondary">,</strong></strong></strong><br
+        
+                class=""><strong style="margin-left: 20px;" class="cuely">from <strong 
+                  class="text-secondary">.</strong> import <strong 
+                  class="cuely1">views<strong class="text-secondary">,</strong></strong></strong><br
+        
+                  class=""><strong style="margin-left: 20px;" class="cuely7">urlpatterns <strong class="text-secondary">=</strong> <strong 
+                  class="text-warning">[</strong></strong><br
+        
+                  class=""><strong style="margin-left: 55px;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                    class="text-danger">''</strong><strong class="text-secondary">,</strong> <strong 
+                    class="cuely1">views</strong><strong class="text-secondary">.home,</strong> <strong 
+                    class="cuely1">name</strong>=<strong class="text-danger">'home'</strong><strong 
+                    class="cuely">)</strong><strong class="text-secondary">,</strong></strong></strong><br
+        
+                    class=""><strong style="margin-left: 20px;" class="text-warning">]</strong></pre>
+            </div> <br>
+
+            <h5 id="crud_view">Examples of Common Function-Based Views</h5>
+
+            <p>1. <strong>Detail View</strong>: Fetches and displays a single item from the database.</p>
+
+            <!-- SECTION 39 -->
+
+            <div id="section39" class="col-sm-12 ml-3 text-dark">
+              <button class="copy-btn" onclick="copyText('section39')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+            
+              <small style="margin-left: 2px; margin-top: 5px;">python</small>
+            
+              <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render<strong class="text-secondary">,</strong> get_object_or_404</strong></strong><br
+
+                  class=""><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>models </strong>import <strong 
+                    class="cuely1">Post</strong></strong><br><br
+
+                    class=""><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">article_detail</strong><strong 
+              class="text-warning">(<strong class="cuely7">request<strong 
+                class="text-secondary">,</strong> id</strong>)</strong>: <strong 
+                class="text-secondary"># id is the primary key</strong></strong><br
+
+                class=""> <strong style="margin-left: 50px;" class="cuely7">post <strong class="text-secondary">=</strong> get_object_or_404<strong 
+                class="text-secondary">.</strong>objects<strong class="text-warning">(<strong class="cuely7">Post<strong 
+                  class="text-secondary">, </strong>pk<strong class="text-secondary">=</strong>pk</strong>)</strong>  <strong 
+                class="text-secondary"># Query one posts</strong></strong><br
+
+                class=""><strong style="margin-left: 50px;" class="cuely7">context <strong 
+                class="text-secondary">=</strong> &#123;</strong><br
+
+                class=""><strong style="margin-left: 80px;">'post': 'post',</strong><br
+
+                class=""><strong style="margin-left: 20px;">&#125;</strong><br
+
+                class=""><strong style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'article_detail.html'</strong><strong 
+                class="text-secondary">,</strong> context</strong>)</strong></strong></pre>
+              
+              </div> <br>
+
+              <p>2. <strong>List View</strong>: Retrieves a list of items from the database.</p>
+
+              <!-- SECTION 40 -->
+
+            <div id="section40" class="col-sm-12 ml-3 text-dark">
+              <button class="copy-btn" onclick="copyText('section40')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+            
+              <small style="margin-left: 2px; margin-top: 5px;">python</small>
+            
+              <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render</strong></strong><br
+
+                  class=""><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">home</strong><strong 
+              class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</strong><br
+
+              class=""><strong style="margin-left: 50px;" class="cuely7">posts <strong class="text-secondary">=</strong> Post<strong 
+                class="text-secondary">.</strong>objects<strong class="text-secondary">.</strong><strong class="cuely2">all</strong><strong 
+                class="text-warning">()</strong>  <strong class="text-secondary"># Query all posts</strong></strong><br
+
+                class=""><strong style="margin-left: 50px;" class="cuely7">context <strong 
+                class="text-secondary">=</strong> &#123;</strong><br
+
+                class=""><strong style="margin-left: 80px;">'posts': 'posts',</strong><br
+
+                class=""><strong style="margin-left: 20px;">&#125;</strong><br
+
+                class=""><strong style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'home.html'</strong><strong 
+                class="text-secondary">,</strong> context</strong>)</strong></strong></pre>
+
+              
+              </div> <br>
+
+              <!-- FORM SUBMISSION -->
+
+              <p><strong>3. Create View</strong>: Handles form submission to create a new item.</p>
+
+
+               <!-- SECTION 41 -->
+
+            <div id="section41" class="col-sm-12 ml-3 text-dark">
+              <button class="copy-btn" onclick="copyText('section41')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+            
+              <small style="margin-left: 2px; margin-top: 5px;">python</small>
+            
+              <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></strong><br
+
+                  class=""><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>forms  </strong>import <strong 
+                    class="cuely1">PostForm</strong></strong><br><br
+
+                    class=""><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">post_create</strong><strong 
+              class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</strong><br
+
+              class=""><strong style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+                class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></strong><br
+
+                class=""><strong style="margin-left: 80px;" class="cuely7">form <strong class="text-secondary">=</strong> PostForm<strong 
+                class="text-warning">(<strong class="cuely7">request<strong 
+                  class="text-secondary">.POST</strong></strong>)</strong> </strong><br
+
+                  class=""><strong style="margin-left: 80px;" class="cuely">if <strong class="cuely7">form</strong><strong 
+                  class="text-secondary">.is_valid<strong class="text-warning">()</strong>:</strong></strong><br
+
+                  class=""><strong style="margin-left: 120px;" class="cuely7">form</strong><strong 
+                    class="text-secondary">.save<strong class="text-warning">()</strong></strong><br
+
+                    class=""> <strong style="margin-left: 120px;" class="cuely8">return <strong class="cuely2">redirect</strong><strong 
+                      class="text-warning">(<strong class="text-danger">'home'</strong>)</strong></strong><br
+
+                      class=""><strong style="margin-left: 50px;" class="cuely">else<strong 
+                        class="text-secondary">:</strong></strong><br
+
+                        class=""><strong style="margin-left: 80px;" class="cuely7">form <strong 
+                        class="text-secondary">=</strong> PostForm<strong 
+                        class="text-warning">()</strong> </strong><br
+
+                        class=""><strong style="margin-left: 50px;" class="cuely7">context <strong 
+                class="text-secondary">=</strong> &#123;</strong><br
+
+                class=""><strong style="margin-left: 80px;"><strong 
+                  class="text-danger">'form'</strong>: 'form',</strong><br
+
+                  class=""><strong style="margin-left: 20px;">&#125;</strong><br
+
+                  class=""><strong style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'post_form.html'</strong><strong 
+                class="text-secondary">,</strong> context</strong>)</strong></strong></pre>
+              
+              </div> <br>
+
+              <p>4. <strong>Update View:</strong> Edits an existing item.</p>
+
+              <!-- SECTION 42 -->
+
+            <div id="section42" class="col-sm-12 ml-3 text-dark">
+              <button class="copy-btn" onclick="copyText('section42')">
+               <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+                style="width: 15px;" width="10px"> Copy
+              </button>
+            
+              <small style="margin-left: 2px; margin-top: 5px;">python</small>
+            
+              <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></strong><br
+             
+                  class=""><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>forms  </strong>import <strong 
+                    class="cuely1">PostForm</strong></strong><br
+             
+                    class=""> <strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">post_update</strong><strong 
+              class="text-warning">(<strong class="cuely7">request<strong 
+                class="text-secondary">,</strong> pk</strong>)</strong>:</strong><br
+             
+                class=""><strong style="margin-left: 50px;" class="cuely7">post <strong class="text-secondary">=</strong> get_object_or_404<strong 
+                class="text-warning">(<strong class="cuely7">Post<strong class="text-secondary">, </strong>pk<strong 
+                class="text-secondary">=</strong>pk</strong>)</strong> </strong><br
+             
+                class=""><strong style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+                class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></strong><br
+             
+                class=""><strong style="margin-left: 80px;" class="cuely7">form <strong class="text-secondary">=</strong> PostForm<strong 
+                class="text-warning">(<strong class="cuely7">request<strong 
+                  class="text-secondary">.POST,</strong> instance<strong 
+                  class="text-secondary">=</strong>post</strong>)</strong> </strong><br
+             
+                  class=""><strong style="margin-left: 80px;" class="cuely">if <strong class="cuely7">form</strong><strong 
+                  class="text-secondary">.is_valid<strong class="text-warning">()</strong>:</strong></strong><br
+             
+                  class=""> <strong style="margin-left: 120px;" class="cuely7">form</strong><strong 
+                    class="text-secondary">.save<strong class="text-warning">()</strong></strong><br
+             
+                    class=""> <strong style="margin-left: 120px;" class="cuely8">return <strong class="cuely2">redirect</strong><strong 
+                      class="text-warning">(<strong class="text-danger">'home'</strong>)</strong></strong><br
+             
+                      class=""><strong style="margin-left: 50px;" class="cuely">else<strong 
+                        class="text-secondary">:</strong></strong><br
+             
+                        class=""> <strong style="margin-left: 80px;" class="cuely7">form <strong 
+                        class="text-secondary">=</strong> PostForm<strong 
+                        class="text-warning">(<strong class="cuely7">instance<strong 
+                          class="text-secondary">=</strong>post</strong>)</strong> </strong><br
+             
+                          class=""><strong style="margin-left: 50px;" class="cuely7">context <strong 
+                class="text-secondary">=</strong> &#123;</strong><br
+             
+                class=""><strong style="margin-left: 80px;"><strong class="text-danger">'form'</strong>: 'form',</strong><br
+             
+                class=""><strong style="margin-left: 20px;">&#125;</strong><br
+             
+                class=""><strong style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'post_form.html'</strong><strong 
+                class="text-secondary">,</strong> context</strong>)</strong></strong></pre>
+              </div> <br>
+
+              <p>5. <strong>Delete View</strong>: Deletes an item and redirects.</p>
+
+<!-- SECTION 43 -->
+
+<div id="section43" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section43')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+    class="text-secondary">.</strong>shortcuts </strong>import <strong 
+    class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></strong><br
+             
+    class=""><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+      class="text-secondary">.</strong>forms  </strong>import <strong 
+      class="cuely1">PostForm</strong></strong><br
+             
+      class=""><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">post_delete</strong><strong 
+class="text-warning">(<strong class="cuely7">request<strong 
+  class="text-secondary">,</strong> pk</strong>)</strong>:</strong><br
+             
+  class=""><strong style="margin-left: 50px;" class="cuely7">post <strong 
+  class="text-secondary">=</strong> get_object_or_404<strong 
+  class="text-warning">(<strong class="cuely7">Post<strong class="text-secondary">, </strong>pk<strong 
+  class="text-secondary">=</strong>pk</strong>)</strong> </pstrongre><br
+             
+  class=""><strong style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+  class="text-secondary">.method == <strong 
+  class="text-danger">"POST"</strong>:</strong></strong><br
+             
+  class=""> <strong style="margin-left: 80px;" class="cuely7">post</strong><strong 
+      class="text-secondary">.delete<strong class="text-warning">()</strong></strong><br
+             
+      class=""><strong style="margin-left: 80px;" class="cuely8">return <strong class="cuely2">redirect</strong><strong 
+        class="text-warning">(<strong class="text-danger">'home'</strong>)</strong></strong><br
+             
+        class=""><strong style="margin-left: 50px;" class="cuely7">context <strong 
+  class="text-secondary">=</strong> &#123;</strong><br
+             
+  class=""><strong style="margin-left: 80px;"><strong 
+  class="text-danger">'form'</strong>: 'form',</strong><br
+             
+  class=""><strong style="margin-left: 50px;">&#125;</strong>
+
+<strong style="margin-left: 50px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+  class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+  class="text-danger">'post_form.html'</strong><strong 
+  class="text-secondary">,</strong> context</strong>)</strong></strong></strong></pre>
+</div> <br>
+
+<h5>Key Concepts</h5>
+  
+      
+              <p>
+                <ul>
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>Function-based views</strong>: are often simpler and more readable for straightforward logic.</li>
+                 
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>HTTP methods</strong>: like <strong>GET</strong>, <strong>POST</strong>, etc.,
+                     are typically checked within the view to decide how to handle the request (e.g., using <strong>if request.method == "POST"</strong>)..</li>
+                 
+                     <li style="list-style: disc; margin-left: 0.1px;"><strong>Template rendering</strong>: 
+                    is handled with <strong>render()</strong>, passing the request, the template name, and an optional dictionary for context data..</li>
+                  
+                </ul>
+              </p>
+              <h5>Benefits and Drawbacks</h5>
+
+              <p>
+                <ul>
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>Pros</strong>:
+                    Easier to understand, especially for smaller projects or simple views.</li>
+                 
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>Cons</strong>:
+                    Can get repetitive and difficult to manage with more complex views, in which case Django’s class-based views (CBVs) may be more appropriate.
+                    
+                </ul>
+              </p>
+
+                <p>
+                  Function-based views provide a clean, flexible way to manage request handling and are a
+                   good choice for simple or custom functionality within a Django application.
+                  </p>
+
+                  <style>
+                    .col-sm-12 {
+                      position: relative;
+                      background-color: whitesmoke;
+                      
+                      border-radius: 7px;
+                      border-style: solid;
+                      border-color: hwb(0 85 10%);
+                      padding: 15px;
+                    }
+                  
+                    
+                    
+                    /* Copy button */
+                    .copy-btn {
+                      position: sticky; /* Sticks to top-right of parent */
+                      top: 60px;
+                      right: 10px;
+                      background-color: white;
+                      color: black;
+                      border: 1px solid #ccc;
+                      padding: 5px 10px;
+                      cursor: pointer;
+                      border-radius: 5px;
+                      z-index: 10;
+                     
+                      transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+                      float: right;
+                    }
+                    
+                    
+                    
+                    /* Tooltip */
+                    .copy-btn::after {
+                      content: "Copy";
+                      position: absolute;
+                      top: 30px;
+                      left: 50%;
+                      transform: translateX(-50%);
+                      background-color: black;
+                      color: white;
+                      padding: 3px 7px;
+                      border-radius: 5px;
+                      font-size: 12px;
+                      opacity: 0;
+                      transition: opacity 0.3s;
+                      pointer-events: none;
+                    }
+                    
+                    .copy-btn:hover::after {
+                      opacity: 1;
+                    }
+                    
+                    /* Change button text to "Copied!" */
+                    .copied {
+                      background-color: white;
+                      opacity: 1 !important;
+                    }
+                    
+                    /* Hide tooltip after clicking */
+                    .copied::after {
+                      content: "";
+                      opacity: 0 !important;
+                    }
+                    </style>
+                  
+                  <script>
+                    function copyText(sectionId) {
+                  let section = document.getElementById(sectionId);
+                  let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+                  
+                  let tempTextArea = document.createElement("textarea");
+                  tempTextArea.value = textToCopy;
+                  document.body.appendChild(tempTextArea);
+                  
+                  tempTextArea.select();
+                  document.execCommand("copy");
+                  document.body.removeChild(tempTextArea);
+                  
+                  // Select the copy button
+                  let button = section.querySelector(".copy-btn");
+                  
+                  // Save the original button content (including the image)
+                  let originalContent = button.innerHTML;
+                  
+                  // Change button text to "✔ Copied"
+                  button.innerHTML = "✔ Copied";
+                  button.classList.add("copied");
+                  
+                  // Reset to original content after 2 seconds
+                  setTimeout(() => {
+                    button.innerHTML = originalContent; // Restore original button with image
+                    button.classList.remove("copied");
+                    button.classList.remove("no-hover");
+                  }, 2000);
+                  }
+                  
+                  </script>
+      
+
+<div class="container">
+    <div class="row">
+      <div class="col">
+          <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog1e' %}">Prev</a></button>
+      </div>
+      <div class="col" style="text-align: end;">
+          <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog2' %}">Next</a></button>
+    </div>
+  </div> <br>
+
+
+  {% else %}
+    <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+  {% endif %}
+
+{% endblock %}

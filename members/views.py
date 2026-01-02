@@ -1,0 +1,42 @@
+from django.shortcuts import render, redirect
+#from django.views import generic
+#from django.contrib.auth.forms import UserCreationForm
+#from django.urls import reverse_lazy
+
+from django.contrib import messages
+from . models import *
+from website.forms import CreateUserForm
+from django.contrib.auth import authenticate, login, logout
+
+
+def registerPage(request):
+    form = CreateUserForm()
+    if request.method == 'POST':
+        form = CreateUserForm(request.POST)
+        if form.is_valid():
+            form.save()
+            User = form.cleaned_data.get('username')
+            messages.success(request, 'Account Was Created for ' + User)
+            return redirect('login')
+    context = {'form' : form}
+    return render(request, 'register.html', context)
+
+def loginPage(request):
+    if request.method == 'POST':
+       username = request.POST.get('username')
+       password = request.POST.get('password')
+
+       user = authenticate(request, username=username, password=password)
+
+       if user is not None:
+           login(request, user)
+           return redirect('django-home')
+       else:
+           messages.info(request, 'Username or password is incorrect')
+           
+    context = {}
+    return render(request, 'login.html', context)
+    
+def logoutUser(request):
+    logout(request)
+    return redirect('login')

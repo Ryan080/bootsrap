@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+<title>{% block title %} {{ post.title_tag }}{% endblock %}</title>
+{% load static %}
+{% block content %}
+{% if user.is_authenticated %}
+<h4>DELETE POST</h4><br>
+<h3>Delete: {{ post.title }}</h3>
+   <div class="container">
+    <div class="row">
+        <div class="col-sm-8 text-white">
+            <div class="form-group ">
+                <form method="POST">
+                    {% csrf_token %}
+                    <button
+                     class="btn btn-secondary">DELETE
+                    </button>
+                </form>
+               </div>
+        </div>
+    </div>
+   </div>
+   {% else %}
+   <strong class="text-danger">You are not allowed here</strong>
+   {% endif %}
+      {% endblock %}

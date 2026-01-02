@@ -1,0 +1,482 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+<title>{% block title %} {{ post.title_tag }}{% endblock %}</title>
+{% block content %}
+
+
+<style>
+
+.cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #ddff99;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+ <!--col-sm-10 col-md-10 col-lg-10-->
+
+{% if user.is_authenticated %}
+
+<div class="container">
+  <div class="row">
+    <center><h4 class="mt-5" id="cbv">Create, Read, Update and Delete (CRUD) in (FBVs)</h4></center>
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'blog1e' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog2' %}">Next</a></button>
+  </div>
+</div> <br>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-10 col-md-10 col-lg-10">
+            
+            <p>
+                In Django, <strong>function-based views (FBVs)</strong> are a straightforward way 
+                to handle <strong>requests</strong>. They are Python functions that take a request object and return 
+                a <strong>HttpResponse</strong> object. Here’s an overview of how to create and use function-based views, along with 
+                some common examples: 
+            </p>
+
+            <h5>Basic Function-Based View</h5>
+
+            <p>A simple function-based view to render a template:</p>
+
+            <div class="col-sm-12 ml-0 text-secondary" 
+            style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+          
+            <pre style="margin-left: 20px;">python</pre>
+            <pre style="margin-left: 20px;"> #views.py</pre>
+          
+              <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                class="cuely1">render</strong></pre>
+          
+          <pre style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">home</strong><strong 
+            class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</pre>
+        
+          
+            <pre style="margin-left: 50px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+              class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+              class="text-danger">'home.html'</strong></strong>)</strong></pre>
+            
+            </div> 
+
+            <p>
+                In this example, the <strong>home</strong> function takes an HTTP <strong>request</strong> and uses <strong>render</strong> to return 
+                an HTML template called <strong>home.html</strong>.
+            </p>
+
+
+            <h5 id="crud_url">URL Configuration</h5>
+
+            <p>To access this view, you need to add it to your <strong>urls.py</strong> file:</p>
+            
+            <div class="col-sm-12 ml-0 text-secondary" 
+            style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+        
+            <pre id="ul-detail" style="margin-left: 20px;">python</pre>
+            <pre style="margin-left: 20px;">#urls.py</pre>
+        
+        
+              <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                class="text-secondary">.</strong>urls </strong>import <strong 
+                class="cuely1">path<strong class="text-secondary">,</strong></strong></pre>
+        
+                <pre style="margin-left: 20px;" class="cuely">from <strong 
+                  class="text-secondary">.</strong> import <strong 
+                  class="cuely1">views<strong class="text-secondary">,</strong></strong></pre>
+        
+                <pre style="margin-left: 20px;" class="cuely7">urlpatterns <strong class="text-secondary">=</strong> <strong 
+                  class="text-warning">[</strong></pre>
+        
+                  <pre style="margin-left: 55px;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                    class="text-danger">''</strong><strong class="text-secondary">,</strong> <strong 
+                    class="cuely1">views</strong><strong class="text-secondary">.home,</strong> <strong 
+                    class="cuely1">name</strong>=<strong class="text-danger">'home'</strong><strong 
+                    class="cuely">)</strong><strong class="text-secondary">,</strong></strong></pre>
+        
+                <pre style="margin-left: 20px;" class="text-warning">]</pre>
+            </div> <br>
+
+            <h5 id="crud_view">Examples of Common Function-Based Views</h5>
+
+            <p>1. <strong>Detail View</strong>: Fetches and displays a single item from the database.</p>
+
+
+            <div class="col-sm-12 ml-0 text-secondary" 
+              style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+
+              <pre style="margin-left: 20px;">python</pre>
+              <pre style="margin-left: 20px;">views.py</pre>
+        
+
+                <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render<strong class="text-secondary">,</strong> get_object_or_404</strong></pre>
+
+
+                <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>models </strong>import <strong 
+                    class="cuely1">Post</strong></pre>
+            
+
+            <pre style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">article_detail</strong><strong 
+              class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> id</strong>)</strong>: <strong class="text-secondary"># id is the primary key</strong></pre>
+            
+
+              <pre style="margin-left: 50px;" class="cuely7">post <strong class="text-secondary">=</strong> get_object_or_404<strong 
+                class="text-secondary">.</strong>objects<strong class="text-warning">(<strong class="cuely7">Post<strong 
+                  class="text-secondary">, </strong>pk<strong class="text-secondary">=</strong>pk</strong>)</strong>  <strong 
+                class="text-secondary"># Query one posts</strong></pre>
+
+
+              <pre style="margin-left: 50px;" class="cuely7">context <strong class="text-secondary">=</strong> &#123;</pre>
+            
+              <pre style="margin-left: 80px;">'post': 'post',</pre> 
+              <pre style="margin-left: 20px;">&#125;</pre>
+            
+              <pre style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'article_detail.html'</strong><strong class="text-secondary">,</strong> context</strong>)</strong></pre>
+              
+              </div> <br>
+
+              <p>2. <strong>List View</strong>: Retrieves a list of items from the database.</p>
+
+              <div class="col-sm-12 ml-0 text-secondary" 
+              style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+              <pre style="margin-left: 20px;">python</pre>
+              <pre style="margin-left: 20px;">views.py</pre>
+            
+                <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render</strong></pre>
+            
+            <pre style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">home</strong><strong 
+              class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</pre>
+            
+              <pre style="margin-left: 50px;" class="cuely7">posts <strong class="text-secondary">=</strong> Post<strong 
+                class="text-secondary">.</strong>objects<strong class="text-secondary">.</strong><strong class="cuely2">all</strong><strong 
+                class="text-warning">()</strong>  <strong class="text-secondary"># Query all posts</strong></pre>
+            
+              <pre style="margin-left: 50px;" class="cuely7">context <strong class="text-secondary">=</strong> &#123;</pre>
+            
+              <pre style="margin-left: 80px;">'posts': 'posts',</pre>
+              <pre style="margin-left: 20px;">&#125;</pre>
+            
+              <pre style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'home.html'</strong><strong class="text-secondary">,</strong> context</strong>)</strong></pre>
+              
+              </div> <br>
+
+              <!-- FORM SUBMISSION -->
+
+              <p><strong>3. Create View</strong>: Handles form submission to create a new item.</p>
+
+
+              <div class="col-sm-12 ml-0 text-secondary" 
+              style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+              <pre style="margin-left: 20px;">python</pre>
+              <pre style="margin-left: 20px;">views.py</pre>
+            
+                <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></pre>
+
+                  <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>forms  </strong>import <strong 
+                    class="cuely1">PostForm</strong></pre>
+
+            
+            <pre style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">post_create</strong><strong 
+              class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</pre>
+
+              <pre style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+                class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></pre>
+            
+              <pre style="margin-left: 80px;" class="cuely7">form <strong class="text-secondary">=</strong> PostForm<strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">.POST</strong></strong>)</strong> </pre>
+
+                <pre style="margin-left: 80px;" class="cuely">if <strong class="cuely7">form</strong><strong 
+                  class="text-secondary">.is_valid<strong class="text-warning">()</strong>:</strong></pre>
+
+                  <pre style="margin-left: 120px;" class="cuely7">form</strong><strong 
+                    class="text-secondary">.save<strong class="text-warning">()</strong></pre>
+
+                    <pre style="margin-left: 120px;" class="cuely8">return <strong class="cuely2">redirect</strong><strong 
+                      class="text-warning">(<strong class="text-danger">'home'</strong>)</strong></pre>
+
+                      <pre style="margin-left: 50px;" class="cuely">else<strong class="text-secondary">:</strong></pre>
+
+                      <pre style="margin-left: 80px;" class="cuely7">form <strong class="text-secondary">=</strong> PostForm<strong 
+                        class="text-warning">()</strong> </pre>
+        
+            
+              <pre style="margin-left: 50px;" class="cuely7">context <strong class="text-secondary">=</strong> &#123;</pre>
+            
+              <pre style="margin-left: 80px;"><strong class="text-danger">'form'</strong>: 'form',</pre>
+              <pre style="margin-left: 20px;">&#125;</pre>
+            
+              <pre style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'post_form.html'</strong><strong class="text-secondary">,</strong> context</strong>)</strong></pre>
+              
+              </div> <br>
+
+              <p>4. Update View: Edits an existing item.</p>
+
+              <div class="col-sm-12 ml-0 text-secondary" 
+              style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+              <pre style="margin-left: 20px;">python</pre>
+              <pre style="margin-left: 20px;">views.py</pre>
+            
+                <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                  class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                  class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></pre>
+
+                  <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>forms  </strong>import <strong 
+                    class="cuely1">PostForm</strong></pre>
+
+            
+            <pre style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">post_update</strong><strong 
+              class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> pk</strong>)</strong>:</pre>
+
+              <pre style="margin-left: 50px;" class="cuely7">post <strong class="text-secondary">=</strong> get_object_or_404<strong 
+                class="text-warning">(<strong class="cuely7">Post<strong class="text-secondary">, </strong>pk<strong 
+                class="text-secondary">=</strong>pk</strong>)</strong> </pre>
+
+
+              <pre style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+                class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></pre>
+            
+              <pre style="margin-left: 80px;" class="cuely7">form <strong class="text-secondary">=</strong> PostForm<strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">.POST,</strong> instance<strong class="text-secondary">=</strong>post</strong>)</strong> </pre>
+
+                <pre style="margin-left: 80px;" class="cuely">if <strong class="cuely7">form</strong><strong 
+                  class="text-secondary">.is_valid<strong class="text-warning">()</strong>:</strong></pre>
+
+                  <pre style="margin-left: 120px;" class="cuely7">form</strong><strong 
+                    class="text-secondary">.save<strong class="text-warning">()</strong></pre>
+
+                    <pre style="margin-left: 120px;" class="cuely8">return <strong class="cuely2">redirect</strong><strong 
+                      class="text-warning">(<strong class="text-danger">'home'</strong>)</strong></pre>
+
+                      <pre style="margin-left: 50px;" class="cuely">else<strong class="text-secondary">:</strong></pre>
+
+                      <pre style="margin-left: 80px;" class="cuely7">form <strong class="text-secondary">=</strong> PostForm<strong 
+                        class="text-warning">(<strong class="cuely7">instance<strong class="text-secondary">=</strong>post</strong>)</strong> </pre>
+            
+              <pre style="margin-left: 50px;" class="cuely7">context <strong class="text-secondary">=</strong> &#123;</pre>
+            
+              <pre style="margin-left: 80px;"><strong class="text-danger">'form'</strong>: 'form',</pre>
+              <pre style="margin-left: 20px;">&#125;</pre>
+            
+              <pre style="margin-left: 20px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+                class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                class="text-danger">'post_form.html'</strong><strong class="text-secondary">,</strong> context</strong>)</strong></pre>
+              </div> <br>
+
+              <p>5. <strong>Delete View</strong>: Deletes an item and redirects.</p>
+
+<div class="col-sm-12 ml-0 text-secondary" 
+style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+
+<pre style="margin-left: 20px;">python</pre>
+<pre style="margin-left: 20px;">views.py</pre>
+
+  <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+    class="text-secondary">.</strong>shortcuts </strong>import <strong 
+    class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></pre>
+
+    <pre style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+      class="text-secondary">.</strong>forms  </strong>import <strong 
+      class="cuely1">PostForm</strong></pre>
+
+
+<pre style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">post_delete</strong><strong 
+class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> pk</strong>)</strong>:</pre>
+
+<pre style="margin-left: 50px;" class="cuely7">post <strong class="text-secondary">=</strong> get_object_or_404<strong 
+  class="text-warning">(<strong class="cuely7">Post<strong class="text-secondary">, </strong>pk<strong 
+  class="text-secondary">=</strong>pk</strong>)</strong> </pre>
+
+
+<pre style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+  class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></pre>
+
+    <pre style="margin-left: 80px;" class="cuely7">post</strong><strong 
+      class="text-secondary">.delete<strong class="text-warning">()</strong></pre>
+
+      <pre style="margin-left: 80px;" class="cuely8">return <strong class="cuely2">redirect</strong><strong 
+        class="text-warning">(<strong class="text-danger">'home'</strong>)</strong></pre>
+
+<pre style="margin-left: 50px;" class="cuely7">context <strong class="text-secondary">=</strong> &#123;</pre>
+
+<pre style="margin-left: 80px;"><strong class="text-danger">'form'</strong>: 'form',</pre>
+
+<pre style="margin-left: 50px;">&#125;</pre>
+
+<pre style="margin-left: 50px;" class="cuely8">return <strong class="cuely2">render</strong><strong 
+  class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+  class="text-danger">'post_form.html'</strong><strong class="text-secondary">,</strong> context</strong>)</strong></pre>
+</div> <br>
+
+<h5>Key Concepts</h5>
+  
+       <!--SECONT COLUMN-->
+
+              <p>
+                <ul>
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>Function-based views</strong>: are often simpler and more readable for straightforward logic.</li>
+                 
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>HTTP methods</strong>: like <strong>GET</strong>, <strong>POST</strong>, etc.,
+                     are typically checked within the view to decide how to handle the request (e.g., using <strong>if request.method == "POST"</strong>)..</li>
+                 
+                     <li style="list-style: disc; margin-left: 0.1px;"><strong>Template rendering</strong>: 
+                    is handled with <strong>render()</strong>, passing the request, the template name, and an optional dictionary for context data..</li>
+                  
+                </ul>
+              </p>
+              <h5>Benefits and Drawbacks</h5>
+
+              <p>
+                <ul>
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>Pros</strong>:
+                    Easier to understand, especially for smaller projects or simple views.</li>
+                 
+                  <li style="list-style: disc; margin-left: 0.1px;"><strong>Cons</strong>:
+                    Can get repetitive and difficult to manage with more complex views, in which case Django’s class-based views (CBVs) may be more appropriate.
+                    
+                </ul>
+              </p>
+
+              
+
+                <p>
+                  Function-based views provide a clean, flexible way to manage request handling and are a
+                   good choice for simple or custom functionality within a Django application.
+                  </p>
+      
+
+<div class="container">
+    <div class="row">
+      <div class="col">
+          <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog1e' %}">Prev</a></button>
+      </div>
+      <div class="col" style="text-align: end;">
+          <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog2' %}">Next</a></button>
+    </div>
+  </div> <br>
+
+
+  {% else %}
+    <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+  {% endif %}
+
+{% endblock %}

@@ -1,0 +1,158 @@
+
+
+{% extends 'base.html' %}
+<title>{% block title %} {{ post.title }}{% endblock %}</title>
+{% load static %}
+{% block content %}
+
+
+
+<style>
+     .cont {
+       background-color: whitesmoke;
+       display: block;
+       width: 100%;
+       border-style: solid;
+       border-color: rgb(216, 228, 230);
+     }
+   
+     .conts {
+       display: flex;
+       margin-left: 15px;
+     }
+   
+     .conts p {
+       color: rgb(136, 132, 132);
+       margin-right: 5px;
+       margin-left: 5px;
+     }
+   
+     .contss h3 {
+       text-align: center;
+       margin-bottom: 15px;
+       padding-bottom: 15px;
+       background-color: #81858a;
+       padding: 19px;
+       margin-left: 0%;
+     }
+   
+     .contsss {
+   
+       text-align: center;
+     }
+   
+     .images {
+       text-align: center;
+     }
+   
+     .images h3 {
+       background-color: #6270f0;
+       padding: 19px;
+       margin-left: 0%;
+     }
+
+     .services ul li {
+      text-align: left;
+      color: blue;
+     }
+
+     .serv ul li {
+      display: flex;
+     }
+
+
+  .col-sm-4 {
+    background-color: rgb(190, 187, 181);
+  }
+
+  .textarea {
+    height: 1px;
+  }
+   
+   </style>
+
+{% if user.is_authenticated %}
+<hr>
+{% endif %}
+
+     <!-- <div class="container"><h1>{{ post.title }}</h1></div> -->
+     <!-- Post by: {{ post.author.first_name }} -- {{ post.author.last_name }} {{ post.post_date }} -->
+    
+     <!-- <a href="{% url 'home' %}#services">Go to Section 2 on Target Page</a> -->
+
+     <div class="cont">
+
+          {{ post.body|safe }}
+
+     </div>
+
+     <a class="btn btn-secondary" href="{% url 'update' post.pk %}">Edit</a>
+    <a class="btn btn-danger" href="{% url 'delete' post.pk %}">Delete</a>
+
+      <a href="{% url 'home' %}">Go Home</a>
+<div class="container">
+  <div class="row">
+    {% for comment in comments %}
+      <div class="col-sm-7">
+       - {{ comment.date_added }}
+        {{ comment.text|safe}}
+      </div>
+   {% endfor %}<hr>
+  </div>
+</div>
+      
+
+{{forms}}
+
+{% if not post.comments.all %}
+
+
+  No Comments Yet....  <h4>ADD COMMENT</h4>
+  <div class="container">
+   <div class="row">
+       <div class="col-sm-4">
+           <div class="form-group ">
+               <form method="POST">
+                   {% csrf_token %} <!--Means Cross Site Request Forgery, use to-->
+                   {{ comment_form.as_p }} <!--stop unauthorised access to your forms-->
+                   {{ form.media }}
+                   <button class="btn btn-secondary">ADD COMMENT</button>
+               </form>
+            </div>
+        </div>
+    </div>
+  </div>Comment</a>
+{% else %}
+<h4>ADD COMMENT</h4>
+<div class="container">
+ <div class="row">
+     <div class="col-sm-4">
+         <div class="form-group ">
+             <form method="POST">
+                 {% csrf_token %} <!--Means Cross Site Request Forgery, use to-->
+                 {{ comment_form.as_p }} <!--stop unauthorised access to your forms-->
+                 {{ form.media }}
+                 <button class="btn btn-secondary">ADD COMMENT</button>
+             </form>
+          </div>
+      </div>
+  </div>
+</div>
+         
+           
+{% endif %}
+
+{{ post.author.profile.bio|safe }}
+
+
+
+
+
+          
+            
+      {% endblock %}
+
+      <script>
+        editor.insertHtml('<a href="{dynamic_url}">Click Here</a>');
+
+      </script>

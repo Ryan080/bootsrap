@@ -1,0 +1,9 @@
+{% extends 'sidebar.html' %}
+<title>{% block title %} {{ post.titles }}{% endblock %}</title>
+{% load static %}
+
+
+
+{% block content %}
+{{course.body|safe}}
+{% endblock %}

@@ -1,0 +1,343 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+ <!--col-sm-10 col-md-10 col-lg-10-->
+
+{% if user.is_authenticated %}
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'django-home' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog1a' %}">Next</a></button>
+    </div>
+  </div>
+
+<div class="row">
+  <div class="col-sm-10 col-md-10 col-lg-10">
+
+      <h3 id="guide" class="text-danger">DJANGO TUTORIAL COMPLETE GUIDE</h3>
+      <h5 class="ml-3">New to Django? Let's get started:........</h5> 
+      
+      <p>Here’s a step-by-step guide to installing Django and setting up a project:</p><br> <hr>
+
+      <h5>Step 1: Install Python</h5>
+
+      <p>Django requires Python (3.8 or higher recommended).</p>
+      
+
+      
+        <p>1. <strong>Download Python:</strong> Go to <a href="https://www.python.org/downloads/">python.org/downloads/</a> 
+          and install the latest version. <br><br>
+            
+        </p>
+
+        <ul>
+          <li style="list-style: disc;">Open your terminal <strong style="background-color: whitesmoke; padding: 5px;">ctrl</strong>
+            + <strong style="background-color: whitesmoke; padding: 5px;">shift</strong>
+            + <strong style="background-color: whitesmoke; padding: 5px;">`</strong>(backtick)</li>
+          <li style="list-style: disc;">Run:</li>
+        </ul>
+
+        <!-- cmd SECTION 1 -->
+
+        <div id="section1" class="col-sm-12 ml-3 text-secondary" style="--dynamic-height: 300px;">
+          
+           <button class="copy-btn" onclick="copyText('section1')">
+            <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+            style="width: 15px;" width="10px"> Copy
+          </button>
+
+          <pre><strong style="margin-left: 20px;">cmd</strong><br><br 
+         
+           class="ml-0"><strong style="margin-left: 14px;"> <strong 
+            class="text-warning">python </strong>--version</strong></pre>
+        </div>
+       
+       <ul><li style="list-style: disc;">Or, for some systems:</li></ul>
+
+       <!-- cmd SECTION 2 -->
+
+       <div id="section2" class="col-sm-12 ml-3 text-secondary" style="--dynamic-height: 300px;">
+          
+        <button class="copy-btn" onclick="copyText('section2')">
+         <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+         style="width: 15px;" width="10px"> Copy
+       </button>
+       
+        <pre><strong style="margin-left: 20px;">cmd</strong><br><br 
+        
+         
+          class="ml-0"><strong style="margin-left: 14px;"> <strong 
+            class="text-warning">python3 </strong>--version</strong></pre>
+        
+     </div><br>
+
+     <p>3. <strong>Add Python to PATH:</strong></p>
+
+     <ul>
+      <li style="list-style: disc;">Ensure Python is added to the system PATH during installation 
+        (check the box labeled "Add Python to PATH" on the installer)..</li>
+     
+    </ul>
+     <br><hr>
+
+
+     <h5>Step 2: Install VS Code</h5>
+
+     <p>
+      a. <strong>Download VS Code:</strong> Go to <a href="https://code.visualstudio.com"> code.visualstudio.com</a> and install VS Code for your platform. <br><br>
+      b. Launch VS Code after installation.
+    </p> <br><hr>
+
+    <h5>Step 3: Install the Python Extension</h5>
+
+    <p>
+      a. Open VS Code. <br>
+      b. Go to the Extensions view <br>
+      <ul><li style="list-style: disc;">Press <strong style="background-color: whitesmoke; padding: 5px;">Ctrl+Shift+X</strong> 
+        (or <strong style="background-color: whitesmoke; padding: 5px;">Cmd+Shift+X</strong> on macOS).</li></ul>
+        c. Search for "Python" in the Extensions Marketplace like <strong>pretier</strong> and <strong>life saver </strong>etc. <br>
+        d. Install the <strong>Python</strong> extension by Microsoft.
+    </p> <br><hr>
+    
+  <h5>Create a project directory</h5>
+
+  <p style="margin-left: 10px; font-weight: bold;">1. Open VSCode</p>
+
+  <ul><li style="list-style: disc;">Launch Visual Studio Code.</li></ul> <br><hr>
+
+  <p style="margin-left: 10px; font-weight: bold;">2. Open the File Explorer</p>
+
+  <ul>
+    <li style="list-style: disc;">Click on the Explorer icon in the activity bar on the left-hand side of the window.</li>
+    <li style="list-style: disc;">Alternatively, press <strong style="background-color: whitesmoke; padding: 5px;">Ctrl+Shift+E</strong> 
+      (or <strong style="background-color: whitesmoke; padding: 5px;">Cmd+Shift+E</strong> on macOS).</li>
+  </ul> <br><hr>
+
+  <p style="margin-left: 10px; font-weight: bold;">3. Create a New Folder</p>
+
+  <p style="margin-left: 20px; font-weight: bold;">1. Choose a Location</p>
+
+  <ul>
+    <li style="list-style: disc; margin-left: 20px;">Decide where you want to create your project folder; <strong>desktop</strong>
+or <strong>local disk (C:)</strong> etc.
+    </li>
+    <li style="list-style: disc; margin-left: 20px;">Click File > Open Folder and navigate to the desired parent directory.</li>
+    <li style="list-style: disc; margin-left: 20px;">Alternatively, use <strong style="background-color: whitesmoke; padding: 5px;">file</strong> >
+      <strong style="background-color: whitesmoke; padding: 5px;">new folder</strong> or <strong>rightclick</strong> go to
+      <strong style="background-color: whitesmoke; padding: 5px;">new</strong>, then 
+      <strong style="background-color: whitesmoke; padding: 5px;">folder</strong> if you're starting fresh.</li>
+  </ul>
+
+  <p style="margin-left: 20px; font-weight: bold;">2. Name Your Folder</p>
+
+  <ul>
+    <li style="list-style: disc; margin-left: 20px;">For example <strong>python_project</strong>.</li>
+    <li style="list-style: disc; margin-left: 20px;">create another <strong>child folder</strong> inside <strong>python_project folder</strong>.
+      (Optional if you have multiple projects inside the <strong>python_project</strong> folder)
+    </li>
+  </ul> <br><hr>
+
+  <p style="margin-left: 10px; font-weight: bold;">4. Open the Folder in VSCode</p>
+
+  <p style="margin-left: 20px;">1. Head back to Vscode, press <strong style="background-color: whitesmoke; padding: 5px;">Ctrl+Shift+E</strong> 
+    (or <strong style="background-color: whitesmoke; padding: 5px;">Cmd+Shift+E</strong> on macOS).
+  </p>
+
+  <p style="margin-left: 20px;">2. Click <strong>Open Folder </strong>and select your new folder.</p>
+
+  <p style="margin-left: 20px;">2. VSCode will now open this folder as your workspace.</p>
+    
+  </div>
+</div>
+<div class="container">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'django-home' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog1a' %}">Next</a></button>
+    </div>
+  </div>
+</div>
+<br>
+{% else %}
+<p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+{% endif %}
+
+
+<style>
+
+  .col-sm-12 {
+    background-color: whitesmoke;
+    position: relative;
+    border-radius: 7px;
+    border-style: solid;
+    border-color: hwb(0 85 10%);
+  }
+
+
+  /* Copy button */
+  .copy-btn {
+            position: sticky;
+            top: 60px;
+            right: 5px;
+            background-color: none;
+            color: black;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            float: right;
+            z-index: 10;
+            opacity: 1;
+            transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+            
+        }
+
+/* Tooltip style for "Copy" text */
+.copy-btn::after {
+    content: "Copy";
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: black;
+    color: white;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+/* Show "Copy" text when hovering */
+.copy-btn:hover::after {
+    opacity: 1;
+}
+
+/* Change the button to "Copied!" after clicking */
+.copied {
+    background-color: none;
+    opacity: 1 !important;
+}
+
+/* Hide tooltip after clicking */
+.copied::after {
+    content: "";
+    opacity: 0 !important;
+}
+</style>
+
+<script>
+  function copyText(sectionId) {
+let section = document.getElementById(sectionId);
+let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+
+let tempTextArea = document.createElement("textarea");
+tempTextArea.value = textToCopy;
+document.body.appendChild(tempTextArea);
+
+tempTextArea.select();
+document.execCommand("copy");
+document.body.removeChild(tempTextArea);
+
+// Select the copy button
+let button = section.querySelector(".copy-btn");
+
+// Save the original button content (including the image)
+let originalContent = button.innerHTML;
+
+// Change button text to "✔ Copied"
+button.innerHTML = "✔ Copied";
+button.classList.add("copied");
+
+// Reset to original content after 2 seconds
+setTimeout(() => {
+  button.innerHTML = originalContent; // Restore original button with image
+  button.classList.remove("copied");
+  button.classList.remove("no-hover");
+}, 2000);
+}
+
+</script>
+
+
+{% endblock %}
+
+
+

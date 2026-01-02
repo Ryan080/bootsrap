@@ -1,0 +1,578 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #ddff99;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+
+{% if user.is_authenticated %}
+
+<div class="container"> <br><br><br>
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'blog4' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog6' %}">Next</a></button>
+  </div>
+</div><br>
+
+<div class="row">
+  <div class="col-sm-10 col-md-10 col-lg-10">
+
+        <h3 class="ml-0 mt-0">USER AUTHENTICATION (FBV)</h3>
+
+        <p class="ml-0"> In Django, a Function-Based View (FBV) for user authentication typically involves handling login,
+           logout, and registration functionality. Below is an example of how you can implement user
+           authentication using FBVs:
+            </p>
+            <p>First create an app called <strong>members</strong> using the same method we used ealier in creating the 
+            <strong>website</strong> app. Follow the <a href="{% url 'blog1a' %}#app">example</a>
+            
+          </p>
+
+            <hr class="bg-secondary mt-5 mb-5">
+
+            
+            <!-- User authentication Views -->
+
+             <!-- LOGIN VIEW -->
+              
+             <h5 style="margin-left: 0px;">1. Login Function</h5>
+
+             <p><strong>Views.py</strong> file in <strong>members</strong> app</p> <br>
+ 
+             <!-- section74 -->
+
+<div id="section74" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section74')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                     class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                     class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></strong><br 
+               
+                     class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                       class="text-secondary">.</strong>contrib<strong class="text-secondary">.</strong>auth </strong>import <strong 
+                       class="cuely1">authenticate<strong class="text-secondary">,</strong> login</strong></strong><br 
+               
+                       class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                         class="text-secondary">.</strong>contrib </strong>import <strong 
+                         class="cuely1">messages<strong class="text-secondary"></strong></strong></strong><br><br 
+               
+               
+                           class="ml-0"><strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">login</strong><strong 
+                               class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</strong><br 
+               
+                           class="ml-0"><strong style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+                             class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></strong><br 
+               
+                         class="ml-0"><strong style="margin-left: 70px;" class="cuely7">username <strong class="text-secondary">=</strong> request<strong 
+                           class="cuely2">.POST.get</strong><strong 
+                               class="text-warning">(<strong class="text-danger">'username'</strong>)</strong> </strong><br 
+               
+                               class="ml-0"><strong style="margin-left: 70px;" class="cuely7">password <strong class="text-secondary">=</strong> request<strong 
+                                     class="cuely2">.POST.get</strong><strong 
+                                     class="text-warning">(<strong class="text-danger">'password'</strong>)</strong> </strong><br 
+               
+                                     class="ml-0"><strong style="margin-left: 70px;" class="cuely7">user <strong class="text-secondary">=</strong> <strong 
+                                   class="cuely2">.authenticate</strong><strong class="text-warning">(<strong 
+                                     class="cuely7">request<strong class="text-secondary">,</strong> username<strong 
+                                     class="text-secondary">=</strong>username<strong class="text-secondary">,</strong> password<strong 
+                                     class="text-secondary">=</strong>password</strong>)</strong> </strong><br 
+               
+                                     class="ml-0"><strong style="margin-left: 80px;" class="cuely">if <strong class="cuely7">user is not None</strong><strong 
+                                   class="text-secondary">:</strong></strong><br 
+               
+                                   class="ml-0"><strong style="margin-left: 110px;" class="cuely2">login<strong 
+                                     class="text-warning">(<strong class="cuely7">request<strong 
+                                       class="text-secondary">, </strong>user</strong>)</strong></strong><br 
+               
+                                       class="ml-0"><strong style="margin-left: 110px;" class="cuely">return <strong 
+                                         class="cuely2">redirect</strong><strong 
+                                         class="text-warning">(<strong class="text-danger">'home'</strong>)</strong> <strong 
+                                         class="text-secondary"> # Replace 'home' with your app's home URL name</strong></strong><br 
+               
+                                         class="ml-0"><strong style="margin-left: 80px;" class="cuely">else<strong 
+                                           class="text-secondary">:</strong></strong><br 
+               
+                                 class="ml-0"><strong style="margin-left: 120px;" class="cuely7">messages<strong 
+                                   class="text-secondary">.</strong><strong 
+                                 class="cuely2">info</strong><strong class="text-warning">(<strong 
+                                   class="cuely7">request</strong><strong class="text-secondary">,</strong> <strong 
+                                   class="text-danger">'Username or password is incorrect '</strong>)</strong></strong><br 
+               
+                                   class="ml-0"><strong style="margin-left: 80px;" class="cuely7">context <strong 
+                                     class="text-secondary">=</strong> <strong class="text-warning">&#123;&#125;</strong></strong><br 
+               
+                             class="ml-0"><strong style="margin-left: 20px;" class="cuely">return <strong class="cuely2">render</strong><strong 
+                                 class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                                 class="text-danger">'login.html'</strong><strong 
+                                 class="text-secondary">,</strong> context</strong>)</strong></strong></pre>
+ 
+                     </div> <br>
+ 
+                        <!-- LOGOUT VIEW -->
+               
+                                 <h5 style="margin-left: 0px;">2. Logout Function</h5>
+ 
+ 
+                                  <!-- section75 -->
+
+<div id="section75" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section75')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                   class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                   class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></strong><br 
+                                 
+                   class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                   class="text-secondary">.</strong>contrib<strong 
+                  class="text-secondary">.</strong>auth </strong>import<strong 
+                  class="cuely1"> logout</strong></strong><br><br 
+ 
+                 class="ml-0"><strong style="margin-left: 20px;" class="cuely8">def <strong 
+                 class="cuely2">logout</strong><strong 
+                class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</strong><br 
+               
+               class="ml-0"> <strong style="margin-left: 50px;" class="cuely">return <strong 
+               class="cuely2">redirect</strong><strong 
+               class="text-warning">(<strong class="text-danger">'login'</strong>)</strong> <strong 
+              class="text-secondary"> # Replace 'login' with your login page URL name</strong></strong></pre>
+              </div><br>
+               
+              <h5 style="margin-left: 0px;">3. Registration view</h5>
+               
+               <!-- section76 -->
+
+<div id="section76" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section76')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                     class="text-secondary">.</strong>shortcuts </strong>import <strong 
+                     class="cuely1">render<strong class="text-secondary">,</strong> redirect</strong></strong><br 
+               
+                       class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                         class="text-secondary">.</strong>contrib </strong>import <strong 
+                         class="cuely1">messages<strong class="text-secondary"></strong></strong></strong><br 
+               
+                         class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+                       class="text-secondary">.</strong>contrib<strong class="text-secondary">.</strong>auth<strong 
+                       class="text-secondary">.</strong>models</strong> import <strong 
+                       class="cuely1">User</strong></strong><br><br 
+               
+                           class="ml-0"> <strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">register</strong><strong 
+                               class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</strong><br 
+               
+                          class="ml-0"><strong style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+                                 class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></strong><br 
+               
+                class="ml-0"><strong style="margin-left: 80px;" class="cuely7">username <strong class="text-secondary">=</strong> request<strong 
+                    class="cuely2">.POST.get</strong><strong class="text-warning">(<strong 
+                    class="text-danger">'username'</strong>)</strong> </strong><br 
+               
+                                  class="ml-0"><strong style="margin-left: 80px;" class="cuely7">password <strong class="text-secondary">=</strong> request<strong 
+                                     class="cuely2">.POST.get</strong><strong class="text-warning">(<strong 
+                                       class="text-danger">'password'</strong>)</strong> </strong><br 
+               
+              class="ml-0"> <strong style="margin-left: 80px;" class="cuely7">confirm_password <strong 
+               class="text-secondary">=</strong> request<strong 
+                        class="cuely2">.POST.get</strong><strong class="text-warning">(<strong 
+                        class="text-danger">'confirm_password'</strong>)</strong> </strong><br 
+               
+                        class="ml-0"><strong style="margin-left: 80px;" class="cuely">if <strong class="cuely7">password </strong><strong 
+          class="text-secondary"> == <strong class="cuely7">confirm_password</strong>:</strong></strong><br 
+               
+          class="ml-0"><strong style="margin-left: 110px;" class="cuely">if <strong class="cuely7">User<strong 
+                                     class="text-secondary">.</strong>objects</strong><strong class="text-secondary">.</strong><strong 
+                                     class="cuely2">filter</strong><strong class="text-warning">(<strong 
+                                       class="cuely7">username<strong class="text-secondary">=</strong>username</strong>)</strong><strong 
+                                       class="text-secondary">.</strong>exists<strong class="text-secondary">()</strong><strong 
+                                       class="text-secondary">:</strong></strong><br 
+               
+                                       class="ml-0"> <strong style="margin-left: 140;" class="cuely7">messages<strong 
+                                         class="text-secondary">.</strong><strong class="cuely2">error</strong><strong 
+                                         class="text-warning">(<strong class="cuely7">request<strong 
+                                           class="text-secondary">,</strong></strong> <strong 
+                                           class="text-danger">"Username already taken."</strong>)</strong></strong><br 
+               
+                                      class="ml-0"> <strong style="margin-left: 110px;" class="cuely">else</strong><strong 
+                                     class="text-secondary">:</strong> <br 
+               
+                                     class="ml-0"><strong style="margin-left: 140px;" class="cuely7">User<strong 
+                                       class="text-secondary">.</strong>objects<strong class="text-secondary">.</strong><strong 
+                                       class="cuely2">create_user</strong><strong class="text-warning">(<strong 
+                                         class="cuely7">username<strong class="text-secondary">=</strong>username<strong 
+                                         class="text-secondary">,</strong> password<strong 
+                                         class="text-secondary">=</strong>password</strong>)</strong></strong><br 
+               
+                                         class="ml-0"> <strong style="margin-left: 140;" class="cuely7">messages<strong 
+                                           class="text-secondary">.</strong><strong class="cuely2">success</strong><strong 
+                                           class="text-warning">(<strong class="cuely7">request<strong 
+                                             class="text-secondary">,</strong></strong> <strong 
+                                             class="text-danger">"Registration successful. Please log in."</strong>)</strong></strong><br 
+               
+                                             class="ml-0"><!-- <strong style="margin-left: 140px;" class="cuely7">messages<strong class="text-secondary">.</strong><strong class="cuely2">success</strong><strong 
+                                       class="text-warning">(<strong class="cuely7">request</strong><strong 
+                                       class="text-secondary">,</strong> <strong class="text-danger">'Account Was Created for '</strong> <strong 
+                                       class="text-secondary">+</strong> <strong class="cuely7">User</strong>)</strong></strong> --><br 
+               
+               class="ml-0"><strong style="margin-left: 140px;" class="cuely">return <strong class="cuely2">redirect</strong><strong 
+                                         class="text-warning">(<strong class="text-danger">'login'</strong>)</strong></strong><br 
+               
+                                         class="ml-0"><strong style="margin-left: 80px;" class="cuely">else</strong><strong 
+                                           class="text-secondary">:</strong> <br 
+               
+                                           class="ml-0"><strong style="margin-left: 110px;" class="cuely7">messages<strong 
+                                             class="text-secondary">.</strong><strong class="cuely2">error</strong><strong 
+                                             class="text-warning">(<strong class="cuely7">request<strong 
+                                               class="text-secondary">,</strong></strong> <strong 
+                                               class="text-danger">"Passwords do not match."</strong>)</strong></strong><br 
+               
+                                               class="ml-0"> <strong style="margin-left: 50px;" class="cuely">return <strong 
+                                                 class="cuely2">render</strong><strong 
+                                 class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                                 class="text-danger">'register.html'</strong></strong>)</strong></strong></pre>
+ 
+                             
+               
+                                 <!-- save for later use -->
+ 
+                                  <!--  
+ 
+                                  <hr class="bg-secondary">
+                             <h5 style="margin-left: 20px;">3. Registration view</h5>
+                             <hr class="bg-secondary">
+             
+                             <strong style="margin-left: 20px;" class="cuely8">def <strong class="cuely2">registerPage</strong><strong 
+                               class="text-warning">(<strong class="cuely7">request</strong>)</strong>:</strong>
+ 
+                               <strong style="margin-left: 50px;" class="cuely7">form <strong class="text-secondary">=</strong> <strong 
+                                 class="cuely2">CreateUserForm</strong><strong 
+                                 class="text-warning">()</strong> </strong>
+                 
+                 
+                               <strong style="margin-left: 50px;" class="cuely">if <strong class="cuely7">request</strong><strong 
+                                 class="text-secondary">.method == <strong class="text-danger">"POST"</strong>:</strong></strong>
+                             
+                               <strong style="margin-left: 80px;" class="cuely7">form <strong class="text-secondary">=</strong> <strong 
+                               class="cuely2">CreateUserForm</strong><strong 
+                                 class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">.<strong 
+                                   class="cuely2">POST</strong></strong></strong>)</strong> </strong>
+                 
+                                 <strong style="margin-left: 80px;" class="cuely">if <strong class="cuely7">form</strong><strong 
+                                   class="text-secondary">.is_valid<strong class="text-warning">()</strong>:</strong></strong>
+                 
+                                   <strong style="margin-left: 120px;" class="cuely7">form</strong><strong 
+                                     class="text-secondary">.save<strong class="text-warning">()</strong></strong> 
+ 
+                                     <strong style="margin-left: 120px;" class="cuely7">User <strong class="text-secondary">=</strong> form<strong 
+                                       class="cuely2">.cleaned_data.get</strong><strong 
+                                       class="text-warning">(<strong class="text-danger">'username'</strong>)</strong> </strong>
+                 
+                                     <strong style="margin-left: 120px;" class="cuely7">messages<strong class="text-secondary">.</strong><strong class="cuely2">success</strong><strong 
+                                       class="text-warning">(<strong class="cuely7">request</strong><strong 
+                                       class="text-secondary">,</strong> <strong class="text-danger">'Account Was Created for '</strong> <strong 
+                                       class="text-secondary">+</strong> <strong class="cuely7">User</strong>)</strong></strong>
+ 
+                                       <strong style="margin-left: 120px;" class="cuely">return <strong class="cuely2">redirect</strong><strong 
+                                         class="text-warning">(<strong class="text-danger">'login'</strong>)</strong></strong>
+                         
+                             
+                               <strong style="margin-left: 50px;" class="cuely7">context <strong class="text-secondary">=</strong> &#123;</strong>
+                             
+                               <strong style="margin-left: 80px;"><strong class="text-danger">'form'</strong>: 'form',</strong>
+ 
+                               <strong style="margin-left: 20px;">&#125;</strong>
+                             
+                               <strong style="margin-left: 20px;" class="cuely">return <strong class="cuely2">render</strong><strong 
+                                 class="text-warning">(<strong class="cuely7">request<strong class="text-secondary">,</strong> <strong 
+                                 class="text-danger">'register.html'</strong><strong 
+                                 class="text-secondary">,</strong> context</strong>)</strong></strong>
+                              
+                               -->
+                             </div> <br>
+                              
+
+            <h5>4. Urls</h5>
+            <p class="ml-0">Create a <strong>urls.py file</strong> in the <strong>members</strong> directory.</p>
+            
+
+             <!-- section78 -->
+
+<div id="section78" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section78')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                class="text-secondary">.</strong>urls </strong>import <strong 
+                class="cuely1">path<strong class="text-secondary">,</strong></strong></strong> <br 
+                class=""><strong style="margin-left: 20px; display: inline-block;" class="cuely">from <strong 
+                class="text-secondary">.</strong> import <strong 
+                class="cuely1">views <br> <br 
+
+                class="cuely7"><strong style="margin-left: 2px;">urlpatterns <strong class="text-secondary">=</strong> <strong 
+                class="text-warning">[</strong></strong> <br 
+
+                class=""><strong style="margin-left: 35px; display: inline-block; overflow: auto;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                    class="text-danger">'register/'</strong><strong class="text-secondary">,</strong> <strong 
+                    class="cuely1">views</strong><strong class="text-secondary">.registerPage,</strong> <strong 
+                    class="cuely1">name</strong>=<strong class="text-danger">'register'</strong><strong 
+                    class="cuely">)</strong><strong class="text-secondary">,</strong></strong></strong> <br 
+
+                    class=""><strong style="margin-left: 35px; display: inline-block; overflow: auto;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                      class="text-danger">'login/'</strong><strong class="text-secondary">,</strong> <strong 
+                      class="cuely1">views</strong><strong class="text-secondary">.loginPage,</strong> <strong 
+                      class="cuely1">name</strong>=<strong class="text-danger">'login'</strong><strong 
+                      class="cuely">)</strong><strong class="text-secondary">,</strong></strong></strong> <br 
+
+                      class=""><strong style="margin-left: 35px; display: inline-block;" class="cuely2">path<strong><strong class="cuely">(</strong><strong 
+                        class="text-danger">'logout/'</strong><strong class="text-secondary">,</strong> <strong 
+                        class="cuely1">views</strong><strong class="text-secondary">.logoutUser,</strong> <strong 
+                        class="cuely1">name</strong>=<strong class="text-danger">'logout'</strong><strong 
+                        class="cuely">)</strong><strong class="text-secondary">,</strong></strong></strong> <br 
+
+                        class=""><strong style="margin-left: 5px; display: inline-block;" class="text-warning">]</strong> </pre>
+                        
+                        <br>
+            </div>
+
+  </div>
+  
+  <style>
+    .col-sm-12 {
+      position: relative;
+      background-color: whitesmoke;
+      
+      border-radius: 7px;
+      border-style: solid;
+      border-color: hwb(0 85 10%);
+      padding: 15px;
+    }
+  
+    
+    
+    /* Copy button */
+    .copy-btn {
+      position: sticky; /* Sticks to top-right of parent */
+      top: 60px;
+      right: 10px;
+      background-color: white;
+      color: black;
+      border: 1px solid #ccc;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      z-index: 10;
+     
+      transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+      float: right;
+    }
+    
+    
+    
+    /* Tooltip */
+    .copy-btn::after {
+      content: "Copy";
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: black;
+      color: white;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    
+    .copy-btn:hover::after {
+      opacity: 1;
+    }
+    
+    /* Change button text to "Copied!" */
+    .copied {
+      background-color: white;
+      opacity: 1 !important;
+    }
+    
+    /* Hide tooltip after clicking */
+    .copied::after {
+      content: "";
+      opacity: 0 !important;
+    }
+    </style>
+  
+  <script>
+    function copyText(sectionId) {
+  let section = document.getElementById(sectionId);
+  let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+  
+  let tempTextArea = document.createElement("textarea");
+  tempTextArea.value = textToCopy;
+  document.body.appendChild(tempTextArea);
+  
+  tempTextArea.select();
+  document.execCommand("copy");
+  document.body.removeChild(tempTextArea);
+  
+  // Select the copy button
+  let button = section.querySelector(".copy-btn");
+  
+  // Save the original button content (including the image)
+  let originalContent = button.innerHTML;
+  
+  // Change button text to "✔ Copied"
+  button.innerHTML = "✔ Copied";
+  button.classList.add("copied");
+  
+  // Reset to original content after 2 seconds
+  setTimeout(() => {
+    button.innerHTML = originalContent; // Restore original button with image
+    button.classList.remove("copied");
+    button.classList.remove("no-hover");
+  }, 2000);
+  }
+  
+  </script>
+
+<div class="container">
+  <div class="row">
+    <div class="col">
+          <button type="button" class="btn btn-success">
+               <a class="text-white" href="{% url 'blog4' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success"><a class="text-white text-align-right" href="{% url 'blog6' %}">Next</a></button>
+    </div>
+  </div>
+</div><br>
+
+
+         {% else %}
+           <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+          {% endif %}
+    {% endblock %}

@@ -1,0 +1,162 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .col-sm-10 {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+ .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+ }
+   @media screen and (min-width: 400px) {
+   .btn-success {
+   margin-left: 10px;
+   margin-right: 10px;
+   }
+   .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+ }
+ 
+ @media screen and (min-width: 576px) {
+   .btn-success {
+   margin-left: 40px;
+   margin-right: 40px;
+   }
+   .col-sm-10 {
+     margin-left: 50px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 911px) {
+   .btn-success {
+   margin-left: 60px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 70px;
+     margin-right: 50px;
+   }
+ } 
+
+ @media screen and (min-width: 991px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 50px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 10px;
+   }
+ } 
+
+ @media screen and (min-width: 999px) {
+   .btn-success {
+   margin-left: 120px;
+   margin-right: 90px;
+   }
+   .col-sm-10 {
+     margin-left: 120px;
+     margin-right: 90px;
+   }
+ } 
+ </style>
+
+<div class="container"><br><br>
+    <div class="row">
+        <div class="col-sm-10 col-md-10 col-lg-10">
+            <h4>Django web development content outline</h4>
+            Here's a sample content outline for a "Learn Django" webpage, designed to attract both beginners and intermediate learners interested in mastering the Django framework:
+
+Learn Django: Build Powerful Web Applications with Ease
+Why Django?
+Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. It’s the framework behind some of the web’s most powerful applications like Instagram, Pinterest, and Disqus. Whether you’re a beginner or a seasoned developer, Django can help you quickly turn your ideas into reality with less code and fewer bugs.
+
+What You’ll Learn
+Our Learn Django course takes you from zero to hero in building web applications with Django. Whether you're new to web development or have some experience, we’ll guide you through each aspect of Django in a structured and easy-to-follow manner. Here's what we'll cover:
+
+1. Introduction to Django <br>
+What is Django and why use it?<br>
+Setting up your environment<br>
+Understanding the Django architecture (MVC/MVT)<br>
+Creating your first Django project<br>
+2. Django Models & Databases<br>
+Understanding Django models<br>
+Database migrations with Django’s ORM<br>
+Working with SQL databases (SQLite, PostgreSQL, MySQL)<br>
+Querying and filtering data with Django QuerySets<br>
+3. Views and Templates<br>
+Understanding Views in Django (function-based vs. class-based views)<br>
+Using Django Templates for dynamic content<br>
+Template inheritance for reusable layouts<br>
+Form handling and user input<br>
+4. URLs & Routing<br>
+Setting up URL patterns<br>
+Routing requests to views<br>
+Handling dynamic URLs and parameters<br>
+5. Django Forms & User Authentication<br>
+Creating forms in Django<br>
+Validating user input<br>
+Implementing user authentication (login, signup, logout)<br>
+Managing user sessions<br>
+6. Working with Static Files & Media<br>
+Serving static files (CSS, JavaScript, images)<br>
+Uploading and managing user-uploaded media<br>
+Configuring Django for development vs. production environments<br>
+7. Django Admin Interface<br>
+Using Django’s built-in admin dashboard<br>
+Customizing the Django admin interface<br>
+Managing content through Django admin<br>
+8. Advanced Django Features<br>
+Integrating REST APIs with Django Rest Framework (DRF)<br>
+Django and AJAX for interactive web applications<br>
+Deploying your Django application (Heroku, AWS, DigitalOcean)<br>
+Caching, performance optimization, and security best practices<br>
+Who Should Take This Course?<br>
+This course is perfect for:<br>
+
+Beginners: If you're new to web development and want to start with Django, we’ll take you step-by-step through every concept.
+Python Developers: If you already know Python but want to get into web development, Django is the best place to start.<br>
+Web Developers: If you have experience with other web frameworks (like Flask, Laravel, or Ruby on Rails), learning Django will expand your toolkit.
+Entrepreneurs & Startups: If you have a project idea, Django’s rapid development features make it ideal for quickly bringing your vision to life.
+Why Choose This Course? <br>
+Hands-on Learning: With practical, real-world projects, you’ll gain experience building web applications from scratch.
+Up-to-date Content: Our course is regularly updated to ensure compatibility with the latest Django versions and industry practices.
+Expert Guidance: Learn from experienced Django developers who will provide detailed explanations and troubleshooting support.
+Community Support: Join a community of learners, ask questions, and get feedback from peers and instructors.
+Projects You Will Build<br>
+Throughout the course, you’ll build various projects to solidify your Django skills, including:<br>
+
+Blog Application: Learn the basics of Django with this simple blogging platform.<br>
+To-Do List App: A full CRUD (Create, Read, Update, Delete) application to manage tasks.<br>
+E-Commerce Store: A more complex project where you'll implement a shopping cart, product listings,
+ and checkout functionality.<br>
+Social Network Clone: Build a miniature version of Instagram, with user profiles, photo uploads, and follower systems.
+Get Started Today<br>
+Ready to dive into Django and build powerful web applications? Enroll now and take your web development skills to the next level.
+
+Join Now and Start Learning Django Today!<br>
+
+This structure provides an overview of what Django is, why it's useful, what the course entails, and the projects learners will work on, catering to different levels of experience and needs.
+
+<li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            More
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

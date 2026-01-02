@@ -1,0 +1,13 @@
+{% extends 'sidebar.html' %}
+<title>{% block title %} {{ course.title }}{% endblock %}</title>
+{% load static %}
+
+{% block content %}
+{% for course in object_list %}
+{{course.title}}
+<p>{{ course.profile }} <a href="{% url 'django-detail' course.pk %}">{{ post.title_tag }}</a></p>
+{{course.body|safe|slice:"0"}}
+
+<a href="{% url 'django-detail' course.pk %}">Django</a>
+{% endfor %}
+{% endblock content %}

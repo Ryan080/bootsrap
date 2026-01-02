@@ -1,0 +1,242 @@
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Sidebar styling */
+
+  #sidebar {
+      position: fixed;
+      top: 0;
+      left: 10;
+      width: 250px;
+      height: 100vh;
+      background-color: #f8f9fa;
+      padding-top: 20px;
+      overflow-y: auto;
+    }
+
+  
+  /* #sidebar {
+    min-height: 100vh;
+  
+  } */
+  .sidebar .nav-link {
+    color: #333;
+  }
+  .sidebar .nav-link.active {
+    font-weight: bold;
+    color: #007bff;
+  }
+  .sidebar .nav-link:hover {
+    background-color: #928f89;
+
+  }
+
+  .d-flex li {
+    margin: 5px;
+    list-style: none;
+  }
+  @media screen and (max-width:760px) {
+    .flex-nowrap {
+    font-size: small;
+    margin-right: 0px;
+    margin: 0.1px;
+  }
+.nav-link {
+    padding: 1px;
+}
+}
+</style>
+
+<!-- Sidebar Toggle Button for Small Screens -->
+
+
+<div class="container-fluid">
+    <div class="row d-flex bg-dark text-white ml-0 col-sm-12 flex-nowrap position-fixed">
+        <div class="col">
+            <button class="btn btn-dark d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle Sidebar">
+                ☰
+            </button>
+    <ul class="navbar-nav ml-auto">
+        </div>
+        <div class="col"><li><a class="nav-link" href="#">RYAN~KING </a></li></div>
+        
+        <div class="col">
+            <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+           <div class="dropdown-menu">
+            {% for post in posts %}
+              <a class="dropdown-item" href="{% url 'article' post.pk %}">{{ post.title_one }}</a>
+            {% endfor %}
+          </div>
+        </li>
+        </div>
+        <div class="col">
+        <li class="nav-item dropdown">
+            {% if user.is_authenticated %}
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Django
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li>
+                <a class="dropdown-item" href="{% url 'django-home' %}">GET STARTED</a>
+                     <a class="dropdown-item" href="{% url 'django' %}"> DJANGO</a>
+                     <a class="dropdown-item" href="{% url 'blog1a' %}"> BLOG 1A</a>
+                     <a class="dropdown-item" href="{% url 'blog1b' %}">BLOG 1B</a>
+                         <a class="dropdown-item" href="{% url 'blog1c' %}"> BLOG 1C</a>
+                         <a class="dropdown-item" href="{% url 'blog1d' %}">BLOG 1D</a>
+                         <a class="dropdown-item" href="{% url 'blog1e' %}">BLOG 1E</a>
+                         <a class="dropdown-item" href="{% url 'blog1f' %}">BLOG 1F</a>
+                         <a class="dropdown-item" href="{% url 'blog2' %}">BLOG 2</a>
+                         <a class="dropdown-item" href="{% url 'blog2b' %}">BLOG 2B</a>
+                         <a class="dropdown-item" href="{% url 'blog3' %}">BLOG 3</a>
+                         <a class="dropdown-item" href="{% url 'blog4' %}">BLOG 4</a>
+                         <a class="dropdown-item" href="{% url 'blog5' %}">BLOG 5</a>
+                         <a class="dropdown-item" href="{% url 'blog6' %}">BLOG 6</a>
+                         <a class="dropdown-item" href="{% url 'blog6b' %}">BLOG 6B</a>
+                         <a class="dropdown-item" href="{% url 'blog6c' %}">BLOG 6C</a>
+                         <a class="dropdown-item" href="{% url 'blog7' %}">BLOG 7</a>
+                         <a class="dropdown-item" href="{% url 'blog7b' %}">BLOG 7B</a>
+                         <a class="dropdown-item" href="{% url 'blog8' %}">BLOG 8</a>
+                            <a class="dropdown-item" href="{% url 'add_post' %}">ADD POST</a>
+                            <a class="dropdown-item" href="{% url 'add_category' %}">ADD CATEGORY</a>
+                            <a class="dropdown-item" href="{% url 'logout' %}">LOGOUT</a>
+                         {% else %}
+                              <a class="dropdown-item text-white width" href="{% url 'register' %}">REGISTER</a>
+                            <a class="dropdown-item text-white" href="{% url 'login' %}">LOGIN</a>
+                         {% endif %}       
+              
+              </li>
+            </ul>
+          </li>
+        </div>
+    </ul>
+</div>
+
+
+<div class="row">
+  <!-- Sidebar -->
+  <nav id="sidebar" class="col-md-3 center col-lg-2 d-md-block mt-5 sidebar collapse position">
+    <div class="position-sticky">
+      <!-- Search bar -->
+      <form class="d-flex mb-3 px-3">
+        <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+      </form>
+      <!-- Navigation links -->
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'blog1e' %}#cbv">Django Views (FBV)</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1e' %}#url">Urls</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1e' %}#views">Views</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1e' %}#template">Template</a>
+          </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1e' %}#query">Query</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog1e' %}#error">Query Errors</a>
+          </li>
+         
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'blog1f' %}#crud"> CRUD in FBVs</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1f' %}#crud_url">Url</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog1f' %}#crud_view">views</a>
+        </li>
+
+        <!-- django first project -->
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'blog2' %}#django_cbv">Django Views (CBV)</a>
+        </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'blog2' %}#cbv_listview">ListView (CBV)</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'blog2' %}#cbv_detailview">DetailView (CBV)</a>
+              </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'blog2' %}#cbv_createview">CreateView (CBV)</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'blog2' %}#cbv_updateview">UpdateView (CBV)</a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'blog2' %}#cbv_deleteview">DeleteView (CBV)</a>
+                  </li> 
+
+                  <li class="nav-item">
+                    <a class="nav-link active" href="{% url 'blog2b' %}#overide_queryset">Overide Queryset <br> & context</a>
+                  </li>
+          
+                    <li class="nav-item">
+                      <a class="nav-link" href="{% url 'blog2b' %}#get_context_data">get_context_data</a>
+                      </li>
+
+
+                      <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'blog3' %}#crud_model"> CRUD in CBVs</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="{% url 'blog3' %}#crud_create">Create</a>
+                      </li>
+              
+                      <li class="nav-item">
+                        <a class="nav-link" href="{% url 'blog3' %}#model_form">Forms</a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a class="nav-link" href="{% url 'blog4' %}#crud_template">Templates</a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a class="nav-link" href="{% url 'blog4' %}#crud_views">List/DetailViews</a>
+                      </li>
+                  
+                  <br> <br><br>
+        <!-- <li class="nav-item">
+          <a class="nav-link" href="#">Components</a>
+          <ul class="nav flex-column ms-3">
+            <li class="nav-item"><a class="nav-link" href="#">Alerts</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Badge</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Breadcrumb</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Buttons</a></li>
+            <!-- Add more sub-items as needed 
+          </ul>
+        </li>-->
+      
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+       
+        {% block content %}
+        {% endblock %}
+  </main>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- WORK HERE -->
+

@@ -1,0 +1,623 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+{% block content %}
+
+
+<style>
+.cuely{
+         color: rgb(147, 87, 204);
+      } 
+            
+       .cuely1 {
+           color: #00CC66;
+       }
+       .cuely2 {
+           color: rgb(185, 185, 114);
+       }
+       .cuely3 {
+           color: rgb(146, 92, 92);
+       }
+    
+       .cuely4 {
+          color: #ddff99;
+       }
+    
+       .cuely5 {
+        color: #00ffff;
+       }
+    
+       .cuely6 {
+        color: #000080;
+       }
+    
+      .cuely7 {
+        color: #00b8e6;
+      }
+
+      .cuely8 {
+        color: #006680;
+      }
+    
+       .cue {
+          color: #e6fff7;
+       }
+
+    .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+   .btn-success {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+     @media screen and (min-width: 400px) {
+     .btn-success {
+     margin-left: 10px;
+     margin-right: 10px;
+     }
+     .col-sm-10 {
+       margin-left: 10px;
+       margin-right: 10px;
+     }
+   }
+   
+   @media screen and (min-width: 576px) {
+     .btn-success {
+     margin-left: 40px;
+     margin-right: 40px;
+     }
+     .col-sm-10 {
+       margin-left: 50px;
+       margin-right: 10px;
+     }
+   } 
+  
+   @media screen and (min-width: 911px) {
+     .btn-success {
+     margin-left: 60px;
+     margin-right: 50px;
+     }
+     .col-sm-10 {
+       margin-left: 70px;
+       margin-right: 50px;
+     }
+   } 
+  
+   @media screen and (min-width: 991px) {
+     .btn-success {
+     margin-left: 120px;
+     margin-right: 50px;
+     }
+     .col-sm-10 {
+       margin-left: 120px;
+       margin-right: 10px;
+     }
+   } 
+  
+   @media screen and (min-width: 999px) {
+     .btn-success {
+     margin-left: 120px;
+     margin-right: 90px;
+     }
+     .col-sm-10 {
+       margin-left: 120px;
+       margin-right: 90px;
+     }
+   } 
+   </style>
+
+{% if user.is_authenticated %}
+
+<div class="container"> <br><br>
+
+ 
+    <div class="row">
+      
+      <div class="col">
+        
+          <button type="button" class="btn btn-success">
+              <a class="text-white" href="{% url 'blog7b' %}">Prev</a></button>
+      </div>
+      <div class="col" style="text-align: end;">
+          <button type="button" class="btn btn-success">
+              <a class="text-white text-align-right" href="{% url 'blog9' %}">next</a></button>
+    </div>
+  </div>
+
+<div class="container">
+
+ 
+    <div class="row">
+      
+        <div class="col-sm-10 col-md-10 col-lg-10">
+
+          <center><h4 class="ml-0">ADD CKEDITOR TO YOUR PROJECT</h4></center>
+          
+            
+        <p class="ml-0">
+          
+          Django CKEditor is a package that integrates the CKEditor WYSIWYG (What You See Is What You Get) 
+          rich text editor into Django. It allows users to create and edit rich-text content in a user-friendly 
+          interface. It is commonly used in content management systems
+           (CMS) and web applications where formatted text input is needed.</p>
+
+          <h5>Key Features</h5>
+           <ol>
+            <li style="list-style: decimal;"><strong>Rich Text Editing</strong>Offers an intuitive interface for formatting text, 
+              images, tables, and other media.</li>
+            
+            <li style="list-style: decimal;"><strong>File Uploads: </strong>Supports file and image uploads with Django's storage backends.</li>
+            <li style="list-style: decimal;"><strong>Customizable Toolbar</strong>Allows you to customize the toolbar buttons to fit your needs.</li>
+            <li style="list-style: decimal;"><strong>Plugins:</strong>Includes many plugins for extended functionality (e.g., code blocks, tables).</li>
+           </ol> <br>
+          <hr> <br>
+
+          <h5>Installation</h5>
+
+          <p>1. <strong>Install the package:</strong> Use <strong style="background-color: whitesmoke;">pip</strong> to install Django CKEditor:</p>
+
+           <div class="col-sm-12 ml-0 text-secondary" 
+           style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+    
+           <pre><strong style="margin-left: 20px;">terminal</strong><br><br 
+
+           
+
+            class="ml-0"><strong style="margin-left: 20px;"><strong 
+              class="text-warning">pip</strong> install django-ckeditor==6.7.1.</strong><br> <br
+            
+              class="ml-0"><strong style="margin-left: 20px;"># compatible with django==5.0.0.</strong><br><br 
+
+            class="ml-0"><strong style="margin-left: 20px;"><strong 
+              class="text-warning">pip</strong> install django==5.0.0. </strong> </pre>
+
+           </div><br>
+
+           <p>2. <strong>Add </strong><strong style="background-color: whitesmoke; padding: 5px;" 
+            class="">ckeditor</strong> to<strong style="background-color: whitesmoke; padding: 5px;" 
+            class="">INSTALLED_APPS</strong> <strong>in</strong><strong style="background-color: whitesmoke; padding: 5px;" 
+            class=""> settings.py</strong>:</p>
+
+
+            <div class="col-sm-12 ml-0 text-secondary" style="background-color: whitesmoke; border-radius: 7px; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+                     
+              <pre><strong style="margin-left: 10px;">python</strong> <br><br 
+        
+              class="ml-0"><strong style="margin-left: 10px;"># Installed Apps</strong> <br><br 
+        
+              class="ml-0"><strong class="ml-0 cuely7" style="margin-left: 10px;">INSTALLED_APPS <strong class="text-secondary">=</strong> <strong 
+                  class="text-warning">&lbrack;</strong></strong><br 
+        
+                  class="ml-0"><strong class="text-danger" style="margin-left: 35px;">'django.contrib.admin'<strong 
+                    class="text-secondary">,</strong><br 
+        
+                    class="ml-0"><strong class="text-danger" style="margin-left: 35px;">'django.contrib.auth'</strong> <strong 
+                    class="text-secondary">,</strong> <br 
+        
+                    class="ml-0"><strong class="text-danger" style="margin-left: 35px;">'website'</strong> <strong 
+                    class="text-secondary">,</strong> <br
+                    
+                    class=""><strong class="text-danger" style="margin-left: 35px;">'members'</strong><strong 
+                    class="text-secondary">,</strong><br 
+        
+                    class="ml-0"><strong class="text-danger" style="margin-left: 35px;">'ckeditor'</strong><strong 
+                    class="text-secondary">,</strong> <br 
+        
+                    class="ml-0"><strong class="text-danger" style="margin-left: 35px;">'ckeditor_uploader'</strong><strong 
+                    class="text-secondary">, # If using file upload feature</strong></strong><br 
+        
+                    class="ml-0"><strong class="text-warning" style="margin-left: 10px;">&rbrack;</strong> </pre>
+
+            </div>
+
+
+            <!-- WIDGETS -->
+
+            <p>3. <strong>Configure CKEditor settings</strong>: Add the following to your <strong style="background-color: whitesmoke; padding: 5px;" 
+              class=""> settings.py</strong> file:</p>
+  
+  
+              <div class="col-sm-12 ml-0 text-secondary" style="background-color: whitesmoke; border-radius: 7px; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+                       
+                <pre><strong style="margin-left: 10px;">python</strong> <br><br 
+          
+                class="ml-0"><strong class="ml-0 cuely7" style="margin-left: 10px;">CKEDITOR_UPLOAD_PATH <strong 
+                  class="text-secondary">=</strong> <strong 
+                    class="text-danger">"uploads/"</strong></strong><br 
+
+                    class="ml-0"><strong class="ml-0 cuely7" style="margin-left: 10px;">CKEDITOR_CONFIGS <strong 
+                      class="text-secondary">=</strong> <strong 
+                        class="text-warning">&#123;</strong></strong><br 
+
+                    class="ml-0"><strong class="text-danger" style="margin-left: 40px;">'default'<strong 
+                       class="text-secondary">:</strong> <strong 
+                        class="cuely">&#123;</strong></strong><br
+
+                        class="ml-0"><strong class="text-danger" style="margin-left: 70px;">'toolbar'<strong 
+                          class="text-secondary">:</strong> 'full'<strong class="text-secondary">,</strong></strong><br
+
+                          class="ml-0"><strong class="text-danger" style="margin-left: 70px;">'height'<strong 
+                            class="text-secondary">:</strong> <strong class="cuely2">300</strong><strong 
+                            class="text-secondary">,</strong></strong><br
+
+                            class="ml-0"><strong class="text-danger" style="margin-left: 70px;">'width'<strong 
+                              class="text-secondary">:</strong> 'auto'<strong class="text-secondary">,</strong></strong><br
+
+                              class="ml-0"><strong class="text-danger" style="margin-left: 70px;">'extraPlugins'<strong 
+                                class="text-secondary">:</strong> ','<strong class="text-secondary"><strong 
+                                  class="cuely2">.join<strong class="cuely7">(<strong class="text-warning">&lbrack;<strong 
+                                    class="text-danger">'codesnippet'</strong>&rbrack;</strong>)</strong></strong>,</strong></strong><br
+
+                                    class="ml-0"><strong class="text-warning" style="margin-left: 40px;">&#125;</strong><strong 
+                                    class="text-secondary">,</strong><br
+          
+                      class="ml-0"><strong class="text-warning" style="margin-left: 10px;">&#125;</strong> </pre>
+                         
+              </div> <br>
+          <hr><br>
+
+          <h5>Usage in Models</h5>
+
+          <p>1. Basic Usage:</p>
+          <p>Add a CKEditor field to your model:</p>
+
+          <div class="col-sm-12 ml-0 text-primary"style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+            <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">python</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px; color: rgb(156, 151, 160);">models.py</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+              class="text-secondary">.</strong>db</strong> import <strong class="cuely1">models</strong></strong><br><br 
+
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">ckeditor<strong 
+                class="text-secondary">.</strong>fields</strong> import <strong class="cuely1">RichTextField</strong></strong><br><br 
+              
+              class="ml-0"> <strong style="margin-left: 15px;" class="cuely8">class <strong class="cuely2">Post</strong><strong 
+              class="text-warning">(<strong 
+                class="cuely2">models<strong class="text-secondary">.</strong>Model</strong>)<strong 
+                class="text-secondary">:</strong></strong></strong><br 
+              
+                class="ml-0"> <strong style="margin-left: 50px;" class="cuely7">title <strong class="text-secondary">=</strong> <strong 
+                  class="cuely1">models<strong class="text-secondary">.</strong>CharField</strong><strong 
+                  class="text-warning">(<strong class="cuely7">max_length</strong><strong class="cuely2"><strong 
+                    class="text-secondary">=</strong>100</strong><strong class="cuely2"></strong>)</strong><br 
+              
+                    class="ml-0"><strong style="margin-left: 60px;" class="cuely7">body <strong class="text-secondary">=</strong> <strong 
+                      class="cuely1">RichTextField</strong><strong class="text-warning">()</strong></strong><br><br 
+              
+                        class="ml-0"><strong style="margin-left: 60px;" class class="cuely8">def <strong class="cuely2">__str__</strong><strong 
+                          class="text-warning">(<strong class="cuely7">self</strong>)</strong><strong 
+                          class="text-secondary">:</strong></strong></strong><br 
+              
+                          class="ml-0"><strong style="margin-left: 90px;" class="cuely">return <strong class="cuely7">self<strong 
+                class="text-secondary">.</strong>title</strong></strong> </pre>
+          </div><br>
+
+          <p>2. With File Uploads:</p>
+
+          <p>Use <strong style="background-color: whitesmoke; padding: 5px;">RichTextUploadingField</strong> if you want to enable file uploads:</p>
+
+          <div class="col-sm-12 ml-0 text-primary"style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+            
+            <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">python</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px; color: rgb(156, 151, 160);">modelspy</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+              class="text-secondary">.</strong>db</strong> import <strong class="cuely1">models</strong></strong><br><br 
+
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">ckeditor_uploader<strong 
+                class="text-secondary">.</strong>fields</strong> import <strong class="cuely1">RichTextUploadingField</strong></strong><br><br 
+              
+              class="ml-0"> <strong style="margin-left: 15px;" class="cuely8">class <strong class="cuely2">Post</strong><strong 
+              class="text-warning">(<strong 
+                class="cuely2">models<strong class="text-secondary">.</strong>Model</strong>)<strong 
+                class="text-secondary">:</strong></strong></strong><br 
+              
+                class="ml-0"> <strong style="margin-left: 50px;" class="cuely7">title <strong class="text-secondary">=</strong> <strong 
+                  class="cuely1">models<strong class="text-secondary">.</strong>CharField</strong><strong 
+                  class="text-warning">(<strong class="cuely7">max_length</strong><strong class="cuely2"><strong 
+                    class="text-secondary">=</strong>100</strong><strong class="cuely2"></strong>)</strong><br 
+              
+                    class="ml-0"><strong style="margin-left: 60px;" class="cuely7">body <strong class="text-secondary">=</strong> <strong 
+                      class="cuely1">RichTextUploadingField</strong><strong class="text-warning">()</strong></strong><br><br 
+              
+                        class="ml-0"><strong style="margin-left: 60px;" class class="cuely8">def <strong class="cuely2">__str__</strong><strong 
+                          class="text-warning">(<strong class="cuely7">self</strong>)</strong><strong 
+                          class="text-secondary">:</strong></strong></strong><br 
+              
+                          class="ml-0"><strong style="margin-left: 90px;" class="cuely">return <strong class="cuely7">self<strong 
+                class="text-secondary">.</strong>title</strong></strong> </pre>
+          </div><br>
+
+          <h5>Configure URLs</h5>
+
+          <p>Add the CKEditor URLs to the main <strong style="background-color: whitesmoke; padding: 5px;">urls.py</strong> file:</p>
+
+          <div class="col-sm-12 ml-3 text-secondary" style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+              
+            <pre style="margin-left: 20px;"><strong class="">python</strong><br><br 
+              
+          
+              
+                class="ml-0"><strong class="ml-0 text-primary">urlpatterns <strong class="text-secondary">=</strong> <strong 
+              class="text-warning">&lbrack;</strong></strong><br 
+              
+              class="ml-0"><strong class="cuely2" style="margin-left: 35px;">path<strong class="cuely3">('admin/'</strong>,<strong class="cuely1">admin<strong 
+              class="cuely2">.</strong>site<strong class="cuely2">.</strong>urls<strong class="cuely3">)</strong><strong 
+              class="cuely2">,</strong></strong></strong><br 
+              
+              class="ml-0"> <strong class="cuely2" style="margin-left: 27px;">path<strong class="cuely3">(''</strong>, include<strong 
+              class="cuely1">(<strong class="cuely3">'website.urls'</strong>)<strong class="cuely2"></strong><strong 
+              class="cuely3">)</strong><strong class="text-secondary">, # website is the install app. change to the name of your app</strong></strong></strong><br 
+              
+              class="ml-0"><strong class="cuely2" style="margin-left: 35px;">path<strong class="cuely3">('ckeditor'</strong>, include<strong 
+              class="cuely1">(<strong class="cuely3">'ckeditor_uploader.urls'</strong>)<strong 
+              class="cuely2"></strong><strong class="cuely3">)</strong><strong class="cuely2">,</strong></strong></strong><br 
+              
+              class="ml-0"><strong class="text-warning">&rbrack;</strong> </pre>
+
+         </div><br>
+
+         <hr><br>
+
+         <h5>Templates</h5>
+
+         <p>
+          Use the CKEditor field in your forms or admin interface. In the Django admin, CKEditor automatically 
+          replaces text areas for fields using <strong style="background-color: whitesmoke; padding: 5px;">RichTextField</strong> or
+          <strong style="background-color: whitesmoke; padding: 5px;">RichTextUploadingField.</strong> <br><br>
+
+           For custom templates, use a <strong style="background-color: whitesmoke; padding: 5px;">ModelForm:</strong>
+         </p>
+
+          <!--MODEL FORMS -->
+
+
+        <div class="col-sm-12 ml-0 text-secondary" style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+                     
+          <pre><strong style="margin-left: 10px;" class="text-secondary">python</strong><br><br 
+            
+            class="ml-0"><strong style="margin-left: 10px;" class="text-secondary"># forms.py</strong><br><br 
+            
+            class="ml-0"><strong style="margin-left: 10px;" class="cuely">from <strong 
+              class="cuely1">django</strong> import <strong 
+           class="cuely1">forms</strong></strong><br 
+            
+           class="ml-0"><strong style="margin-left: 10px;" class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+           class="cuely1">Post</strong></strong><br><br 
+            
+           class="ml-0"><strong style="margin-left: 10px;" class="cuely6">class <strong class="cuely5">PostForm<strong 
+         class="text-warning">(<strong class="cuely5">forms<strong
+          class="text-white">.</strong>ModelForm</strong>)</strong><strong
+          class="text-white">:</strong></strong></strong><br 
+            
+          class="ml-0"><strong style="margin-left: 40px;" class="cuely6 ml-3">class <strong class="cuely5">Meta<strong
+             class="text-secondary">:</strong></strong></strong><br 
+            
+             class="ml-0"><strong style="margin-left: 70px;" class="cuely5 ml-5">model <strong 
+              class="text-secondary">=</strong> Post</strong><br 
+            
+              class="ml-0"><strong style="margin-left: 70px;" class="cuely5 ml-5">fields  <strong 
+                class="text-secondary">= </strong><strong 
+                class="text-warning">[<strong class="text-danger">'title'<strong 
+                  class="text-secondary">,</strong> 'body'</strong>]</strong> </strong><br></pre>
+              </div> <br>  
+
+              <hr><br>
+
+              <h5>File Upload Configuration</h5>
+
+              <p>To enable file uploads, make sure your <strong style="background-color: whitesmoke; padding: 5px;">settings.py</strong> includes:</p>
+            
+        
+              <div class="col-sm-12 ml-3 text-secondary" style="background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+               
+                <pre><strong style="margin-left: 20px;">python</strong><br 
+
+                  class="ml-0"><strong style="margin-left: 20px;"># In development</strong><br
+            
+                  class="ml-0"><strong class="text-primary" style="margin-left: 20px;">STATIC_URL <strong class="text-secondary">=</strong> <strong 
+                  class="text-danger">'/static/'</strong> </strong><br 
+            
+                  class="ml-0"><strong class="ml-0 text-primary" style="margin-left: 20px;">STATIC_ROOT <strong class="text-secondary">=</strong> <strong 
+                  class="text-danger">'static/'</strong> </strong><br 
+
+                  class="ml-0"> <strong class="text-primary" style="margin-left: 13px;">MEDIA_URL <strong 
+                    class="text-secondary">=</strong> <strong 
+                  class="text-danger">'/media/'</strong> </strong><br 
+            
+                  class="ml-0"><strong class="text-primary" style="margin-left: 20px;">MEDIA_ROOT <strong class="text-secondary">=</strong> <strong 
+                  class="text-danger">'media/'</strong> </strong><br><hr><br
+
+                  class="ml-0"><strong style="margin-left: 20px;"># In production</strong><br
+            
+                  class="ml-0"> <strong class="text-primary" style="margin-left: 13px;">MEDIA_URL <strong 
+                    class="text-secondary">=</strong> <strong 
+                  class="text-danger">'/media/'</strong> </strong><br 
+            
+                  class="ml-0"><strong class="text-primary" style="margin-left: 20px;">MEDIA_ROOT <strong 
+                    class="text-secondary">= <strong class="text-primary">BASE_DIR</strong> /</strong> <strong 
+                    class="text-danger">'media/'</strong> </strong> </pre>
+                
+            </div>
+
+            <p>And update your main <strong style="background-color: whitesmoke; padding: 5px;">urls.py:</strong></p>
+
+
+            <div class="col-sm-12 ml-3 text-secondary" style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+              
+              <pre style="margin-left: 20px;"><strong class="">python</strong><br><br 
+                
+                class="ml-0"><strong class="cuely">from <strong class="cuely1">django<strong 
+                  class="cuely2">.</strong>conf</strong> import <strong 
+                  class="cuely1">settings</strong></strong><br 
+                
+                  class="ml-0"><strong class="cuely">from <strong class="cuely1">django<strong class="cuely2">.</strong>conf<strong 
+                  class="cuely2">.</strong>urls<strong class="cuely2">.</strong>static</strong> import <strong 
+                  class="cuely2">static</strong></strong><br><br 
+                
+                  class="ml-0"><strong class="ml-0 text-primary">urlpatterns <strong class="text-secondary">=</strong> <strong 
+                class="text-warning">&lbrack;</strong></strong><br 
+                
+                class="ml-0"><strong class="cuely2" style="margin-left: 35px;">path<strong class="cuely3">('admin/'</strong>,<strong class="cuely1">admin<strong 
+                class="cuely2">.</strong>site<strong class="cuely2">.</strong>urls<strong class="cuely3">)</strong><strong 
+                class="cuely2">,</strong></strong></strong><br 
+                
+                class="ml-0"> <strong class="cuely2" style="margin-left: 27px;">path<strong class="cuely3">(''</strong>, include<strong 
+                class="cuely1">(<strong class="cuely3">'website.urls'</strong>)<strong class="cuely2"></strong><strong 
+                class="cuely3">)</strong><strong class="text-secondary">, # website is the install app. change to the name of your app</strong></strong></strong><br 
+                
+                class="ml-0"><strong class="cuely2" style="margin-left: 35px;">path<strong class="cuely3">('ckeditor'</strong>, include<strong 
+                class="cuely1">(<strong class="cuely3">'ckeditor_uploader.urls'</strong>)<strong 
+                class="cuely2"></strong><strong class="cuely3">)</strong><strong class="cuely2">,</strong></strong></strong><br 
+                
+                class="ml-0"><strong class="ml-0 text-warning">&rbrack;<small class="cuely2">+ static</small><small 
+                class="text-warning">(</small><small class="text-primary">settings</small><small 
+                class="text-secondary">.MEDIA_URL,</small><small class="text-primary"> document_root <small 
+                  class="text-secondary">=</small> settings</small><small class="text-secondary">.MEDIA_ROOT</small><small 
+                  class="text-warning">)</small> </strong> </pre>
+  
+           </div><br>
+
+           <hr><br>
+
+           <h5>Example Admin Integration</h5>
+            
+           <p>To use CKEditor in the Django admin panel:</p><br>
+
+          <strong>1. Using <strong style="background-color: whitesmoke; padding: 5px;">@admin.register</strong> </strong>
+
+          <p>
+            This approach is ideal when you want to customize the admin interface for a model. For example:
+          </p>
+
+           <div class="col-sm-12 ml-0 text-primary"style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+            <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">python</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px; color: rgb(156, 151, 160);">admin.py</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+              class="text-secondary">.</strong>contrib </strong>import <strong class="cuely1">admin</strong></strong><br 
+
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                class="text-secondary">.</strong>models</strong> import <strong class="cuely1">Post<strong 
+                  class="text-secondary">, </strong>Comment</strong></strong><br><br 
+
+                  class="ml-0"> <strong style="margin-left: 15px;" class="cuely2">@<strong 
+                    class="cuely1">admin</strong><strong 
+                    class="text-secondary">.</strong>register<strong 
+                  class="text-warning">(<strong 
+                    class="cuely1">Post</strong>)</strong></strong><br 
+    
+                    class="ml-0"> <strong style="margin-left: 15px;" class="cuely8">class <strong class="cuely1">PostAdmin</strong><strong 
+                  class="text-warning">(<strong 
+                    class="cuely1">admin<strong class="text-secondary">.</strong>ModelAdmin</strong>)<strong 
+                    class="text-secondary">:</strong></strong></strong><br 
+                  
+                    class="ml-0"> <strong style="margin-left: 50px;" class="cuely7">list_display <strong class="text-secondary">=</strong> <strong 
+                      class="text-warning">(<strong class="text-danger">'title'<strong 
+                        class="text-secondary">,</strong> 'body'</strong>)</strong></strong><br><br
+
+                        class="ml-0"> <strong class="text-secondary" style="margin-left: 20px;"># If you have another model called comment</strong><br
+              
+              class="ml-0"> <strong style="margin-left: 15px;" class="cuely2">@<strong 
+                class="cuely1">admin</strong><strong 
+                class="text-secondary">.</strong>register<strong 
+              class="text-warning">(<strong 
+                class="cuely1">Comment</strong>)</strong></strong><br 
+
+                class="ml-0"> <strong style="margin-left: 15px;" class="cuely8">class <strong class="cuely1">CommentAdmin</strong><strong 
+              class="text-warning">(<strong 
+                class="cuely1">admin<strong class="text-secondary">.</strong>ModelAdmin</strong>)<strong 
+                class="text-secondary">:</strong></strong></strong><br 
+              
+                class="ml-0"> <strong style="margin-left: 50px;" class="cuely7">list_display <strong class="text-secondary">=</strong> <strong 
+                  class="text-warning">(<strong class="text-danger">'title'<strong 
+                    class="text-secondary">,</strong> 'body'</strong>)</strong></strong></pre>
+          </div><br>
+
+          <strong>2. Using <strong style="background-color: whitesmoke; padding: 5px;">admin.site.register</strong></strong>
+
+          <p>This approach is simpler and faster when no customization is required:</p>
+
+          <div class="col-sm-12 ml-0 text-primary"style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+            
+            <pre><strong style="margin-left: 20px; color: rgb(156, 151, 160);">python</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px; color: rgb(156, 151, 160);">admin.py</strong><br><br 
+              
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1">django<strong 
+              class="text-secondary">.</strong>contrib </strong>import <strong class="cuely1">admin</strong></strong><br 
+
+              class="ml-0"><strong style="margin-left: 20px;" class="cuely">from <strong class="cuely1"><strong 
+                class="text-secondary">.</strong>models</strong> import <strong class="cuely1">Post<strong 
+                  class="text-secondary">, </strong>Comment</strong></strong><br><br 
+
+                  class="ml-0"> <strong style="margin-left: 15px;" class="cuely1">admin<strong 
+                    class="text-secondary">.<strong 
+                    class="cuely7">site</strong>.</strong><strong class="cuely2">register</strong><strong 
+                  class="text-warning">(<strong 
+                    class="cuely1">Post</strong>)</strong></strong><br
+
+                  class="ml-0"> <strong style="margin-left: 15px;" class="cuely1">admin<strong 
+                    class="text-secondary">.<strong 
+                    class="cuely7">site</strong>.</strong><strong class="cuely2">register</strong><strong 
+                  class="text-warning">(<strong 
+                    class="cuely1">Comment</strong>)</strong></strong><strong 
+                    class="text-secondary"># If you have another model called comment</strong></pre>
+          </div><br><hr><br>
+
+          <p>After making changes in the <strong style="background-color: whitesmoke; padding: 5px;">models.py</strong> file, remember to run:</p>
+
+          <div class="col-sm-12 ml-0 text-secondary" 
+          style="border-radius: 7px; background-color: whitesmoke; border-style: solid; border-color: hwb(0 85% 10%);"><br>
+   
+          <pre><strong style="margin-left: 20px;">terminal</strong><br><br 
+
+            class="ml-0"><strong class="text-danger" style="margin-left: 20px;">ctrl c</strong> <strong># to break out</strong><br
+
+            class="ml-0"><strong style="margin-left: 20px;"><strong 
+              class="text-warning">python</strong> manage.py makemigrations</strong><br
+
+           class="ml-0"><strong style="margin-left: 20px;"><strong 
+             class="text-warning">python</strong> manage.py migrate</strong><br
+             
+             class="ml-0"><strong style="margin-left: 20px;"><strong 
+              class="text-warning">python</strong> manage.py brcollectstatic</strong><br
+            
+              class="ml-0"><strong style="margin-left: 20px;"><strong 
+                class="text-warning">python</strong> manage.py runserver</strong></pre>
+
+          </div><br>
+
+          
+
+          <p>Go to <a style="text-decoration: none; font-weight: bold;" href="{% url 'blog1e' %}#template_1">blog1e</a> for template rendition on <strong>home</strong> and <strong>article details</strong> page
+          </p>
+
+        </div>
+    </div>
+</div>
+
+  <div class="container">
+    <div class="row">
+        <div class="col">
+            <button type="button" class="btn btn-success">
+                <a class="text-white" href="{% url 'blog7b' %}">Prev</a></button>
+        </div>
+        <div class="col" style="text-align: end;">
+            <button type="button" class="btn btn-success">
+                <a class="text-white text-align-right" href="{% url 'blog9' %}">next</a></button>
+      </div>
+    </div><br>
+
+    {% else %}
+        <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+    {% endif %}
+
+{% endblock %}

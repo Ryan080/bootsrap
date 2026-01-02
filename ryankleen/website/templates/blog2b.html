@@ -1,0 +1,685 @@
+{% extends 'sidebar1.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .col-sm-10 {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+   .btn-success {
+     margin-left: 10px;
+     margin-right: 10px;
+   }
+     @media screen and (min-width: 400px) {
+     .btn-success {
+     margin-left: 10px;
+     margin-right: 10px;
+     }
+     .col-sm-10 {
+       margin-left: 10px;
+       margin-right: 10px;
+     }
+   }
+   
+   @media screen and (min-width: 576px) {
+     .btn-success {
+     margin-left: 40px;
+     margin-right: 40px;
+     }
+     .col-sm-10 {
+       margin-left: 50px;
+       margin-right: 10px;
+     }
+   } 
+  
+   @media screen and (min-width: 911px) {
+     .btn-success {
+     margin-left: 60px;
+     margin-right: 50px;
+     }
+     .col-sm-10 {
+       margin-left: 70px;
+       margin-right: 50px;
+     }
+   } 
+  
+   @media screen and (min-width: 991px) {
+     .btn-success {
+     margin-left: 120px;
+     margin-right: 50px;
+     }
+     .col-sm-10 {
+       margin-left: 120px;
+       margin-right: 10px;
+     }
+   } 
+  
+   @media screen and (min-width: 999px) {
+     .btn-success {
+     margin-left: 120px;
+     margin-right: 90px;
+     }
+     .col-sm-10 {
+       margin-left: 120px;
+       margin-right: 90px;
+     }
+   } 
+   </style>
+
+{% if user.is_authenticated %}
+
+<div class="container mt-5">
+  <div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'blog2' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog3' %}">Next</a></button>
+  </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-10 col-md-10 col-lg-10">
+            <h4 id="overide_queryset">overriding query and adding additional context</h4>
+            <p class="ml-0">
+                Just like we did in the FBV we can use <strong>.all()</strong> method to fetch all records from the Post
+                 model. You can use <strong>.get() </strong>or <strong>.filter()</strong> to fetch a single record with more
+                  specific conditions.
+            </p><br><hr>
+
+            <h5>ListView</h5>
+
+            <!-- SECTION 56 -->
+
+<div id="section56" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section56')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                    class="text-secondary">.</strong>views<strong class="cuely2">.</strong>generic</strong> import <strong 
+                    class="cuely1">ListView</strong></strong><br
+
+                    class=""> <strong style="margin-left: 13px;" class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+                class="cuely1">Post</strong></strong><br><br
+
+                class=""><strong style="margin-left: 20px;" class="cuely">class <strong class="cuely1">HomeView</strong><strong 
+                class="text-warning">(<strong class="cuely1">ListView</strong>)</strong><strong 
+                class="text-white">:</strong></strong><br
+
+                class=""><strong style="margin-left: 50px;" class="cuely1 ml-3">model <strong 
+                class="text-secondary">= </strong>Post</strong><br
+
+                class=""><strong style="margin-left: 50px;" class="cuely1 ml-3">template_name <strong 
+                class="text-secondary">= </strong><strong 
+                class="text-danger">'home.html' </strong></strong><br><br
+
+                class=""><strong style="margin-left: 50px;" class="text-secondary ml-3">#context_object_name <strong 
+                    class="text-secondary">=</strong> 'posts' renames object_list to posts for easier use in templates.</strong><br
+
+                    class=""><strong style="margin-left: 50px;" class="cuely1 ml-3">context_object_name <strong 
+                        class="text-white">= </strong><strong 
+                    class="text-danger">'posts' </strong> <strong 
+                    class="text-secondary"># Set the context name to 'posts</strong></strong><br
+
+                    class=""><strong style="margin-left: 50px;" class="ml-3 cuely">def <strong 
+                        class="cuely1">get_queryset</strong><strong 
+                class="text-warning">(<strong class="cuely1">self</strong>)</strong><strong 
+                class="text-white">:</strong></strong><br
+
+                class=""><strong style="margin-left: 80px;" class="ml-5 text-primary">queryset <strong 
+                    class="text-secondary">=</strong> super<strong 
+                    class="text-warning">()</strong>.get_queryset<strong class="text-warning">()</strong></strong><br><br
+
+                    class=""><strong style="margin-left: 80px;" 
+                    class="text-secondary ml-5"># Custom filtering, for example, filtering by user:</strong><br
+
+                    class=""> <strong style="margin-left: 80px;" class="cuely1 ml-5">user <strong 
+                        class="text-secondary">= </strong>self.request.user</strong> 
+                    <strong style="margin-left: 80px;" class="ml-5 cuely">return <strong class="cuely1">queryset</strong>.<strong 
+                        class="text-warning">filter</strong><strong 
+                        class="cuely1">(user=user)</strong></strong></pre>
+            </div> <br><hr>
+
+            <h5>Template Rendering</h5>
+            <p class="ml-0">
+                To use posts instead of the default <strong>object_list</strong> in a Django <strong>ListView</strong>, 
+                you can set the <strong>context_object_name</strong> 
+                attribute on the view. This allows you to specify a custom name for the context variable that contains 
+                the list of objects. By default, Django assigns this list to <strong>object_list</strong>, 
+                but using <strong>context_object_name</strong> 
+                makes it easier to access your list in the template with a more descriptive name, like <strong>posts</strong>.
+            </p>
+
+
+            <!-- section57 -->
+       
+<div id="section57" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section57')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small class="text-success" style="margin-left: 5px; margin-top: 5px;">&lt;!-- html --&gt;</small>
+
+  <pre style="margin-top: 5px;">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">body</strong></strong>&gt;</strong><br
+
+                    class=""> <strong class="ml-0">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">div class=</strong></strong><strong 
+                    class="text-danger">"container"</strong>&gt;</strong><br
+
+                    class=""> <strong style="margin-left: 10px;" class="ml-2">&lt;<strong 
+                    class="text-danger"><strong class="text-primary">div class=</strong></strong><strong 
+                    class="text-danger">"row"</strong>&gt;</strong><br
+
+                    class=""><strong style="margin-left: 10px;" class="text-secondary"># Instead of using</strong><br
+
+                    class=""> <strong style="margin-left: 10px;" 
+                    class="ml-3"><strike>&#123;% for post in object_list %&#125;</strike></strong><br
+
+                    class=""> <strong style="margin-left: 10px;" class="text-secondary"># Use instead</strong><br
+
+                    class=""><strong style="margin-left: 10px;" 
+                class="ml-3">&#123;% for post in posts %&#125;</strong><br
+
+                class=""><strong style="margin-left: 50px;" class="ml-5">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">div class=</strong></strong><strong 
+                    class="text-danger">"col-sm-6"</strong>&gt;&#123;{post.title}&#125;&lt;<strong 
+                    class="text-danger">/<strong class="text-primary">div</strong></strong>&gt;</strong><br
+
+                    class=""> <strong style="margin-left: 50px;" class="ml-5">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">div class=</strong></strong><strong 
+                    class="text-danger">"col-sm-6"</strong>&gt;&#123;{post.author}&#125;&lt;<strong 
+                    class="text-danger">/<strong class="text-primary">div</strong></strong>&gt;</strong><br
+
+                    class=""> <strong style="margin-left: 50px;" class="ml-5">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">div class=</strong></strong><strong 
+                    class="text-danger">"col-sm-6"</strong>&gt;&#123;{post.body}&#125;&lt;<strong class="text-danger">/<strong 
+                        class="text-primary">div</strong></strong>&gt;</strong><br
+
+                        class=""> <strong style="margin-left: 50px;" 
+                    class="text-secondary ml-5"># Url link to the article details page</strong><br
+
+                    class=""> <strong style="margin-left: 50px;" class="ml-5">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">li</strong></strong>&gt; &lt;<strong 
+                        class="text-danger"><strong class="text-primary">a href=<strong 
+                        class="cuely3">"&#123;% url 'post_detail' post.pk %&#125;"</strong></strong></strong>&gt; &#123;{ post.title }&#125; &lt;/<strong class="text-danger"><strong 
+                        class="text-primary">a</strong></strong>&gt; &lt;/<strong 
+                        class="text-danger"><strong class="text-primary">li</strong></strong>&gt;</strong><br
+
+                        class=""> <strong style="margin-left: 10px;" class="ml-3">&#123;% endfor %&#125;</strong><br
+
+                        class=""> <strong style="margin-left: 10px;" class="ml-2">&lt;<strong class="text-danger">/<strong 
+                    class="text-primary">div</strong></strong>&gt;</strong><br
+
+                    class=""><strong class="ml-0">&lt;<strong class="text-danger">/<strong 
+                    class="text-primary">div</strong></strong>&gt;</strong><br
+
+                    class=""> <strong>&lt;/<strong class="text-danger"><strong 
+                class="text-primary">body</strong></strong>&gt;</strong></pre>
+                     
+         </div> <br><hr>
+          
+       
+            <h5 id="get_context_data">Advanced Filtering with Custom <strong>get_context_data()</strong></h5>
+
+             <!-- section58 -->
+
+<div id="section58" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section58')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong class="cuely2">.</strong>views<strong 
+                    class="cuely2">.</strong>generic</strong> import <strong 
+                    class="cuely1">ListView</strong></strong><br
+
+                    class=""><strong class="cuely">from <strong class="cuely1">.models</strong> import <strong 
+                class="cuely1">Post</strong></strong><br><br
+
+                class=""><strong class="ml-0 cuely">class <strong class="cuely1">HomeView</strong><strong 
+                class="text-warning">(<strong class="cuely1">ListView</strong>)</strong><strong 
+                class="text-white">:</strong></strong><br
+
+                class=""><strong style="margin-left: 30px;" class="cuely1 ml-3">model <strong 
+                class="text-secondary">= </strong>Post</strong><br
+
+                class=""><strong style="margin-left: 30px;" class="cuely1 ml-3">template_name <strong 
+                class="text-secondary">= </strong><strong class="text-danger">'home.html' </strong></strong><br
+
+                class=""><strong style="margin-left: 30px;" class="ml-3 cuely">def <strong 
+                class="cuely1">get_queryset</strong><strong 
+                class="text-warning">(<strong class="cuely1">self</strong>)</strong><strong 
+                class="text-secondary">:</strong></strong><br
+
+                class=""><strong style="margin-left: 30px;" class="ml-5 text-primary">queryset <strong 
+                    class="text-secondary">=</strong> super<strong 
+                    class="text-warning">()</strong>.get_queryset<strong 
+                    class="text-warning">()</strong></strong><br><br
+
+                    class=""><strong style="margin-left: 30px;" 
+                    class="text-secondary ml-5"># Custom filtering, for example, filtering by user:</strong><br
+
+                    class=""> <strong style="margin-left: 50px;" class="cuely1 ml-5">user <strong 
+                        class="text-secondary">= </strong>self.request.use</strong> <br
+
+                        class=""> <strong style="margin-left: 50px;" class="ml-5 cuely">return <strong 
+                        class="cuely1">queryset</strong>.<strong 
+                        class="text-warning">filter</strong><strong 
+                        class="cuely1">(user=user)</strong></strong></pre>
+               
+            </div><br>
+
+            <h5 class="ml-3">Adding Additional Context with <small>get_context_data()</small></h5>
+           <p class="ml-3">
+            Notice that <strong>ListView</strong> displays the list of all the items while the <strong>DetailView</strong>
+            displays one item. With the <strong>get_context_data</strong> allows you to add additional context like <strong>Forms</strong>
+            , Messages and lots more.
+           </p>
+           <h4 class="ml-3">ListView</h4>
+
+    
+
+            <!-- section59  -->
+
+<div id="section59" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section59')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                class="cuely2">.</strong>views<strong class="cuely2">.</strong>generic</strong> import <strong 
+                class="cuely1">ListView</strong></strong<br
+
+                class=""><strong class="cuely">from <strong class="cuely1">.models</strong> import <strong class="cuely1">Post<strong 
+                class="text-secondary">,</strong> Profile<strong 
+                class="text-secondary">,</strong> About</strong></strong><br
+
+                class=""><strong class="cuely">from <strong class="cuely1">.forms</strong> import <strong 
+                class="cuely1">ContactForm</strong></strong><br><br
+
+                class=""><strong class="ml-0 cuely">class <strong class="cuely1">HomeView</strong><strong 
+            class="text-warning">(<strong class="cuely1">ListView</strong>)</strong><strong 
+            class="text-white">:</strong></strong><br
+
+            class=""><strong style="margin-left: 30px;" class="cuely1 ml-3">model <strong 
+            class="text-secondary">= </strong>Post</strong><br
+
+            class=""><strong style="margin-left: 30px;" class="cuely1 ml-3">template_name <strong 
+            class="text-secondary">= </strong><strong 
+            class="text-danger">'home.html' </strong></strong><br
+
+            class=""><strong style="margin-left: 30px;" class="ml-3 cuely">def <strong 
+            class="cuely1">get_context_data</strong><strong 
+            class="text-warning">(<strong class="cuely1">self<strong 
+            class="text-secondary">, **</strong>kwargs</strong>)</strong><strong 
+            class="text-white">:</strong></strong><br><br
+              
+            class=""><strong style="margin-left: 30px;" class="text-secondary"># Get default context data (e.g., 'posts'):</strong><br
+
+               class=""><strong style="margin-left: 30px;" class="ml-5 text-primary">context <strong 
+                class="text-secondary">=</strong> super<strong 
+                    class="text-warning">()</strong>.get_context_data<strong 
+                    class="text-warning">(<strong class="text-white">**</strong><strong 
+                    class="cuely">kwargs</strong>)</strong></strong><br
+
+                    class=""><!-- Additional context --><br
+
+                    class=""><strong style="margin-left: 30px;" 
+                     class="text-secondary ml-5"># Add additional context from other models (e.g., 'products')</strong><br
+
+                     class=""><strong style="margin-left: 30px;" class="ml-5 text-primary">context<strong 
+                        class="text-warning">&lbrack;<strong class="text-danger">'profiles'</strong>&rbrack;</strong><strong 
+                        class="text-warning"> <strong class="text-white">=</strong> </strong>Profile<strong 
+                        class="cuely4">.</strong>objects<strong 
+                        class="text-warning"><strong class="cuely4">.all</strong>()</strong></strong><br
+
+                        class=""><strong style="margin-left: 30px;" class="ml-5 text-primary">context<strong 
+                            class="text-warning">&lbrack;<strong class="text-danger">'abouts'</strong>&rbrack;</strong><strong 
+                            class="text-warning"> <strong class="text-secondary">=</strong> </strong>About<strong 
+                            class="cuely4">.</strong>objects<strong 
+                            class="text-warning"><strong class="cuely4">.all</strong>()</strong></strong><br
+
+                            class=""><strong style="margin-left: 30px;" class="ml-5 text-primary">context<strong 
+                        class="text-warning">&lbrack;<strong 
+                        class="text-danger">'form'</strong>&rbrack;</strong><strong 
+                         class="text-warning"> <strong 
+                         class="text-secondary">=</strong> </strong>ContactForm<strong 
+                        class="text-warning">()</strong></strong> <br
+
+                        class=""><strong style="margin-left: 30px;" class="cuely">return </strong><strong 
+                            class="text-primary">context</strong></strong></pre>
+                      
+                </div> <br>
+
+                <h4 class="ml-3">DetailView</h4>
+                <p class="ml-3">
+                  <strong>Note One</strong>:  If you're displaying a single object, DetailView can handle the object retrieval for you. It uses pk from the URL pattern by default.
+                 <br> With this setup, the DetailView will automatically fetch the Post instance based on the pk passed in the URL.
+                </p>
+
+            <!-- section60 -->
+
+<div id="section60" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section60')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small style="margin-left: 2px; margin-top: 5px;">python</small>
+
+  <pre style="margin-top: 5px;">from <strong class="cuely1">django<strong 
+                class="cuely2">.</strong>views<strong class="cuely2">.</strong>generic</strong> import <strong 
+                class="cuely1">DetailView</strong></strong><br
+
+                class=""><strong style="margin-left: 10px;" class="cuely">from <strong class="cuely1">django<strong 
+                 class="cuely2">.</strong>shortcuts</strong> import <strong 
+                class="cuely1">get_object_or_404</strong></strong><br
+
+                class=""><strong style="margin-left: 10px;" class="cuely">from <strong class="cuely1"><strong 
+                class="text-secondary">.</strong>models</strong> import <strong 
+                class="cuely1">Post<strong class="text-secondary">,</strong> Profile<strong 
+                class="text-secondary">,</strong> Comment</strong></strong><br
+
+                class=""><strong style="margin-left: 10px;" class="cuely">from <strong class="cuely1"><strong 
+                    class="text-secondary">.</strong>forms</strong> import <strong 
+            class="cuely1">CommentForm</strong></strong><br
+
+            class=""><hr class="my-2 border-secondary"><br
+
+            class=""><strong style="margin-left: 10px;" class="text-danger"># Note one: pk</strong><br
+
+            class=""> <strong style="margin-left: 10px;" class="ml-0 cuely">class <strong 
+            class="cuely1">ArticleDetailView</strong><strong 
+            class="text-warning">(<strong class="cuely1">DetailView</strong>)</strong><strong 
+            class="text-secondary">:</strong></strong><br
+
+            class=""><strong style="margin-left: 40px;" class="cuely1 ml-3">model <strong 
+            class="text-secondary">= </strong>Post</strong><br
+
+            class=""><strong style="margin-left: 40px;" class="cuely1 ml-3">template_name <strong 
+            class="text-secondary">= </strong><strong class="text-danger">'detail.html' </strong></strong><br
+            
+            class=""><hr class="my-2 border-secondary"><br
+
+           class=""><strong style="margin-left: 40px;" class="text-danger"># Note two: Overide Get_object</strong><br
+
+           class=""><strong style="margin-left: 40px;" class="ml-3 cuely">def <strong class="cuely1">get_object</strong><strong 
+            class="text-warning">(<strong class="text-secondary">self<strong 
+                class="text-white">, </strong>queryset=<strong class="cuely1">None</strong></strong>)</strong><strong 
+            class="text-secondary">:</strong></strong><br
+
+            class=""><strong style="margin-left: 70px;" class="text-secondary ml-5">pk = self.kwargs.<strong 
+                class="cuely4">get</strong><strong 
+                class="text-warning">(<strong class="text-danger">"pk"</strong>)</strong></strong><br
+
+                class=""><strong style="margin-left: 70px;" class="cuely ml-5">return <strong class="cuely4">get_object_or_404<strong 
+                class="text-warning">(<strong class="text-secondary">Post, id=pk</strong>)</strong></strong> <strong 
+                class="text-secondary">Returns error 4o4 page not found; if you enter the wrong page id</strong></strong><br
+
+                class=""><hr class="my-2 border-secondary"><br
+          
+                class=""><strong style="margin-left: 40px;" class="text-danger ml-0"># Note three: Add additional context:</strong><br
+
+           class=""><strong style="margin-left: 40px;" class="ml-3 cuely">def <strong 
+            class="cuely1">get_context_data</strong><strong 
+            class="text-warning">(<strong class="cuely1">self<strong 
+                class="text-secondary">, **</strong>kwargs</strong>)</strong><strong 
+            class="text-secondary">:</strong></strong><br
+
+            class=""><strong style="margin-left: 40px;" 
+            class="text-secondary ml-5"># Get default context data (e.g., 'posts'):</strong><br
+
+            class=""><strong style="margin-left: 70px;" class="ml-5 text-primary">context <strong 
+                class="text-secondary">=</strong> super<strong 
+                    class="text-warning">()</strong>.get_context_data<strong 
+                    class="text-warning">(<strong class="text-white">**</strong><strong 
+                    class="cuely">kwargs</strong>)</strong></strong><br
+
+                    class=""><strong style="margin-left: 70px;" class="ml-5 text-primary">context<strong 
+                        class="text-warning">&lbrack;<strong class="text-danger">'posts'</strong>&rbrack;</strong><strong 
+                        class="text-warning"> <strong class="text-secondary">=</strong> </strong>Post<strong 
+                        class="cuely4">.</strong>objects<strong 
+                        class="text-warning"><strong class="cuely4">.all</strong>()</strong></strong><br
+
+                        class=""><strong style="margin-left: 70px;" class="ml-5 text-primary">context<strong 
+                        class="text-warning">&lbrack;<strong class="text-danger">'profiles'</strong>&rbrack;</strong><strong 
+                        class="text-warning"> <strong class="text-secondary">=</strong> </strong>Profile<strong
+                        class="cuely4">.</strong>objects<strong 
+                        class="text-warning"><strong class="cuely4">.all</strong>()</strong></strong><br
+
+                        class=""><strong style="margin-left: 70px;" class="ml-5 text-primary">context<strong 
+                        class="text-warning">&lbrack;<strong 
+                        class="text-danger">'comment_form'</strong>&rbrack;</strong><strong 
+                         class="text-warning"> <strong 
+                         class="text-secondary">=</strong> </strong>CommentForm<strong 
+                        class="text-warning">()</strong></strong> <br
+
+                        class=""><strong style="margin-left: 70px;" class="ml-5 text-primary">context<strong 
+                            class="text-warning">&lbrack;<strong class="text-danger">'comments'</strong>&rbrack;</strong><strong 
+                            class="text-warning"> <strong class="text-secondary">=</strong> </strong>Comment<strong 
+                            class="cuely4">.</strong>objects<strong 
+                            class="text-warning"><strong class="cuely4">.filter</strong>(<strong class="text-primary">post<strong 
+                                class="text-secondary">=</strong>self<strong class="text-white">.</strong>object</strong>)</strong>  <strong 
+                                class="text-secondary"># Fetch all comments</strong></strong><br
+
+                                class=""><strong style="margin-left: 70px;" class="cuely ml-5">return <strong 
+                            class="text-primary">context</strong></strong></pre>
+                      
+                </div>
+
+                   <p class="ml-3">Note two: Using get_object() in a Custom CBV</p>
+                <p class="ml-3">
+                If you want more control, you can override the get_object() method provided in generic views like DetailView, UpdateView, or DeleteView.
+                </p>
+
+                <h5 class="ml-3">Note three: Adding additional context</h5>
+                <p class="ml-3">You can use <strong>get_context_data</strong> to add additional context like <strong>comments, profile</strong> adding
+                lots more from other <strong>models</strong> </p>
+
+                <h5 class="ml-3">Template Rendering Article details</h5>
+
+
+                <!-- section61 -->
+       
+<div id="section61" class="col-sm-12 ml-3 text-dark">
+  <button class="copy-btn" onclick="copyText('section61')">
+   <img src="{% static 'images/image-1.png' %}" alt="copy text image" 
+    style="width: 15px;" width="10px"> Copy
+  </button>
+
+  <small class="text-success" style="margin-left: 5px; margin-top: 5px;">&lt;!-- html --&gt;</small>
+
+  <pre style="margin-top: 5px;">&lt;<strong class="text-danger"><strong 
+                    class="text-primary">div class=</strong></strong><strong 
+                    class="text-danger">"row"</strong>&gt;</strong><br
+
+                    class=""><strong style="margin-left: 10px;" 
+                    class="text-secondary"># for the defaul post, no need for using <strong>forloop</strong></prstronge><br
+
+                    class=""><strong style="margin-left: 30px;" class="ml-5">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">div class=</strong></strong><strong 
+                        class="text-danger">"col-sm-6"</strong>&gt;&#123;{post.body}&#125;&lt;<strong 
+                        class="text-danger">/<strong 
+                            class="text-primary">div</strong></strong>&gt;</strong><br
+
+                            class=""><strong style="margin-left: 30px;" class="text-secondary"># You can use <strong 
+                        class="">forloop</strong> for addition context like, comments and profile from the <strong 
+                        class="">add_context_data</strong></strong><br
+
+                        class=""><strong style="margin-left: 30px;" class="ml-3">&#123;% for comment in comments %&#125;</strong><br
+
+                        class=""><strong style="margin-left: 70px;" class="ml-5">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">div class=</strong></strong><strong 
+                        class="text-danger">"col-sm-6"</strong>&gt;&#123;{comment.date_added}&#125;&lt;<strong 
+                        class="text-danger">/<strong 
+                            class="text-primary">div</strong></strong>&gt;</strong><br
+
+                            class=""><strong style="margin-left: 70px;" class="ml-5">&lt;<strong class="text-danger"><strong 
+                        class="text-primary">div class=</strong></strong><strong 
+                        class="text-danger">"col-sm-6"</strong>&gt;&#123;{comment.text}&#125;&lt;<strong class="text-danger">/<strong 
+                           class="text-primary">div</strong></strong>&gt;</strong><br
+
+                           class=""> <strong style="margin-left: 30px;" class="ml-3">&#123;% endfor %&#125;</strong></pre>                          
+             </div> <br>
+             
+
+                <style>
+                    .cuely{
+                       color: rgb(147, 87, 204);
+                    } 
+                          
+                     .cuely1 {
+                         color: #00CC66;
+                     }
+                     .cuely2 {
+                         color: rgb(185, 185, 114);
+                     }
+                     .cuely3 {
+                         color: rgb(146, 92, 92);
+                     }
+
+                     .cuely4 {
+                        color: #ddff99;
+                     }
+        
+                     .cue {
+                        color: #e6fff7;
+                     }
+                   </style>
+                    
+      
+        </div>
+    </div>
+</div>
+
+<style>
+    .col-sm-12 {
+      position: relative;
+      background-color: whitesmoke;
+      
+      border-radius: 7px;
+      border-style: solid;
+      border-color: hwb(0 85 10%);
+      padding: 15px;
+    }
+  
+    
+    
+    /* Copy button */
+    .copy-btn {
+      position: sticky; /* Sticks to top-right of parent */
+      top: 60px;
+      right: 10px;
+      background-color: white;
+      color: black;
+      border: 1px solid #ccc;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      z-index: 10;
+     
+      transition: opacity 0.3s, background-color 0.3s, transform 0.2s;
+      float: right;
+    }
+    
+    
+    
+    /* Tooltip */
+    .copy-btn::after {
+      content: "Copy";
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: black;
+      color: white;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    
+    .copy-btn:hover::after {
+      opacity: 1;
+    }
+    
+    /* Change button text to "Copied!" */
+    .copied {
+      background-color: white;
+      opacity: 1 !important;
+    }
+    
+    /* Hide tooltip after clicking */
+    .copied::after {
+      content: "";
+      opacity: 0 !important;
+    }
+    </style>
+  
+  <script>
+    function copyText(sectionId) {
+  let section = document.getElementById(sectionId);
+  let textToCopy = section.querySelector("pre").innerText || section.querySelector("pre").textContent;
+  
+  let tempTextArea = document.createElement("textarea");
+  tempTextArea.value = textToCopy;
+  document.body.appendChild(tempTextArea);
+  
+  tempTextArea.select();
+  document.execCommand("copy");
+  document.body.removeChild(tempTextArea);
+  
+  // Select the copy button
+  let button = section.querySelector(".copy-btn");
+  
+  // Save the original button content (including the image)
+  let originalContent = button.innerHTML;
+  
+  // Change button text to "✔ Copied"
+  button.innerHTML = "✔ Copied";
+  button.classList.add("copied");
+  
+  // Reset to original content after 2 seconds
+  setTimeout(() => {
+    button.innerHTML = originalContent; // Restore original button with image
+    button.classList.remove("copied");
+    button.classList.remove("no-hover");
+  }, 2000);
+  }
+  
+  </script>
+
+
+<div class="row">
+    <div class="col">
+        <button type="button" class="btn btn-success">
+            <a class="text-white" href="{% url 'blog2' %}">Prev</a></button>
+    </div>
+    <div class="col" style="text-align: end;">
+        <button type="button" class="btn btn-success">
+            <a class="text-white text-align-right" href="{% url 'blog3' %}">Next</a></button>
+  </div>
+</div> <br>
+{% else %}
+    <p class="ml-0">To learn more  <a class="btn btn-primary" href="{% url 'register' %}">SUBSCRIBE</a></p>
+
+{% endif %}
+
+{% endblock %}
