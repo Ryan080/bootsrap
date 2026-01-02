@@ -1,0 +1,13 @@
+# Python environment
+virtual/
+*.pyc
+__pycache__/
+
+# IDE files
+.idea/
+
+# Django database
+db.sqlite3
+
+# Environment variables
+.env
